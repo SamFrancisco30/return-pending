@@ -1,0 +1,156 @@
+{
+ "_note": "Casting and performance directions for Anomaly Travel Co. episode 1 (tools/vo_ep01.py). Tags in [brackets] are directions for eleven_v3 and are not spoken. KNOX, REYES and DISPATCH reuse the FILE 001 voice ids the user approved (episodes/file_001_deathrow/vo_direction.json; per the 2026-11-28 recast KNOX = Nick, DISPATCH = Sarah). HARLAN, HOUND, ANNOUNCER and TRIP BAND were cast by Claude on 2026-11-29 from auditions the user has not heard yet (audio/vo/ep01_skunk/audition/audition.md) and are provisional.",
+ "voices": {
+  "KNOX": "FV5VfeCbFVx94BzoAPwQ",
+  "REYES": "1rnYMVDXZksVr6x7pZPX",
+  "DISPATCH": "EXAVITQu4vr4xnSDxMaL",
+  "HARLAN": "BqrxDT5WoicVMMk115Ui",
+  "HOUND": "weNdhGmYaizQlfiLlyJq",
+  "ANNOUNCER": "QMJTqaMXmGnG8TCm8WQG",
+  "TRIP BAND": "weA4Q36twV5kwSaTEL0Q"
+ },
+ "voice_names": {
+  "KNOX": "Nick",
+  "REYES": "Veda Sky",
+  "DISPATCH": "Sarah",
+  "HARLAN": "Shelton",
+  "HOUND": "Pyle",
+  "ANNOUNCER": "Clyde - Vintage and Warm Radio Announcer",
+  "TRIP BAND": "Eva - Futuristic Robot Helper"
+ },
+ "stability": {
+  "KNOX": 0.0,
+  "REYES": 0.5,
+  "DISPATCH": 0.0,
+  "HARLAN": 0.0,
+  "HOUND": 0.0,
+  "ANNOUNCER": 0.5,
+  "TRIP BAND": 0.5
+ },
+ "takes": {},
+ "audition": {
+  "HARLAN": {
+   "line": "HARLAN|My father brought me here in eighty-four. It was a man in a suit.",
+   "candidates": [
+    [
+     "Shelton",
+     "BqrxDT5WoicVMMk115Ui"
+    ],
+    [
+     "Harry Southern Senior",
+     "5Jfxy1x2Df4No3LQBZXE"
+    ],
+    [
+     "Wyatt",
+     "YXpFCvM1S3JbWEJhoskW"
+    ]
+   ]
+  },
+  "HOUND": {
+   "line": "HOUND|You're on the insurance record.",
+   "candidates": [
+    [
+     "Pyle",
+     "weNdhGmYaizQlfiLlyJq"
+    ],
+    [
+     "Miles Reed",
+     "AbC8oPOKZtEsnzX1POyd"
+    ],
+    [
+     "J Thomas",
+     "f5gk6ENs9vgDBvfkTj7e"
+    ]
+   ]
+  },
+  "ANNOUNCER": {
+   "line": "ANNOUNCER|Some trophies can't be bought.",
+   "candidates": [
+    [
+     "Clyde",
+     "QMJTqaMXmGnG8TCm8WQG"
+    ],
+    [
+     "Andrew Fifties",
+     "p0Gik0TBCfzjohLCb7Mr"
+    ],
+    [
+     "Bill",
+     "pqHfZKP75CvOlQylNhV4"
+    ]
+   ]
+  },
+  "TRIP BAND": {
+   "line": "TRIP BAND|You are more than thirty metres from your guide. Enjoy your private hunt!",
+   "candidates": [
+    [
+     "Eva Robot Helper",
+     "weA4Q36twV5kwSaTEL0Q"
+    ],
+    [
+     "Katie IVR",
+     "kfGEdprt9Oe4pbdP8VTo"
+    ],
+    [
+     "Remi",
+     "bnTR7KqyVKMHBsS2Dt4z"
+    ]
+   ]
+  }
+ },
+ "lines": {
+  "ANNOUNCER|Some trophies can't be bought.": "[warm, confident, vintage 1950s ad announcer] Some trophies can't be bought.",
+  "ANNOUNCER|But the experience can.": "[warm, confident, a smile in the voice] But the experience can.",
+  "DISPATCH|Trip zero-seven-one-nine, you're inside. Feed is live.": "[calm, even, professional, over radio] Trip zero-seven-one-nine, you're inside. Feed is live.",
+  "HARLAN|Look at that. I'm on television.": "[amused, delighted] Look at that. I'm on television.",
+  "HOUND|You're on the insurance record.": "[dry, deadpan, low] You're on the insurance record.",
+  "DISPATCH|Reyes, first trip. Stay on Knox's shoulder.": "[calm, even, professional] Reyes, first trip. Stay on Knox's shoulder.",
+  "REYES|Copy.": "[earnest, alert, quick] Copy.",
+  "HARLAN|My father brought me here in eighty-four. It was a man in a suit.": "[fond, wry, remembering] My father brought me here in eighty-four. It was a man in a suit.",
+  "HARLAN|Two dollars.": "[dry, amused, savouring it] Two dollars.",
+  "KNOX|Thirty metres, Mr. Pike. That's the contract.": "[calm, firm, polite] Thirty metres, Mr. Pike. That's the contract.",
+  "HARLAN|I wrote the contract.": "[genial, pleased with himself] I wrote the contract.",
+  "KNOX|Contract says thirty. Hound walks twenty-five.": "[low, matter-of-fact] Contract says thirty. Hound walks twenty-five.",
+  "HOUND|Knuckles. Heavy. This morning.": "[low, quiet, reading the ground] Knuckles. Heavy. This morning.",
+  "REYES|What is that smell?": "[disgusted, alert] What is that smell?",
+  "HOUND|Him.": "[flat, dry] Him.",
+  "HARLAN|Wind's turned. It's working the wind.": "[quiet, sharp, impressed] Wind's turned. It's working the wind.",
+  "HOUND|...He's right.": "[grudging, dry, after a beat] He's right.",
+  "KNOX|Masks round your necks. Not on yet.": "[low, calm, steady] Masks round your necks. Not on yet.",
+  "REYES|Knox. The mud's breathing.": "[hushed, uneasy] Knox. The mud's breathing.",
+  "HARLAN|THERE!": "[shouting, thrilled] There!",
+  "HOUND|Tag's in.": "[calm, clipped] Tag's in.",
+  "HARLAN|You touched my trophy.": "[indignant, wounded pride] You touched my trophy.",
+  "KNOX|Contract says no kill shot. A tag isn't a kill shot.": "[calm, even, unbothered] Contract says no kill shot. A tag isn't a kill shot.",
+  "DISPATCH|Visual lost. It's under the mud. Tag's moving.": "[even, professional, clipped] Visual lost. It's under the mud. Tag's moving.",
+  "HOUND|It's going round us. Upwind.": "[low, quick, tense] It's going round us. Upwind.",
+  "KNOX|Masks. Now.": "[firm, calm, clipped] Masks. Now.",
+  "DISPATCH|Visual's gone. Switching to thermal.": "[even, professional, clipped] Visual's gone. Switching to thermal.",
+  "DISPATCH|Reyes, your breath reads red. Your seal's open.": "[even, professional, unhurried] Reyes, your breath reads red. Your seal's open.",
+  "REYES|It's here. It's right in front of me.": "[frightened whisper, breathing hard] It's here. It's right in front of me.",
+  "KNOX|Spore drill, Reyes. Check your band.": "[calm, steady, slow] Spore drill, Reyes. Check your band.",
+  "KNOX|Where's the red?": "[calm, gentle, steady] Where's the red?",
+  "REYES|...Behind me.": "[breathing hard, small voice, realizing] Behind me.",
+  "KNOX|Then the one in front of you is me.": "[calm, quiet, reassuring] Then the one in front of you is me.",
+  "KNOX|On me. Swap your filter.": "[firm, quick, calm] On me. Swap your filter.",
+  "DISPATCH|Tag's moving fast. Toward the client.": "[even, professional, clipped] Tag's moving fast. Toward the client.",
+  "HARLAN|Come on, then. Come on—": "[low, eager, breathless, rifle up] Come on, then. Come on—",
+  "TRIP BAND|You are more than thirty metres from your guide. Enjoy your private hunt!": "[bright, relentlessly cheerful automated assistant] You are more than thirty metres from your guide. Enjoy your private hunt!",
+  "DISPATCH|Client signal moving. Four hundred metres. Stopped. His earpiece is down.": "[even, professional, clipped] Client signal moving. Four hundred metres. Stopped. His earpiece is down.",
+  "KNOX|Contract's void. We're going in.": "[calm, decided, low] Contract's void. We're going in.",
+  "HOUND|It pulled the tag.": "[low, quiet, flat] It pulled the tag.",
+  "DISPATCH|Client's alive. Heart rate one-forty. Breathing red.": "[even, professional, clipped] Client's alive. Heart rate one-forty. Breathing red.",
+  "HARLAN|Don't come straight in! It's a blind! I'm the goat!": "[shouting from far away, hoarse, urgent] Don't come straight in! It's a blind! I'm the goat!",
+  "HOUND|He's right again.": "[dry, deadpan, quiet] He's right again.",
+  "KNOX|He's armed and he'll see us as it. Whoever walks in gets shot.": "[low, calm, thinking it through] He's armed and he'll see us as it. Whoever walks in gets shot.",
+  "KNOX|So I walk in. Hound, water side. Reyes, high.": "[calm, decided, brisk] So I walk in. Hound, water side. Reyes, high.",
+  "REYES|Three. Four. Five.": "[tense, counting the shots] Three. Four. Five.",
+  "KNOX|He's the client. Nobody fires on him.": "[calm under fire, firm] He's the client. Nobody fires on him.",
+  "HOUND|He's keeping one.": "[low, dry, quiet] He's keeping one.",
+  "REYES|No shot! Hound's on it!": "[shouting, urgent] No shot! Hound's on it!",
+  "REYES|He's got a band. Dispatch, push it to his wrist. Eyes lie in the cloud. Screens don't.": "[fast, urgent, working it out] He's got a band. Dispatch, push it to his wrist. Eyes lie in the cloud. Screens don't.",
+  "DISPATCH|Pushing.": "[even, professional] Pushing.",
+  "HARLAN|Did I get it?": "[wounded, out of breath, laughing] Did I get it?",
+  "HOUND|You got its attention.": "[dry, deadpan] You got its attention."
+ }
+}

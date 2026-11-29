@@ -63,12 +63,18 @@ CHARS = {
         "aim_pistol": C(UAL1, "Pistol_Idle_Loop", build="harlan_pistol"), "shoot_pistol": C(UAL1, "Pistol_Shoot", build="harlan_pistol"),
         "hit": C(UAL1, "Hit_Chest", build="harlan_bare"), "dragged": C(UAL2, "LayToIdle", build="harlan_bare", follow=1, span=3.6, proc="dragged"),
         "sit": C(UAL1, "Sitting_Idle_Loop", build="harlan_pistol", span=3.0)}},
+    # the same man after the grab: the hat is gone (it hangs in the nest), the rifle is gone, the revolver is in his hand
+    "harlan_nohat": {"tint": ["client", "#ffe7b0"], "actions": {
+        "idle": C(UAL1, "Pistol_Idle_Loop", build="harlan_pistol", nohat=1), "walk": C(UAL1, "Walk_Loop", build="harlan_pistol", nohat=1), "run": C(UAL1, "Jog_Fwd_Loop", build="harlan_pistol", nohat=1),
+        "aim_pistol": C(UAL1, "Pistol_Idle_Loop", build="harlan_pistol", nohat=1), "shoot_pistol": C(UAL1, "Pistol_Shoot", build="harlan_pistol", nohat=1),
+        "hit": C(UAL1, "Hit_Chest", build="harlan_bare", nohat=1), "dragged": C(UAL2, "LayToIdle", build="harlan_bare", follow=1, span=3.6, proc="dragged"),
+        "sit": C(UAL1, "Sitting_Idle_Loop", build="harlan_pistol", span=3.0, nohat=1)}},
 }
 for name in (sys.argv[1:] or CHARS):
     c = CHARS[name]
     for act, (glb, src, o) in c["actions"].items():
         if os.environ.get("ONLY") and act not in os.environ["ONLY"].split(","): continue
-        env = dict(os.environ, RP_VARIANT="v1", RP_SHIELD=o.get("shield", "arm"), RP_CARRY=str(o.get("carry", 0)), RP_NOWEAPON=str(o.get("noweapon", 0)), RP_TAC=str(o.get("tac", 0)), RP_PROC=o.get("proc", ""), RP_BOLT=o.get("bolt", ""), RP_FOLLOW=str(o.get("follow", 0)), RP_LOAD=o.get("load", ""), RP_CURL=str(o.get("curl", 0)))
+        env = dict(os.environ, RP_VARIANT="v1", RP_SHIELD=o.get("shield", "arm"), RP_CARRY=str(o.get("carry", 0)), RP_NOWEAPON=str(o.get("noweapon", 0)), RP_TAC=str(o.get("tac", 0)), RP_PROC=o.get("proc", ""), RP_BOLT=o.get("bolt", ""), RP_FOLLOW=str(o.get("follow", 0)), RP_LOAD=o.get("load", ""), RP_NOHAT=str(o.get("nohat", 0)), RP_CURL=str(o.get("curl", 0)))
         span = o.get("span", SPAN); size = int(round(SIZE * span / SPAN / 2) * 2)       # a wider frame keeps the same pixels per metre
         raw = os.path.join(tempfile.gettempdir(), "rp_sprites", name, act); out = os.path.join(ROOT, "characters" + os.environ.get("RP_OUT_SUFFIX", ""), name, act)
         r = subprocess.run([BLENDER, "-b", "--python", os.path.join(ROOT, "blender", "render_sprites.py"), "--", glb, src, o["build"], raw, str(size), str(span)], capture_output=True, text=True, env=env)

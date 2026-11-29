@@ -19,7 +19,7 @@ def export(pairs, force=False):
         glb, src, o = CHARS[name]["actions"][act]; out = os.path.join(OUT, name, act + ".glb")
         if os.path.exists(out) and not force: continue
         env = dict(os.environ, RP_VARIANT="v1", RP_SHIELD=o.get("shield", "arm"), RP_CARRY=str(o.get("carry", 0)), RP_NOWEAPON=str(o.get("noweapon", 0)), RP_TAC=str(o.get("tac", 0)), RP_PROC=o.get("proc", ""),
-                   RP_BOLT=o.get("bolt", ""), RP_FOLLOW=str(o.get("follow", 0)), RP_LOAD=o.get("load", ""), RP_CURL="2" if act in FALLS and name.startswith("resident") else str(o.get("curl", 0)), RP_EXPORT_GLB=out, RP_EXPORT_NAME=act)
+                   RP_BOLT=o.get("bolt", ""), RP_FOLLOW=str(o.get("follow", 0)), RP_LOAD=o.get("load", ""), RP_NOHAT=str(o.get("nohat", 0)), RP_CURL="2" if act in FALLS and name.startswith("resident") else str(o.get("curl", 0)), RP_EXPORT_GLB=out, RP_EXPORT_NAME=act)
         r = subprocess.run([BLENDER, "-b", "--python", os.path.join(ROOT, "library", "blender", "render_sprites.py"), "--", glb, src, o["build"], os.path.join(ROOT, "engine_spike", "_tmp"), "384", "2.6"],
                            capture_output=True, text=True, env=env)
         if "EXPORTED" not in r.stdout: print(r.stdout[-2500:], r.stderr[-1500:]); sys.exit(1)

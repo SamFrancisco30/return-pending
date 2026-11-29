@@ -7,8 +7,8 @@
 import type { SKRSContext2D } from "@napi-rs/canvas";
 const TAU = Math.PI * 2;
 function rng(seed: number) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
-export const SWAMP_KINDS = new Set(["haze", "breath", "tag", "client", "splash", "water", "bubbles", "rings"]);
-export const SWAMP_UNDER = new Set(["water", "bubbles", "rings"]);        // these lie on the ground and water, under the figures
+export const SWAMP_KINDS = new Set(["haze", "breath", "tag", "client", "splash", "water", "bubbles", "rings", "boat", "line", "hat"]);
+export const SWAMP_UNDER = new Set(["water", "bubbles", "rings", "boat", "hat"]);        // these lie on the ground and water, under the figures
 // the map itself moving. Colours come in two sets: the thermal feed (cold, cyan) and the colour feed (pal: "color")
 const TONE = (p: any) => p.pal === "color"
   ? { mud: [66, 52, 36], mudHi: [124, 106, 80], water: [214, 222, 210], ring: [236, 240, 230] }
@@ -77,7 +77,39 @@ function water(ctx: SKRSContext2D, p: any, t: number) {
   ctx.restore();
 }
 
+//   boat    the tour airboat seen from above: a flat aluminium hull, the driver's high seat, the big fan in its round cage at the stern; the fan turns
+//           while it runs and a wake spreads behind it. Follows a track (x, y, rot = heading). {ppm, run?: [[from, to]], pal?}
+function boat(ctx: SKRSContext2D, p: any, t: number) {
+  const k = p.ppm ?? 64, L = 5.2 * k, Wd = 2.3 * k, col = p.pal === "color", running = (p.run ?? []).some(([a, b]: number[]) => t >= a && t < b);
+  ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(((p.rot ?? 0) * Math.PI) / 180);
+  if (running) { const C = TONE(p); for (let i = 0; i < 6; i++) { const u = ((t * 1.3 + i / 6) % 1); ctx.strokeStyle = rgba(C.ring, 0.35 * (1 - u)); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-L / 2 - u * L * 1.4, -Wd * (0.5 + u)); ctx.lineTo(-L / 2, 0); ctx.lineTo(-L / 2 - u * L * 1.4, Wd * (0.5 + u)); ctx.stroke(); } }
+  const hull = () => { ctx.beginPath(); ctx.moveTo(-L / 2, -Wd / 2); ctx.lineTo(L / 2 - 0.16 * L, -Wd / 2); ctx.lineTo(L / 2, 0); ctx.lineTo(L / 2 - 0.16 * L, Wd / 2); ctx.lineTo(-L / 2, Wd / 2); ctx.closePath(); };
+  if (col) { ctx.fillStyle = "rgba(0,0,0,0.35)"; ctx.save(); ctx.translate(0.25 * k, 0.1 * k); hull(); ctx.fill(); ctx.restore(); }
+  hull(); ctx.fillStyle = col ? "#9a9f9c" : "rgba(30,60,68,0.95)"; ctx.fill(); ctx.lineWidth = col ? 3 : 2.5; ctx.strokeStyle = col ? "#5d625f" : "rgba(170,228,238,0.95)"; ctx.stroke();
+  ctx.fillStyle = col ? "#7d8380" : "rgba(52,92,102,1)"; ctx.fillRect(-L / 2 + 0.12 * L, -Wd / 2 + 0.1 * Wd, 0.72 * L, 0.8 * Wd);              // the deck
+  ctx.fillStyle = col ? "#3b3f3d" : "rgba(14,28,33,1)"; ctx.fillRect(-0.18 * L, -0.18 * Wd, 0.14 * L, 0.36 * Wd);                       // the driver's seat
+  const fx = -L / 2 + 0.06 * L, R = 0.42 * Wd; ctx.strokeStyle = col ? "#c9cdca" : "rgba(200,240,248,0.95)"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(fx, 0, R, 0, Math.PI * 2); ctx.stroke();
+  for (let i = 0; i < 4; i++) { const an = i * Math.PI / 4; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(fx + Math.cos(an) * R, Math.sin(an) * R); ctx.lineTo(fx - Math.cos(an) * R, -Math.sin(an) * R); ctx.stroke(); }
+  const spin = running ? t * 40 : 0.4; ctx.fillStyle = col ? "rgba(40,40,40,0.55)" : "rgba(160,220,232,0.5)";
+  for (let b = 0; b < 2; b++) { ctx.save(); ctx.translate(fx, 0); ctx.rotate(spin + b * Math.PI); ctx.beginPath(); ctx.ellipse(R * 0.45, 0, R * 0.45, R * (running ? 0.5 : 0.12), 0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+  ctx.restore();
+}
+//   line    a taut line from a fixed point to a moving one (HOUND's tether bolt). {ax, ay, track -> x, y, from, to, pal?}
+function line(ctx: SKRSContext2D, p: any, t: number) {
+  if (t < p.from || t > p.to) return; const u = Math.min(1, (t - p.from) / 0.25), x = p.ax + (p.x - p.ax) * u, y = p.ay + (p.y - p.ay) * u;
+  ctx.save(); ctx.strokeStyle = p.pal === "color" ? "rgba(230,224,200,0.9)" : "rgba(210,245,250,0.9)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(p.ax, p.ay); ctx.lineTo(x, y); ctx.stroke();
+  ctx.fillStyle = ctx.strokeStyle; ctx.beginPath(); ctx.arc(p.ax, p.ay, 4, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+}
+//   hat     the client's hat lying where it fell (a cream disc, cold in the thermal feed). {x, y, from, to, ppm, pal?}
+function hat(ctx: SKRSContext2D, p: any, t: number) {
+  if (t < p.from || t > p.to) return; const r = 0.27 * (p.ppm ?? 64);
+  ctx.save(); ctx.fillStyle = p.pal === "color" ? "#cdbf98" : "rgba(120,170,180,0.85)"; ctx.beginPath(); ctx.ellipse(p.x, p.y, r, r * 0.95, 0.3, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = p.pal === "color" ? "#a9996f" : "rgba(160,210,220,0.9)"; ctx.beginPath(); ctx.arc(p.x, p.y, r * 0.48, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+}
+
 export function drawSwampUnder(ctx: SKRSContext2D, props: any[], t: number) {
+  for (const p of props) if (p.kind === "boat") boat(ctx, p, t);
+  for (const p of props) if (p.kind === "hat") hat(ctx, p, t);
   for (const p of props) if (p.kind === "water") water(ctx, p, t);
   for (const p of props) if (p.kind === "rings") rings(ctx, p, t);
   for (const p of props) if (p.kind === "bubbles") bubbles(ctx, p, t);
@@ -91,7 +123,7 @@ function haze(ctx: SKRSContext2D, p: any, t: number) {
   for (let i = 0; i < 46; i++) {
     const a = r() * TAU, d = R * Math.sqrt(r()), s = R * (0.22 + 0.3 * r()), w = 0.25 + 0.5 * r(), ph = r() * TAU;
     const x = p.x + Math.cos(a) * d + vx * age + Math.sin(age * w + ph) * 22, y = p.y + Math.sin(a) * d * 0.8 + vy * age + Math.cos(age * w * 0.8 + ph) * 16;
-    const g = ctx.createRadialGradient(x, y, 0, x, y, s); const al = (0.10 + 0.08 * r()) * k;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, s); const al = (0.10 + 0.08 * r()) * k * (p.density ?? 1);
     const [c0, c1] = p.rgb ? [p.rgb, p.rgb] : ["190,62,48", "150,46,40"]; g.addColorStop(0, `rgba(${c0},${al})`); g.addColorStop(0.6, `rgba(${c1},${al * 0.55})`); g.addColorStop(1, `rgba(${c1},0)`);
     ctx.fillStyle = g; ctx.fillRect(x - s, y - s, 2 * s, 2 * s);
   }
@@ -137,6 +169,7 @@ function client(ctx: SKRSContext2D, p: any, t: number) {
 
 export function drawSwampFx(ctx: SKRSContext2D, props: any[], t: number) {
   for (const p of props) if (p.kind === "splash") splash(ctx, p, t);      // thrown up over the figures
+  for (const p of props) if (p.kind === "line") line(ctx, p, t);
   for (const p of props) if (p.kind === "haze") haze(ctx, p, t);        // the cloud first, so the marks below read through it
   for (const p of props) if (p.kind === "client") client(ctx, p, t);
   for (const p of props) if (p.kind === "breath") breath(ctx, p, t);

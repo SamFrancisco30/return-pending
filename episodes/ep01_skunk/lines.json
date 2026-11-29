@@ -1,0 +1,323 @@
+{
+ "_note": "Every spoken line of episode 1, in order, exactly as written in SCRIPT_V2.md. Builders use these texts as subtitles; tools/vo_ep01.py voices them (key 'WHO|text').",
+ "lines": [
+  {
+   "part": "ad",
+   "who": "ANNOUNCER",
+   "text": "Some trophies can't be bought.",
+   "note": ""
+  },
+  {
+   "part": "ad",
+   "who": "ANNOUNCER",
+   "text": "But the experience can.",
+   "note": ""
+  },
+  {
+   "part": "act1",
+   "who": "DISPATCH",
+   "text": "Trip zero-seven-one-nine, you're inside. Feed is live.",
+   "note": ""
+  },
+  {
+   "part": "act1",
+   "who": "HARLAN",
+   "text": "Look at that. I'm on television.",
+   "note": "glancing at his Trip Band"
+  },
+  {
+   "part": "act1",
+   "who": "HOUND",
+   "text": "You're on the insurance record.",
+   "note": ""
+  },
+  {
+   "part": "act1",
+   "who": "DISPATCH",
+   "text": "Reyes, first trip. Stay on Knox's shoulder.",
+   "note": ""
+  },
+  {
+   "part": "act1",
+   "who": "REYES",
+   "text": "Copy.",
+   "note": ""
+  },
+  {
+   "part": "act1",
+   "who": "HARLAN",
+   "text": "My father brought me here in eighty-four. It was a man in a suit.",
+   "note": ""
+  },
+  {
+   "part": "act1",
+   "who": "HARLAN",
+   "text": "Two dollars.",
+   "note": ""
+  },
+  {
+   "part": "act1",
+   "who": "KNOX",
+   "text": "Thirty metres, Mr. Pike. That's the contract.",
+   "note": ""
+  },
+  {
+   "part": "act1",
+   "who": "HARLAN",
+   "text": "I wrote the contract.",
+   "note": ""
+  },
+  {
+   "part": "act2",
+   "who": "KNOX",
+   "text": "Contract says thirty. Hound walks twenty-five.",
+   "note": ""
+  },
+  {
+   "part": "act2",
+   "who": "HOUND",
+   "text": "Knuckles. Heavy. This morning.",
+   "note": ""
+  },
+  {
+   "part": "act2",
+   "who": "REYES",
+   "text": "What is that smell?",
+   "note": ""
+  },
+  {
+   "part": "act2",
+   "who": "HOUND",
+   "text": "Him.",
+   "note": ""
+  },
+  {
+   "part": "act2",
+   "who": "HARLAN",
+   "text": "Wind's turned. It's working the wind.",
+   "note": ""
+  },
+  {
+   "part": "act2",
+   "who": "HOUND",
+   "text": "...He's right.",
+   "note": "a beat"
+  },
+  {
+   "part": "act2",
+   "who": "KNOX",
+   "text": "Masks round your necks. Not on yet.",
+   "note": ""
+  },
+  {
+   "part": "act2",
+   "who": "REYES",
+   "text": "Knox. The mud's breathing.",
+   "note": ""
+  },
+  {
+   "part": "act3",
+   "who": "HARLAN",
+   "text": "THERE!",
+   "note": ""
+  },
+  {
+   "part": "act3",
+   "who": "HOUND",
+   "text": "Tag's in.",
+   "note": ""
+  },
+  {
+   "part": "act3",
+   "who": "HARLAN",
+   "text": "You touched my trophy.",
+   "note": ""
+  },
+  {
+   "part": "act3",
+   "who": "KNOX",
+   "text": "Contract says no kill shot. A tag isn't a kill shot.",
+   "note": ""
+  },
+  {
+   "part": "act3",
+   "who": "DISPATCH",
+   "text": "Visual lost. It's under the mud. Tag's moving.",
+   "note": ""
+  },
+  {
+   "part": "act4",
+   "who": "HOUND",
+   "text": "It's going round us. Upwind.",
+   "note": ""
+  },
+  {
+   "part": "act4",
+   "who": "KNOX",
+   "text": "Masks. Now.",
+   "note": ""
+  },
+  {
+   "part": "act4",
+   "who": "DISPATCH",
+   "text": "Visual's gone. Switching to thermal.",
+   "note": ""
+  },
+  {
+   "part": "act4",
+   "who": "DISPATCH",
+   "text": "Reyes, your breath reads red. Your seal's open.",
+   "note": ""
+  },
+  {
+   "part": "act4",
+   "who": "REYES",
+   "text": "It's here. It's right in front of me.",
+   "note": ""
+  },
+  {
+   "part": "act4",
+   "who": "KNOX",
+   "text": "Spore drill, Reyes. Check your band.",
+   "note": ""
+  },
+  {
+   "part": "act4",
+   "who": "KNOX",
+   "text": "Where's the red?",
+   "note": ""
+  },
+  {
+   "part": "act4",
+   "who": "REYES",
+   "text": "...Behind me.",
+   "note": ""
+  },
+  {
+   "part": "act4",
+   "who": "KNOX",
+   "text": "Then the one in front of you is me.",
+   "note": ""
+  },
+  {
+   "part": "act4",
+   "who": "KNOX",
+   "text": "On me. Swap your filter.",
+   "note": ""
+  },
+  {
+   "part": "act4",
+   "who": "DISPATCH",
+   "text": "Tag's moving fast. Toward the client.",
+   "note": ""
+  },
+  {
+   "part": "act4",
+   "who": "HARLAN",
+   "text": "Come on, then. Come on—",
+   "note": ""
+  },
+  {
+   "part": "act4",
+   "who": "TRIP BAND",
+   "text": "You are more than thirty metres from your guide. Enjoy your private hunt!",
+   "note": ""
+  },
+  {
+   "part": "act4",
+   "who": "DISPATCH",
+   "text": "Client signal moving. Four hundred metres. Stopped. His earpiece is down.",
+   "note": ""
+  },
+  {
+   "part": "act4",
+   "who": "KNOX",
+   "text": "Contract's void. We're going in.",
+   "note": ""
+  },
+  {
+   "part": "act5",
+   "who": "HOUND",
+   "text": "It pulled the tag.",
+   "note": ""
+  },
+  {
+   "part": "act5",
+   "who": "DISPATCH",
+   "text": "Client's alive. Heart rate one-forty. Breathing red.",
+   "note": ""
+  },
+  {
+   "part": "act5",
+   "who": "HARLAN",
+   "text": "Don't come straight in! It's a blind! I'm the goat!",
+   "note": "shouting"
+  },
+  {
+   "part": "act5",
+   "who": "HOUND",
+   "text": "He's right again.",
+   "note": ""
+  },
+  {
+   "part": "act5",
+   "who": "KNOX",
+   "text": "He's armed and he'll see us as it. Whoever walks in gets shot.",
+   "note": ""
+  },
+  {
+   "part": "act5",
+   "who": "KNOX",
+   "text": "So I walk in. Hound, water side. Reyes, high.",
+   "note": ""
+  },
+  {
+   "part": "act5",
+   "who": "REYES",
+   "text": "Three. Four. Five.",
+   "note": "counting"
+  },
+  {
+   "part": "act5",
+   "who": "KNOX",
+   "text": "He's the client. Nobody fires on him.",
+   "note": ""
+  },
+  {
+   "part": "act5",
+   "who": "HOUND",
+   "text": "He's keeping one.",
+   "note": ""
+  },
+  {
+   "part": "act5",
+   "who": "REYES",
+   "text": "No shot! Hound's on it!",
+   "note": ""
+  },
+  {
+   "part": "act5",
+   "who": "REYES",
+   "text": "He's got a band. Dispatch, push it to his wrist. Eyes lie in the cloud. Screens don't.",
+   "note": ""
+  },
+  {
+   "part": "act5",
+   "who": "DISPATCH",
+   "text": "Pushing.",
+   "note": ""
+  },
+  {
+   "part": "act6",
+   "who": "HARLAN",
+   "text": "Did I get it?",
+   "note": "wounded, laughing"
+  },
+  {
+   "part": "act6",
+   "who": "HOUND",
+   "text": "You got its attention.",
+   "note": ""
+  }
+ ]
+}

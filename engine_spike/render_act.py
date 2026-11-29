@@ -47,7 +47,7 @@ if os.path.exists(ins):
     assert [s["type"] for s in t["shots"]] == ["map"], "inserts are only handled for an act that is one map shot"
     t["shots"] = cuts + [{"from": at, "to": t["duration"], "type": "map"}]
 # ---- voices: each line that has a take; a take too long for the gap before the next line is sped up a little
-vidx = os.path.join(ROOT, "audio", "vo", "f001", "index.json"); VO = json.load(open(vidx, encoding="utf8")) if os.path.exists(vidx) and "--novo" not in sys.argv else {}
+vidx = os.path.join(ROOT, "audio", "vo", "f001" if EPN == "file_001_deathrow" else EPN, "index.json"); VO = json.load(open(vidx, encoding="utf8")) if os.path.exists(vidx) and "--novo" not in sys.argv else {}
 subs = sorted(t.get("subtitles", []), key=lambda s: s["from"]); voiced = 0; SLIP = 0.7; end = -9.0
 cam = lambda x: any(sh["type"] == "bodycam" and sh["from"] - 0.05 <= x < sh["to"] for sh in t["shots"])       # a line inside a helmet shot keeps its place: those shots are locked
 orig = [s["from"] for s in subs]

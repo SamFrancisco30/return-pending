@@ -25,7 +25,7 @@
 | 孢子程序（ATC 的标准程序） | 在孢子里，不信眼睛，**看手上的屏幕**：屏幕上每个人的点都标着名字，红点就是它 |
 | 谁中招 | REYES：新人，面罩没扣严。HARLAN：被抓时面罩被撕掉 |
 | 它怎么猎 | 聪明，抢上风口，**拿猎物当诱饵**（猎人"拴羊引虎"的手法），收集猎人的东西 |
-| 时钟 | SRS 上的时钟是当地时间。第 1 段开始时是 17:11:11；HARLAN 被抓是 17:14:33（结算单上用这个数）；到巢穴时是黄昏 17:38 前后（路上的时间被剪掉了） |
+| 时钟 | SRS 上的时钟是当地时间。第 1 段开始时是 17:12:19；HARLAN 被抓是 17:15:55（结算单上用这个数）；到巢穴时是黄昏 17:38 前后（路上的时间被剪掉了）。（2026-11-29 按实际排位更新） |
 
 ## 地图（三张，每张都有 VISUAL 和 THERMAL 两种底图）
 
@@ -115,7 +115,7 @@ HARLAN 开枪，打偏了，子弹钻进它肩后的芦苇。HOUND 的箭已经�
 > HOUND: It's going round us. Upwind.
 > KNOX: Masks. Now.
 
-黄褐色的云从东边漫过来，越来越浓，直到彩色画面一片浑浊。
+黄褐色的云从北岸漫下来（风从北边来，它占的是北边的上风口），越来越浓，直到彩色画面一片浑浊。
 
 > DISPATCH: Visual's gone. Switching to thermal.
 
@@ -147,7 +147,7 @@ REYES 跪下换滤芯（地图上她呼出的气慢慢变回正常）。
 > DISPATCH: Tag's moving fast. Toward the client.
 > HARLAN: Come on, then. Come on—
 
-他的通讯断了。地图上：白点被撞倒，旁边留下一个小小的冷点（掉在地上的帽子），白点被飞快拖进水里；标记和白点一起滑出地图边缘。他的 Trip Band 欢快地响了一声（自动客服，合成语音，屏幕上同时出字）：
+他的通讯断了。地图上：白点被撞倒，**头顶的帽子圆盘不见了**（被它一把抓走），白点被飞快拖进水里；标记和白点一起滑出地图边缘。他的 Trip Band 欢快地响了一声（自动客服，合成语音，屏幕上同时出字）：
 
 > TRIP BAND: You are more than thirty metres from your guide. Enjoy your private hunt!
 
@@ -156,8 +156,6 @@ REYES 跪下换滤芯（地图上她呼出的气慢慢变回正常）。
 HUD 角落里的订单卡一闪，`SERVICE` 一行被划掉，改写成 `EMERGENCY RECOVERY`。
 
 > KNOX: Contract's void. We're going in.
-
-队伍出发时经过那个冷点：地上什么也没有了。（帽子被拿走了；观众此刻不一定注意到，巢穴里会揭晓。）
 
 ## 5 · 巢穴（4:08–5:43）· 地图 C · THERMAL · 黄昏
 
@@ -218,7 +216,7 @@ OBJECTIVE   NOT ACQUIRED    Skunk Ape, full mount
 SERVICE          Private Hunt — Skunk Ape        Emergency Recovery
 DESTINATION      Mercy Slough Lapse              + 400 m off route
 ADD-ON           Trip Band                       Used · 1 priority alert
-SPECIAL REQUEST  "Guides stay 30 m back"         Honored until 17:14:33
+SPECIAL REQUEST  "Guides stay 30 m back"         Honored until 17:15:55
 EXTRA   Emergency recovery surcharge   $180,000
         Respirators (1 filter, 1 mask lost)  $1,400
         Shield refinish (5 impacts)     $12,500
@@ -245,7 +243,7 @@ CONTRACT    PARTIAL          Taxidermy deposit: non-refundable.
 | SERVICE → Emergency Recovery | 第 4 段订单卡被划掉改写 | ✓ |
 | DESTINATION + 400 m off route | 第 4 段 DISPATCH："Four hundred metres." | ✓ |
 | ADD-ON Trip Band: Used · 1 priority alert | 第 5 段的 `RED IS IT.` 推送 | ✓。第 4 段的"Enjoy your private hunt!"是自动播报，不算 priority alert |
-| SPECIAL REQUEST honored until 17:14:33 | 第 4 段被抓的时刻，SRS 时钟显示 17:14:33 | ✓（v2 统一时钟；R1 总表上旧的 02:14:33 要改） |
+| SPECIAL REQUEST honored until 17:15:55 | 第 4 段被抓的时刻，SRS 时钟显示 17:15:55 | ✓（按实际排位统一了时钟） |
 | Emergency recovery surcharge | 合同从狩猎变成救援 | ✓ |
 | Respirators: 1 filter, 1 mask lost | 第 4 段 REYES 换滤芯；HARLAN 被抓时面罩被撕掉 | ✓（v2 新加） |
 | Shield refinish (5 impacts) | 第 5 段 HARLAN 打在盾上的五枪 | ✓ |

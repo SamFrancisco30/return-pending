@@ -10,6 +10,7 @@ const PALETTE := {          # keyed by part (the mesh's name from Blender: helme
 	"hound": {"body": Color(0.44, 0.37, 0.29), "carrier": Color(0.22, 0.25, 0.16), "helmet": Color(0.27, 0.29, 0.20), "pack": Color(0.30, 0.22, 0.14), "kit": Color(0.24, 0.27, 0.17), "gun": Color(0.10, 0.08, 0.06)},
 	"reyes": {"body": Color(0.21, 0.21, 0.25), "carrier": Color(0.40, 0.40, 0.44), "helmet": Color(0.30, 0.30, 0.34), "pack": Color(0.33, 0.32, 0.36), "kit": Color(0.38, 0.38, 0.42), "gun": Color(0.06, 0.06, 0.07)},
 	"harlan": {"body": Color(0.52, 0.46, 0.31), "skin": Color(0.72, 0.55, 0.42), "shirt": Color(0.56, 0.49, 0.33), "vest": Color(0.26, 0.19, 0.12), "leather": Color(0.32, 0.21, 0.12), "hat": Color(0.70, 0.64, 0.49), "arms": Color(0.22, 0.16, 0.11), "cloth": Color(0.55, 0.48, 0.33)},
+	"harlan_nohat": {"body": Color(0.52, 0.46, 0.31), "skin": Color(0.72, 0.55, 0.42), "shirt": Color(0.56, 0.49, 0.33), "vest": Color(0.26, 0.19, 0.12), "leather": Color(0.32, 0.21, 0.12), "hat": Color(0.70, 0.64, 0.49), "arms": Color(0.22, 0.16, 0.11), "cloth": Color(0.55, 0.48, 0.33)},
 	"skunk": {"body": Color(0.30, 0.20, 0.13), "skin": Color(0.30, 0.20, 0.13), "fur": Color(0.44, 0.31, 0.19)},
 }
 static var _GRAIN: ImageTexture = (func():           # made at once (a NoiseTexture2D fills in later, after the first frames are already shot)

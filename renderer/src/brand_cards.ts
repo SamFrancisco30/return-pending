@@ -1090,3 +1090,6 @@ export function styleSheet(T: Retro, title: string, frames: [string, Canvas][]) 
     text(ctx, t, x + 800, y + 490 + k * 46, 700, 27, T.sans, { color: T.ink, maxW: tw - 860 }));
   return cv;
 }
+
+// ---------------------------------------------------------------- building blocks for the animated episode segments (ep01_segments.ts)
+export { text, measure, wrap, rr, hline, star, grain, rng, swamp, retroBase, headerR1, roundStamp, printText, rlabel, dtext, posterPhoto, clipShape, notifyR, statusColor };

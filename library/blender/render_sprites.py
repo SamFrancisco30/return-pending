@@ -218,7 +218,7 @@ if BASE == "harlan":
     for p in body.data.polygons:
         c = body.matrix_world @ (sum((V[i].co for i in p.vertices), Vector()) / len(p.vertices)); p.material_index = 0 if (abs(c.x) > 0.70 or c.z > 1.52) else 1     # hands and face bare
     hd, ch, hp = P("head"), P("chest"), P("hips")
-    if PROC != "dragged": hat(Vector((hd.x, hd.y - 0.01, hd.z + 0.19)), Vector((0, 0, 1)), "head", M_HAT, M_HAT, M_DARK)
+    if PROC != "dragged" and os.environ.get("RP_NOHAT") != "1": hat(Vector((hd.x, hd.y - 0.01, hd.z + 0.19)), Vector((0, 0, 1)), "head", M_HAT, M_HAT, M_DARK)
     box("vest", (ch.x, ch.y - 0.005, ch.z - 0.03), (0.37, 0.27, 0.40), "chest", M_VEST, bevel=0.06)
     for sx in (-1, 1): box("vest_pocket", (ch.x + sx * 0.10, ch.y - 0.14, ch.z - 0.12), (0.10, 0.04, 0.10), "chest", M_DARK, bevel=0.012)
     box("belt", (hp.x, hp.y, hp.z + 0.05), (0.38, 0.27, 0.07), "hips", M_DARK, bevel=0.025)

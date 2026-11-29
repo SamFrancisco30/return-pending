@@ -1,0 +1,54 @@
+[
+ {
+  "name": "ep01_A_visual",
+  "model": "gpt-image-2",
+  "size": "2048x1152",
+  "resolution": "2k",
+  "refs": [
+   "scene/ep01_A_layout_ref.png"
+  ],
+  "prompt": "Image 1 is an exact layout plan. Reproduce its geometry EXACTLY in the same frame: every shoreline, mud patch, boardwalk, building, boat and tree trunk stays at the same pixel positions and sizes. Do not add, move or remove any of them. Strict orthographic 90-degree top-down view, no perspective tilt. The big dark area is an open swamp channel of still water; the grey land on the right is the swampy bank with tussock grass and palmetto. The long grey strips are a weathered wooden dock and boardwalk on pilings, planks visible. The small square building at the top end of the boardwalk is an abandoned roadside-attraction ticket kiosk with a sloping tin roof seen from above. The small bar beside the boardwalk is a faded wooden sign on two posts (no readable text). Bald cypress trees stand in the water and on the bank. Render it as a REAL aerial drone photograph looking straight down, in true natural colours: late afternoon in late winter, low golden sunlight from the west (left), a bank of white mist lying over the water along the left third of the frame (the fog line), thinning toward the dock. Still tea-brown and olive water with patches of bright green duckweed; bald cypress seen from above in late winter (needles dropped: only a sparse lattice of bare grey branches and Spanish moss over a wide fluted trunk base, the ground clearly visible through it); long shadows fall toward the right. No people, no animals, no text, no labels, no UI, no vignette."
+ },
+ {
+  "name": "ep01_B_visual",
+  "model": "gpt-image-2",
+  "size": "2048x1152",
+  "resolution": "2k",
+  "refs": [
+   "scene/ep01_B_layout_ref.png"
+  ],
+  "prompt": "Image 1 is an exact layout plan. Reproduce its geometry EXACTLY in the same frame: every shoreline, mud patch, boardwalk, building, boat and tree trunk stays at the same pixel positions and sizes. Do not add, move or remove any of them. Strict orthographic 90-degree top-down view, no perspective tilt. The large grey shape is one long low wooded island (a hammock) in a swamp: tussock grass, ferns, palmetto, fallen branches. Open water all round it. On its east shore the brownish patch is a wet mud flat, and the darker oval inside it is a deep pool of liquid mud. A smaller muddy patch sits in the middle of the island. The short strip at the left edge is the end of a wooden boardwalk. Bald cypress trees with knees all over. Reed beds along every shoreline. Render it as a REAL aerial drone photograph looking straight down, in true natural colours: late afternoon in late winter, low golden sunlight from the west (left). Still tea-brown and olive water with patches of bright green duckweed; bald cypress seen from above in late winter (needles dropped: only a sparse lattice of bare grey branches and Spanish moss over a wide fluted trunk base, the ground clearly visible through it); long shadows fall toward the right. No people, no animals, no text, no labels, no UI, no vignette."
+ },
+ {
+  "name": "ep01_B_thermal",
+  "model": "gpt-image-2",
+  "size": "2048x1152",
+  "resolution": "2k",
+  "refs": [
+   "scene/ep01_B_layout_ref.png",
+   "concepts/swamp_test_plate_a.png"
+  ],
+  "prompt": "Image 1 is an exact layout plan. Reproduce its geometry EXACTLY in the same frame: every shoreline, mud patch, boardwalk, building, boat and tree trunk stays at the same pixel positions and sizes. Do not add, move or remove any of them. Strict orthographic 90-degree top-down view, no perspective tilt. The large grey shape is one long low wooded island (a hammock) in a swamp: tussock grass, ferns, palmetto, fallen branches. Open water all round it. On its east shore the brownish patch is a wet mud flat, and the darker oval inside it is a deep pool of liquid mud. A smaller muddy patch sits in the middle of the island. The short strip at the left edge is the end of a wooden boardwalk. Bald cypress trees with knees all over. Reed beds along every shoreline. Render it in the style of Image 2: an X-ray / thermal surveillance reconstruction at night, dark teal-grey, open water near-black blue-grey with faint ripples, ground in dim grey-teal texture, cold cyan glowing edges only on man-made structures (boardwalk, buildings, boat) and thin cyan rims on the cut-away cypress trunks (no canopy). No people, no animals, no text, no UI, no grid."
+ },
+ {
+  "name": "ep01_C_visual",
+  "model": "gpt-image-2",
+  "size": "2048x1152",
+  "resolution": "2k",
+  "refs": [
+   "scene/ep01_C_layout_ref.png"
+  ],
+  "prompt": "Image 1 is an exact layout plan. Reproduce its geometry EXACTLY in the same frame: every shoreline, mud patch, boardwalk, building, boat and tree trunk stays at the same pixel positions and sizes. Do not add, move or remove any of them. Strict orthographic 90-degree top-down view, no perspective tilt. An islet in a swamp channel, joined to the south bank by a shallow muddy ford. On the islet stands a ruined roofless wooden souvenir shack whose south wall has fallen outward in broken planks; inside it a plank floor, broken shelves, and along its north wall a row of small objects hung up (too small to read). A ring of churned wet mud surrounds the shack; east of it a small deep pool of liquid mud. The strip on the south-west is an old observation boardwalk on pilings over the water. On the west, in the channel, an old aluminium airboat with the round wire cage of its fan. Bald cypress trees, reed beds along the shores, open water west and east. Render it as a REAL aerial drone photograph looking straight down, in true natural colours: dusk, the last orange light very low in the west, deep blue shadows, a thin mist lying on the water at the west edge. Still tea-brown and olive water with patches of bright green duckweed; bald cypress seen from above in late winter (needles dropped: only a sparse lattice of bare grey branches and Spanish moss over a wide fluted trunk base, the ground clearly visible through it); long shadows fall toward the right. No people, no animals, no text, no labels, no UI, no vignette."
+ },
+ {
+  "name": "ep01_C_thermal",
+  "model": "gpt-image-2",
+  "size": "2048x1152",
+  "resolution": "2k",
+  "refs": [
+   "scene/ep01_C_layout_ref.png",
+   "concepts/swamp_test_plate_a.png"
+  ],
+  "prompt": "Image 1 is an exact layout plan. Reproduce its geometry EXACTLY in the same frame: every shoreline, mud patch, boardwalk, building, boat and tree trunk stays at the same pixel positions and sizes. Do not add, move or remove any of them. Strict orthographic 90-degree top-down view, no perspective tilt. An islet in a swamp channel, joined to the south bank by a shallow muddy ford. On the islet stands a ruined roofless wooden souvenir shack whose south wall has fallen outward in broken planks; inside it a plank floor, broken shelves, and along its north wall a row of small objects hung up (too small to read). A ring of churned wet mud surrounds the shack; east of it a small deep pool of liquid mud. The strip on the south-west is an old observation boardwalk on pilings over the water. On the west, in the channel, an old aluminium airboat with the round wire cage of its fan. Bald cypress trees, reed beds along the shores, open water west and east. Render it in the style of Image 2: an X-ray / thermal surveillance reconstruction at night, dark teal-grey, open water near-black blue-grey with faint ripples, ground in dim grey-teal texture, cold cyan glowing edges only on man-made structures (boardwalk, buildings, boat) and thin cyan rims on the cut-away cypress trunks (no canopy). No people, no animals, no text, no UI, no grid."
+ }
+]
