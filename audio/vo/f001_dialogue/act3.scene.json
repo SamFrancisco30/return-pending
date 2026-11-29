@@ -1,0 +1,65 @@
+{
+ "stability": 0.0,
+ "lines": [
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[hushed, focused, in command] Stack on me. Reyes, watch our back."
+  },
+  {
+   "who": "DISPATCH",
+   "voice": "EXAVITQu4vr4xnSDxMaL",
+   "say": "[tense, warning, lowered voice] The pulse again. [beat] It has never come through that door."
+  },
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[whisper, clipped] Fuse. Door."
+  },
+  {
+   "who": "MILLER",
+   "voice": "iP95p4xoKVk53GoZ742B",
+   "say": "[tense whisper, quick] Left clear."
+  },
+  {
+   "who": "FUSE",
+   "voice": "BRXqZ6YAQpe2chRY9PCd",
+   "say": "[cocky whisper, quick] Right clear."
+  },
+  {
+   "who": "REYES",
+   "voice": "1rnYMVDXZksVr6x7pZPX",
+   "say": "[whispering, unnerved] One down. One seated... [uneasy] in shackles."
+  },
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[low, wary] Fuse, gun on the cell."
+  },
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[low, steady] Cole, with me. Miller, left."
+  },
+  {
+   "who": "COLE",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "say": "[quiet, grief held down] Team Four. [long exhale] Gone."
+  },
+  {
+   "who": "MILLER",
+   "voice": "iP95p4xoKVk53GoZ742B",
+   "say": "[startled shout at full volume] CONTACT!"
+  },
+  {
+   "who": "REYES",
+   "voice": "1rnYMVDXZksVr6x7pZPX",
+   "say": "[screaming, horrified] Cole's in the cell!"
+  },
+  {
+   "who": "FUSE",
+   "voice": "BRXqZ6YAQpe2chRY9PCd",
+   "say": "[shouting, fast, thrilled] Set!"
+  }
+ ]
+}

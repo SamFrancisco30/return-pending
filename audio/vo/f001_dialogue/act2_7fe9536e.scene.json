@@ -1,0 +1,35 @@
+{
+ "stability": 0.0,
+ "lines": [
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[whisper, calm, in command] Slow. Eyes up."
+  },
+  {
+   "who": "MILLER",
+   "voice": "iP95p4xoKVk53GoZ742B",
+   "say": "[hushed, disbelieving] Nine years... [breath] Still walking his round."
+  },
+  {
+   "who": "REYES",
+   "voice": "1rnYMVDXZksVr6x7pZPX",
+   "say": "[whispering, realizing] He's counting them."
+  },
+  {
+   "who": "MILLER",
+   "voice": "iP95p4xoKVk53GoZ742B",
+   "say": "[whisper, relieved, a little too sure of himself] Walked right past us. [quiet scoff] Doesn't see us."
+  },
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[low whisper, firm] Stay quiet. Stay out of his way."
+  },
+  {
+   "who": "REYES",
+   "voice": "1rnYMVDXZksVr6x7pZPX",
+   "say": "[hushed, tense, eyes on it] Open cell ahead. [breath catches] One of ours inside."
+  }
+ ]
+}

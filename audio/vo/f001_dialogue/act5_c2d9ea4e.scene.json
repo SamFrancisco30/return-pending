@@ -1,0 +1,25 @@
+{
+ "stability": 0.0,
+ "lines": [
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[quiet, dreading the answer] Cole. [beat] Miller?"
+  },
+  {
+   "who": "COLE",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "say": "[out of breath, kneeling over him, relieved] ...He's alive. [breath] He can't walk."
+  },
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[steady, no hesitation] Then we carry him."
+  },
+  {
+   "who": "REYES",
+   "voice": "1rnYMVDXZksVr6x7pZPX",
+   "say": "[cold, quiet, angry] Let it hit the door."
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "stability": 0.0,
+ "lines": [
+  {
+   "who": "REYES",
+   "voice": "1rnYMVDXZksVr6x7pZPX",
+   "say": "[shaky breath, hushed, dread sinking in] Knox... he's stopped looking at me. [swallows] I'm counted."
+  },
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[tense whisper, sharp] Hold. Nobody touches that door."
+  },
+  {
+   "who": "MILLER",
+   "voice": "iP95p4xoKVk53GoZ742B",
+   "say": "[whisper, impatient, can't stand it any longer] He's gone. I'm getting her out."
+  },
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[urgent hiss, alarmed] Miller. Let go. [slower, forcing calm] Slow."
+  }
+ ]
+}

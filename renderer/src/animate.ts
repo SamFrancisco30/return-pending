@@ -7,7 +7,7 @@ import ffmpegPath from "ffmpeg-static";
 import { loadImage, createCanvas, type Image } from "@napi-rs/canvas";
 import { loadScene } from "./geometry.ts";
 import { loadPlates, renderFrame, renderBodycam, renderSignalLost, type FrameState, type Style } from "./compose.ts";
-import { doorFxAt, drawEquipCard } from "./fx.ts";
+import { doorFxAt, drawEquipCard, drawFreezeCard } from "./fx.ts";
 import { renderTitleCard, renderCaseCard, renderReportCard } from "./cards.ts";
 import { renderAerial } from "./aerial.ts";
 
@@ -281,7 +281,7 @@ function mapState(t: number): FrameState {
   // explosives: a charge lying where it was put (blinking), one in the air after a throw, and the blast itself
   const blasts = (tl.blasts ?? []).map((b: any) => ({ x: b.x, y: b.y, r: b.r ?? 150, age: t - b.t, seed: Math.floor(b.t * 1000) })).filter((b: any) => b.age >= 0 && b.age < 2.4);
   const lobs = (tl.throws ?? []).filter((q: any) => t >= q.t0 && t < q.t1).map((q: any) => { const u = (t - q.t0) / (q.t1 - q.t0); return { x: q.from[0] + (q.to[0] - q.from[0]) * u, y: q.from[1] + (q.to[1] - q.from[1]) * u, h: Math.sin(u * Math.PI), spin: u * 9 }; });
-  const charges = (tl.charges ?? []).filter((q: any) => t >= q.from && t < q.to).map((q: any) => ({ x: q.x, y: q.y, rot: q.rot ?? 0, on: Math.floor((t - q.from) * (q.to - t < 1 ? 10 : 4)) % 2 === 0 }));
+  const charges = (process.env.RP_ENGINE_LAYER ? [] : tl.charges ?? []).filter((q: any) => t >= q.from && t < q.to).map((q: any) => ({ x: q.x, y: q.y, rot: q.rot ?? 0, age: t - q.from, left: q.to - t, life: q.to - q.from, on: Math.floor((t - q.from) * (q.to - t < 1 ? 10 : 4)) % 2 === 0 }));
   const repels = (tl.repels ?? []).map((q: any) => ({ x: q.x, y: q.y, heading: q.heading ?? 0, power: q.power ?? 1, age: t - q.t })).filter((q: any) => q.age >= -0.5 && q.age < 0.8);
   const repelShake = repels.reduce((m: number, q: any) => Math.max(m, q.age >= 0 && q.age < 0.35 ? 16 * q.power * (1 - q.age / 0.35) : 0), 0);
   const tethers = (tl.tethers ?? []).map((q: any) => ({ ax: q.x, ay: q.y, age: t - q.t, dur: q.dur ?? 0.7 })).filter((q: any) => q.age >= 0 && q.age < q.dur);
@@ -363,8 +363,13 @@ async function frameAt(i: number) {
   const m = srcTime(i / FPS), cv = await frameAtSrc(m.t);
   if (m.fz) {                                              // held: the feed dims and the card is read
     const ctx = cv.getContext("2d"), k = Math.min(1, m.lt! / 0.25) * Math.min(1, (m.fz.dur - m.lt!) / 0.25);
+    if (m.fz.card.style === "freeze") {                    // the held picture is the card: dark everywhere but round the one using the kit
+      const [cx, cy, zoom] = sample(tl.camera as Track, m.t), fx = ((m.fz.card.focus[0] - cx) * zoom + 1024) * W / 2048, fy = ((m.fz.card.focus[1] - cy) * zoom + 576) * H / 1152;
+      drawFreezeCard(ctx as any, W, H, { ...m.fz.card, lt: m.lt, dur: m.fz.dur, fx, fy });
+    } else {
     ctx.fillStyle = `rgba(2,6,10,${0.66 * k})`; ctx.fillRect(0, 0, W, H);
     drawEquipCard(ctx as any, W, H, i / FPS, { ...m.fz.card, lt: m.lt, dur: m.fz.dur, full: true, img: m.fz.card.img ? equipImgs[m.fz.card.img] : undefined });
+    }
   }
   return cv;
 }
@@ -394,7 +399,9 @@ async function frameAtSrc(t: number) {
   if (inWindow(t, tl.feedLoss)) return renderSignalLost(t, feedLabel, clockAt(t), W, H);
   // a map shot can show another moment (flash-forward cold open): "at" = source time of its first frame
   const st = shot.at != null ? shot.at + (t - shot.from) : t;
-  return renderFrame(scene, plates, style, mapState(st), W, H);
+  const ms: any = mapState(st), EDIR = process.env.RP_ENGINE_LAYER;      // RP_ENGINE_LAYER = folder of figure frames shot by engine_spike (top_NNNN.png, one per source frame)
+  if (EDIR) { const p = path.join(EDIR, `top_${String(Math.round(st * FPS)).padStart(4, "0")}.png`); if (fs.existsSync(p)) ms.engineLayer = await loadImage(p); }
+  return renderFrame(scene, plates, style, ms, W, H);
 }
 
 // ---------- output ----------

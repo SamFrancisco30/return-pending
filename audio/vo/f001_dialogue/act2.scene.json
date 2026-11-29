@@ -1,0 +1,215 @@
+{
+ "stability": 0.0,
+ "lines": [
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[whisper, calm, in command] Slow. Eyes up."
+  },
+  {
+   "who": "REYES",
+   "voice": "1rnYMVDXZksVr6x7pZPX",
+   "say": "[whispering, staring, uneasy] Are they... alive?"
+  },
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[low, quiet, matter of fact] No. [beat] Not dead either."
+  },
+  {
+   "who": "REYES",
+   "voice": "1rnYMVDXZksVr6x7pZPX",
+   "say": "[whisper, can't look away] Then what are they?"
+  },
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[low, calm, a veteran explaining quietly, unhurried] Residents. [beat] When a place lapses, its last day never ends. Whoever was inside... stays in it. Same shift. Same round. [beat] Over and over."
+  },
+  {
+   "who": "MILLER",
+   "voice": "iP95p4xoKVk53GoZ742B",
+   "say": "[hushed, dry, he has seen it before] They don't eat. Don't sleep. Don't breathe. [beat] They just do the job."
+  },
+  {
+   "who": "MILLER",
+   "voice": "iP95p4xoKVk53GoZ742B",
+   "say": "[hushed, disbelieving] Nine years... [breath] Still walking his round."
+  },
+  {
+   "who": "REYES",
+   "voice": "1rnYMVDXZksVr6x7pZPX",
+   "say": "[whispering, tense] Can they see us?"
+  },
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[low, steady, a quiet warning] Only if we get in the way of the work. [beat] Every Lapse has rules. Theirs, not ours. Break one... and every head in the room turns at once."
+  },
+  {
+   "who": "REYES",
+   "voice": "1rnYMVDXZksVr6x7pZPX",
+   "say": "[whisper, afraid of the answer] What are the rules here?"
+  },
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[quiet, firm] That's what we find out. [beat] Before we touch anything."
+  },
+  {
+   "who": "REYES",
+   "voice": "1rnYMVDXZksVr6x7pZPX",
+   "say": "[whispering, realizing] He's counting them."
+  },
+  {
+   "who": "MILLER",
+   "voice": "iP95p4xoKVk53GoZ742B",
+   "say": "[whisper, relieved, a little too sure of himself] Walked right past us. [quiet scoff] Doesn't see us."
+  },
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[low whisper, firm] Stay quiet. Stay out of his way."
+  },
+  {
+   "who": "REYES",
+   "voice": "1rnYMVDXZksVr6x7pZPX",
+   "say": "[hushed, tense, eyes on it] Open cell ahead. [breath catches] One of ours inside."
+  },
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[whispered command, firm, controlled] Nobody touches them. Cole, confirm. Reyes, cover."
+  },
+  {
+   "who": "COLE",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "say": "[quiet, shaken, swallowing it] One of ours. [heavy exhale] Gone."
+  },
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[sharp urgent whisper] Guard's on you. Out!"
+  },
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[barely a whisper, every word careful, tense] Reyes... back away. Slow."
+  },
+  {
+   "who": "REYES",
+   "voice": "1rnYMVDXZksVr6x7pZPX",
+   "say": "[sudden panicked yell] KNOX!"
+  },
+  {
+   "who": "REYES",
+   "voice": "1rnYMVDXZksVr6x7pZPX",
+   "say": "[struggling, grunting, furious and scared] Fuck! He's\u2014 he's shoving me in!"
+  },
+  {
+   "who": "MILLER",
+   "voice": "iP95p4xoKVk53GoZ742B",
+   "say": "[shouting, straining with effort] I'm on the door!"
+  },
+  {
+   "who": "REYES",
+   "voice": "1rnYMVDXZksVr6x7pZPX",
+   "say": "[shaky breath, hushed, dread sinking in] Knox... he's stopped looking at me. [swallows] I'm counted."
+  },
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[tense whisper, sharp] Hold. Nobody touches that door."
+  },
+  {
+   "who": "MILLER",
+   "voice": "iP95p4xoKVk53GoZ742B",
+   "say": "[whisper, impatient, can't stand it any longer] He's gone. I'm getting her out."
+  },
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[urgent hiss, alarmed] Miller. Let go. [slower, forcing calm] Slow."
+  },
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[low, grim, thinking fast] Fuse. Can you open it?"
+  },
+  {
+   "who": "FUSE",
+   "voice": "BRXqZ6YAQpe2chRY9PCd",
+   "say": "[delighted, like he was hoping someone would ask] I can try a charge."
+  },
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[exhales, decided] Do it. [raising his voice] Reyes, back wall!"
+  },
+  {
+   "who": "REYES",
+   "voice": "1rnYMVDXZksVr6x7pZPX",
+   "say": "[tight, scared but ready] Clear."
+  },
+  {
+   "who": "FUSE",
+   "voice": "BRXqZ6YAQpe2chRY9PCd",
+   "say": "[cheerful stage whisper, enjoying himself] Set. [chuckles] Heads down."
+  },
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[roaring over the noise, battle cry] They're coming for us! OPEN FIRE!"
+  },
+  {
+   "who": "FUSE",
+   "voice": "BRXqZ6YAQpe2chRY9PCd",
+   "say": "[yelling, laughing wildly over gunfire] More! South passage!"
+  },
+  {
+   "who": "COLE",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "say": "[screaming in terror] He's got me!"
+  },
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[bellowing through clenched teeth, straining under weight] Hold fire east! I need them close!"
+  },
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[explosive shout] NOW! Drop them!"
+  },
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[out of breath, low, concerned] Reyes. You hurt?"
+  },
+  {
+   "who": "REYES",
+   "voice": "1rnYMVDXZksVr6x7pZPX",
+   "say": "[shaken, quiet, disturbed] No. He just... counted me."
+  },
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[quiet, firm, reassuring] Not anymore. [brisk] Move."
+  },
+  {
+   "who": "COLE",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "say": "[hollow, quiet, counting the dead] Two more of ours. [sighs] That makes three."
+  },
+  {
+   "who": "MILLER",
+   "voice": "iP95p4xoKVk53GoZ742B",
+   "say": "[uneasy, low] Where's the fourth?"
+  },
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[grim, low] Deep block. Move."
+  }
+ ]
+}

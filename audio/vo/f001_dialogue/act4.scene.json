@@ -1,0 +1,95 @@
+{
+ "stability": 0.0,
+ "lines": [
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[shouting, hard, fast] Fuse! Take his cover away!"
+  },
+  {
+   "who": "FUSE",
+   "voice": "BRXqZ6YAQpe2chRY9PCd",
+   "say": "[gleeful shout] Fire in the hole!"
+  },
+  {
+   "who": "MILLER",
+   "voice": "iP95p4xoKVk53GoZ742B",
+   "say": "[fast, backing up, nervous half-laugh] He's coming straight at us. You've got him, Captain?"
+  },
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[flat, unhurried, completely sure of himself] Relax. Nothing gets through this shield."
+  },
+  {
+   "who": "REYES",
+   "voice": "1rnYMVDXZksVr6x7pZPX",
+   "say": "[anguished scream] MILLER!"
+  },
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[shouting, shocked, voice cracking] It switched us! Man down!"
+  },
+  {
+   "who": "FUSE",
+   "voice": "BRXqZ6YAQpe2chRY9PCd",
+   "say": "[all the fun gone, low, urgent] He's breathing."
+  },
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[growling through effort, fast] Go! I'm your wall."
+  },
+  {
+   "who": "REYES",
+   "voice": "1rnYMVDXZksVr6x7pZPX",
+   "say": "[fast, breathless, working it out] It swaps with whoever's closest!"
+  },
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[decisive, shouting over the noise] Everyone out! Then it swaps Cole."
+  },
+  {
+   "who": "FUSE",
+   "voice": "BRXqZ6YAQpe2chRY9PCd",
+   "say": "[alarmed warning, fast] He's riding your shield!"
+  },
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[straining, teeth gritted, steady] He will. On my mark."
+  },
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[explosive shout] MARK!"
+  },
+  {
+   "who": "FUSE",
+   "voice": "BRXqZ6YAQpe2chRY9PCd",
+   "say": "[panting, quick] Door's shut!"
+  },
+  {
+   "who": "DISPATCH",
+   "voice": "EXAVITQu4vr4xnSDxMaL",
+   "say": "[fast, tense, urgent] Pulse out. Cole's in reach!"
+  },
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[urgent, loud, willing him on] Cole! Land running!"
+  },
+  {
+   "who": "COLE",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "say": "[gasping, sobbing with relief] I'm out. [panting] I'm out."
+  },
+  {
+   "who": "FUSE",
+   "voice": "BRXqZ6YAQpe2chRY9PCd",
+   "say": "[breathing hard, flat, no humor left] Shut. He's in the cell."
+  }
+ ]
+}

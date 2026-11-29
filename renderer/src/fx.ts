@@ -502,8 +502,19 @@ export function drawOrdnance(ctx: SKRSContext2D, o?: { blasts: any[]; lobs: any[
       for (let i = 0; i < 11; i++) { const an = -half + 2 * half * (i + 0.5) / 11, r0 = R * (0.3 + 0.12 * ((i * 7) % 3)), r1 = R * 0.96; ctx.strokeStyle = `rgba(215,250,255,${0.55 * (1 - u)})`; ctx.beginPath(); ctx.moveTo(-18 + Math.cos(an) * r0, Math.sin(an) * r0); ctx.lineTo(-18 + Math.cos(an) * r1, Math.sin(an) * r1); ctx.stroke(); }
       if (u < 0.22) { const f = 1 - u / 0.22, g = ctx.createRadialGradient(30, 0, 0, 30, 0, 130 * q.power); g.addColorStop(0, `rgba(240,253,255,${0.95 * f})`); g.addColorStop(0.45, `rgba(140,228,255,${0.5 * f})`); g.addColorStop(1, "rgba(140,228,255,0)"); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(30, 0, 130 * q.power, 0, TAU); ctx.fill(); } }
     ctx.restore(); }
-  for (const c of o.charges) { ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.rot); ctx.fillStyle = "rgba(12,24,28,0.95)"; ctx.strokeStyle = "rgba(170,205,212,0.9)"; ctx.lineWidth = 1.5;
-    ctx.fillRect(-9, -6, 18, 12); ctx.strokeRect(-9, -6, 18, 12); if (c.on) { ctx.globalCompositeOperation = "lighter"; ctx.fillStyle = "rgba(255,90,70,1)"; ctx.shadowColor = "rgba(255,80,60,1)"; ctx.shadowBlur = 10; ctx.beginPath(); ctx.arc(0, 0, 3, 0, TAU); ctx.fill(); } ctx.restore(); }
+  // a breaching charge: three blocks of explosive taped in a strip along the lock, a cord looping off to the initiator, a red light that
+  // quickens, and a thin ring round it all that runs down like a fuse and closes in on the last second
+  for (const c of o.charges) { ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.rot); const set = Math.min(1, (c.age ?? 1) / 0.25), last = (c.left ?? 9) < 1;
+    ctx.globalAlpha = set; ctx.lineJoin = "round";
+    ctx.strokeStyle = "rgba(255,196,96,0.9)"; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(-24, 6); ctx.bezierCurveTo(-34, 16, -20, 24, -30, 34); ctx.stroke();            // det cord
+    ctx.fillStyle = "rgba(14,24,28,0.96)"; ctx.strokeStyle = "rgba(255,196,96,0.95)"; ctx.fillRect(-36, 32, 12, 9); ctx.strokeRect(-36, 32, 12, 9);                              // initiator
+    for (let k = -1; k <= 1; k++) { ctx.fillStyle = "rgba(20,30,32,0.97)"; ctx.fillRect(k * 16 - 7, -6, 14, 12); ctx.strokeStyle = "rgba(255,196,96,0.95)"; ctx.lineWidth = 1.6; ctx.strokeRect(k * 16 - 7, -6, 14, 12);
+      ctx.strokeStyle = "rgba(255,196,96,0.55)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(k * 16 - 7, -6); ctx.lineTo(k * 16 + 7, 6); ctx.stroke(); }
+    ctx.strokeStyle = "rgba(210,225,228,0.75)"; ctx.lineWidth = 2; for (const x of [-8, 8]) { ctx.beginPath(); ctx.moveTo(x, -9); ctx.lineTo(x, 9); ctx.stroke(); }                 // tape
+    if (c.on) { ctx.fillStyle = "rgba(255,70,50,1)"; ctx.shadowColor = "rgba(255,60,40,1)"; ctx.shadowBlur = last ? 22 : 12; ctx.beginPath(); ctx.arc(0, 0, last ? 4.5 : 3.2, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0; }
+    if (c.life) { const u = Math.max(0, Math.min(1, c.left / c.life)), R = last ? 22 + 30 * c.left : 52; ctx.strokeStyle = `rgba(255,${last ? 90 : 190},${last ? 60 : 96},${last ? 0.95 : 0.6})`; ctx.lineWidth = last ? 2.5 : 1.5;
+      ctx.beginPath(); ctx.arc(0, 0, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * u); ctx.stroke(); }
+    ctx.restore(); }
   for (const l of o.lobs) { ctx.fillStyle = "rgba(0,0,0,0.35)"; ctx.beginPath(); ctx.ellipse(l.x + 6 * l.h, l.y + 14 * l.h, 6, 4, 0, 0, TAU); ctx.fill();
     ctx.save(); ctx.translate(l.x, l.y - 10 * l.h); ctx.rotate(l.spin); const k = 1 + 0.7 * l.h; ctx.fillStyle = "rgba(14,26,30,1)"; ctx.strokeStyle = "rgba(200,228,232,0.95)"; ctx.lineWidth = 1.5; ctx.fillRect(-7 * k, -4.5 * k, 14 * k, 9 * k); ctx.strokeRect(-7 * k, -4.5 * k, 14 * k, 9 * k); ctx.restore(); }
   for (const b of o.blasts) {
@@ -630,6 +641,30 @@ export function drawSounds(ctx: SKRSContext2D, rings: SoundRing[]) {
 // A panel on the right of the feed the first time a piece of special kit matters: what it is, one picture, what it does, one number.
 // The action carries on beside it. card = { lt, dur, label, klass, name, sub, lines[], stat: { label, value, frac }, color, img, kind }
 const rgba = (hex: string, al: number) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${al})`; };
+// A special-equipment card as a held picture: the feed goes dark except round the one using it (fx, fy on screen), and the piece is named
+// beside them in large type with one line of what it does. q = { lt, dur, fx, fy, color, label, klass, name, line, sub }.
+export function drawFreezeCard(ctx: SKRSContext2D, W: number, H: number, q: any) {
+  const k = Math.max(0, Math.min(1, q.lt / 0.18)) * Math.max(0, Math.min(1, (q.dur - q.lt) / 0.22)); if (k <= 0.01) return;
+  const c = q.color ?? "#6fdcff", fx = q.fx, fy = q.fy, R = 210;
+  ctx.save();
+  const g = ctx.createRadialGradient(fx, fy, R * 0.75, fx, fy, R * 2.4); g.addColorStop(0, "rgba(2,6,10,0)"); g.addColorStop(1, `rgba(2,6,10,${0.8 * k})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const ring = Math.max(0, Math.min(1, q.lt / 0.35)); ctx.strokeStyle = rgba(c, 0.85 * k); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(fx, fy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ring); ctx.stroke();
+  for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + Math.PI / 4; ctx.beginPath(); ctx.moveTo(fx + Math.cos(a) * (R + 10), fy + Math.sin(a) * (R + 10)); ctx.lineTo(fx + Math.cos(a) * (R + 34), fy + Math.sin(a) * (R + 34)); ctx.stroke(); }
+  const left = fx > W * 0.5, tx = left ? fx - R - 70 : fx + R + 70, ty = Math.max(260, Math.min(H - 260, fy - 40)); ctx.textAlign = left ? "right" : "left";
+  ctx.strokeStyle = rgba(c, 0.7 * k); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(fx + (left ? -R : R), fy); ctx.lineTo(tx + (left ? 30 : -30), fy); ctx.stroke();
+  ctx.globalAlpha = k; ctx.font = "bold 24px Consolas"; ctx.fillStyle = rgba(c, 0.95); ctx.fillText(`${q.label}  //  ${q.klass}`, tx, ty - 78);
+  const slam = 1 + 0.28 * Math.max(0, 1 - q.lt / 0.16); ctx.save(); ctx.translate(tx, ty); ctx.scale(slam, slam);
+  ctx.font = "bold 112px Consolas"; const room = (left ? tx : W - tx) - 70, size = Math.floor(Math.min(112, 112 * room / (ctx.measureText(q.name).width * 1.28)));      // the name always fits beside the figure, slam included
+  ctx.font = `bold ${size}px Consolas`; ctx.shadowColor = c; ctx.shadowBlur = 26; ctx.fillStyle = "rgba(240,250,252,1)"; ctx.fillText(q.name, 0, 30); ctx.shadowBlur = 0; ctx.restore();
+  const bar = 620 * Math.max(0, Math.min(1, (q.lt - 0.12) / 0.3)); ctx.fillStyle = rgba(c, 0.95); ctx.fillRect(left ? tx - bar : tx, ty + 52, bar, 5);
+  // the line is typed out, and broken onto as many rows as it needs to stay on the screen (2026-11-28: it ran off the right edge)
+  ctx.font = "34px Consolas"; const wide = Math.max(240, (left ? tx : W - tx) - 70), rows: string[] = [];
+  for (const w of String(q.line).split(" ")) { if (rows.length && ctx.measureText(rows[rows.length - 1] + " " + w).width <= wide) rows[rows.length - 1] += " " + w; else rows.push(w); }
+  let shown = Math.max(0, Math.floor((q.lt - (q.type?.[0] ?? 0.3)) * 45)); ctx.fillStyle = "rgba(228,240,242,0.98)";
+  ctx.textAlign = "left"; rows.forEach((r, i) => { ctx.fillText(r.slice(0, shown), left ? tx - ctx.measureText(r).width : tx, ty + 108 + 42 * i); shown = Math.max(0, shown - r.length - 1); }); ctx.textAlign = left ? "right" : "left";
+  ctx.font = "22px Consolas"; ctx.fillStyle = "rgba(150,182,188,0.95)"; if (q.lt > 0.7) ctx.fillText(q.sub, tx, ty + 150 + 42 * (rows.length - 1));
+  ctx.restore();
+}
 export function drawEquipCard(ctx: SKRSContext2D, W: number, H: number, t: number, q: any) {
   const a = Math.max(0, Math.min(1, q.lt / 0.3)) * Math.max(0, Math.min(1, (q.dur - q.lt) / 0.4)); if (a <= 0.01) return;
   const w = 500, h = 600, c = q.color ?? "#6fdcff", slide = q.full ? 0 : (1 - Math.min(1, q.lt / 0.3)) * 40;

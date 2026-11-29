@@ -1,0 +1,24 @@
+{
+ "_note": "Engine spike: 10 seconds in the death-row hall. Positions are the map's own metres (x along the hall from the gate, y across).",
+ "fps": 30, "duration": 10,
+ "map": "C:/Sam/scene/deathrow_open.json",
+ "plate": {"xray": "C:/Sam/concepts/deathrow_open_plate_b.png", "fit": {"sx": 0.9904, "sy": 0.9828, "dx": 6.7, "dy": 39.4}},
+ "top": {"center": [7.2, 0], "width": 13.5},
+ "lamps": [[4, 0], [11, 0], [18, 0]],
+ "bodycam": "KNOX",
+ "actors": {
+  "KNOX": {"char": "knox", "at": [1.6, 0.4], "look": [20, 0.4], "tint": "#6fdcff", "mode": "cold", "clip": "idle"},
+  "UNK-01": {"char": "prisoner", "at": [15.5, -0.3], "look": [0, 0], "tint": "#62c4ff", "mode": "boss", "clip": "idle"}
+ },
+ "cues": [
+  {"t": 0.4, "who": "KNOX", "move": [4.6, 0.4], "clip": "walk", "then": "aim"},
+  {"t": 1.2, "who": "UNK-01", "move": [8.6, 0.2], "clip": "walk", "then": "idle"},
+  {"t": 4.9, "who": "KNOX", "anim": "shoot", "then": "aim"},
+  {"t": 4.95, "flash": "KNOX"},
+  {"t": 5.0, "who": "UNK-01", "anim": "hit", "then": "walk"},
+  {"t": 5.6, "who": "UNK-01", "move": [7.4, 0.3], "clip": "walk", "then": "idle"},
+  {"t": 6.3, "who": "KNOX", "anim": "shoot", "then": "aim"},
+  {"t": 6.35, "flash": "KNOX"},
+  {"t": 6.4, "who": "UNK-01", "anim": "knockback", "push": {"from": "KNOX", "dist": 2.5}, "then": "idle"}
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "stability": 0.0,
+ "lines": [
+  {
+   "who": "FUSE",
+   "voice": "BRXqZ6YAQpe2chRY9PCd",
+   "say": "[gleeful shout] Fire in the hole!"
+  },
+  {
+   "who": "MILLER",
+   "voice": "iP95p4xoKVk53GoZ742B",
+   "say": "[fast, backing up, nervous half-laugh] He's coming straight at us. You've got him, Captain?"
+  },
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[flat, unhurried, completely sure of himself] Relax. Nothing gets through this shield."
+  },
+  {
+   "who": "REYES",
+   "voice": "1rnYMVDXZksVr6x7pZPX",
+   "say": "[anguished scream] MILLER!"
+  }
+ ]
+}

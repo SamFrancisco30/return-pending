@@ -260,6 +260,13 @@ for w in tl.get("warn", []):
     if at_swap(w["from"], 0.8): continue
     if smp("alert") is not None: put(ui, fit(smp("alert"), 1.0), w["from"], 0.16)
     else: fx(blip(), w["from"], 0.06)
+# a laid charge counts itself down (user, 2026-11-28: "嘀嘀嘀"): short beeps that close up over its last seconds, then one held tone into the blast.
+# The time is "to" of each tl.charges entry; beeps start at "beepFrom" if given, else 4 s before.
+for c in tl.get("charges", []):
+    t1 = c["to"]; tt = max(c["from"], c.get("beepFrom", t1 - 4.0)); beep = lambda d, f=2350: np.sin(2 * np.pi * f * np.arange(int(d * SR)) / SR) * env(int(d * SR), 0.004, 0.012)
+    while tt < t1 - 0.5:
+        fx(beep(0.07), tt, 0.16); u = (t1 - tt) / max(0.5, t1 - max(c["from"], c.get("beepFrom", t1 - 4.0))); tt += 0.12 + 0.5 * u
+    fx(beep(max(0.1, t1 - tt), 2600), tt, 0.17)
 for c0, w0 in tl.get("static", []):
     if smp("static") is not None and not at_swap(c0, 0.4): fx(fit(vary(smp("static"), 80), 0.45, 0.08), c0 - 0.05, 0.30 * min(1, w0 / 0.15)); continue
     m = int(0.18 * SR); x = bandpass(rng.normal(0, 1, m), 1000, 8000) * np.sin(np.linspace(0, np.pi, m))
@@ -280,9 +287,13 @@ for s in tl.get("subtitles", []):
     if not s.get("vo"): continue
     # light radio: wider band keeps breath and whisper texture; level-match halfway between RMS and
     # peak so a whisper stays quieter than a shout; only a touch of saturation
-    v = bandpass(load_wav(os.path.join(RENDERER, s["vo"])), 220, 5000)
+    far = s.get("who") == "DISPATCH"                    # the one voice that is not in the building: narrower band, more grit, a bed of hiss under her words
+    v = bandpass(load_wav(os.path.join(RENDERER, s["vo"])), *((350, 3400) if far else (220, 5000))); dr = 2.5 if far else 1.2
     g_rms = 0.11 / (np.sqrt((v ** 2).mean()) + 1e-9); g_pk = 0.55 / (np.abs(v).max() + 1e-9)
-    v = np.tanh(v * np.sqrt(g_rms * g_pk) * 1.2) / np.tanh(1.2)
+    v = np.tanh(v * np.sqrt(g_rms * g_pk) * dr) / np.tanh(dr) * (0.8 if far else 1)
+    if far:
+        e = np.convolve(np.abs(v), np.ones(2400) / 2400, "same"); h = bandpass(rng.normal(0, 1, len(v)), 350, 3400)
+        v = v + h / (np.abs(h).max() + 1e-9) * 0.03 * (0.4 + e / (e.max() + 1e-9))
     put(vo, squelch(), s["from"] - 0.04, 0.10); put(vo, v, s["from"] + 0.03, 0.9); put(vo, squelch(), s["from"] + 0.03 + len(v) / SR, 0.08)
 
 # ---------------- drone dips, lapse closing, card shots ----------------
@@ -331,7 +342,11 @@ for f in sorted(tl.get("freezes", []), key=lambda f: -f["at"]):
     a_ = smp("ambience", trim=False)
     if a_ is not None: gap += loop(a_, m) * 0.045
     ty = smp("typing")
-    if ty is not None: n_ = min(m - int(0.6 * SR), int(2.4 * SR)); gap[int(0.5 * SR):int(0.5 * SR) + n_] += loop(ty, n_, 0.05) * env(n_, 0.01, 0.05) * 0.2
+    tw = f.get("card", {}).get("type")                    # a card can say exactly when its line is typed; the ticking then starts and stops with the letters
+    if ty is not None and tw: n_ = int((tw[1] - tw[0]) * SR); gap[int(tw[0] * SR):int(tw[0] * SR) + n_] += loop(ty, n_, 0.05) * env(n_, 0.01, 0.04) * 0.2
+    elif ty is not None: n_ = min(m - int(0.6 * SR), int(2.4 * SR)); gap[int(0.5 * SR):int(0.5 * SR) + n_] += loop(ty, n_, 0.05) * env(n_, 0.01, 0.05) * 0.2
+    st_ = smp("stamp") if f.get("card", {}).get("stamp") is not None else None   # and when its title lands
+    if st_ is not None: j_ = int(f["card"]["stamp"] * SR); n2_ = min(len(st_), m - j_); gap[j_:j_ + n2_] += st_[:n2_] * 0.5
     gap *= env(m, 0.1, 0.1)
     def opened(x):
         x = x.copy(); x[max(0, i - k):i] *= np.linspace(1, 0, min(k, i)); x[i:i + k] *= np.linspace(0, 1, len(x[i:i + k]))

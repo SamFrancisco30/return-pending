@@ -280,7 +280,8 @@
    "hy": 272,
    "width": 80,
    "swing": -1,
-   "open": true
+   "open": true,
+   "slide": true
   },
   {
    "id": "T2",
@@ -289,7 +290,15 @@
    "hy": 272,
    "width": 80,
    "swing": -1,
-   "open": true
+   "open": true,
+   "slide": true,
+   "fit": {
+    "off": 9.5,
+    "span": [
+     18,
+     94
+    ]
+   }
   },
   {
    "id": "T3",
@@ -298,7 +307,15 @@
    "hy": 272,
    "width": 80,
    "swing": -1,
-   "open": true
+   "open": true,
+   "slide": true,
+   "fit": {
+    "off": 9.5,
+    "span": [
+     12,
+     91
+    ]
+   }
   },
   {
    "id": "T4",
@@ -307,7 +324,15 @@
    "hy": 272,
    "width": 80,
    "swing": -1,
-   "open": true
+   "open": true,
+   "slide": true,
+   "fit": {
+    "off": 10.0,
+    "span": [
+     6,
+     85
+    ]
+   }
   },
   {
    "id": "T5",
@@ -316,7 +341,15 @@
    "hy": 272,
    "width": 80,
    "swing": -1,
-   "open": true
+   "open": true,
+   "slide": true,
+   "fit": {
+    "off": 10.0,
+    "span": [
+     1,
+     83
+    ]
+   }
   },
   {
    "id": "T6",
@@ -325,7 +358,15 @@
    "hy": 272,
    "width": 80,
    "swing": -1,
-   "open": true
+   "open": true,
+   "slide": true,
+   "fit": {
+    "off": 9.5,
+    "span": [
+     11,
+     94
+    ]
+   }
   },
   {
    "id": "T7",
@@ -334,7 +375,15 @@
    "hy": 272,
    "width": 80,
    "swing": -1,
-   "open": true
+   "open": true,
+   "slide": true,
+   "fit": {
+    "off": 10.0,
+    "span": [
+     17,
+     98
+    ]
+   }
   },
   {
    "id": "T8",
@@ -343,7 +392,15 @@
    "hy": 272,
    "width": 80,
    "swing": -1,
-   "open": true
+   "open": true,
+   "slide": true,
+   "fit": {
+    "off": 10.0,
+    "span": [
+     13,
+     89
+    ]
+   }
   },
   {
    "id": "T9",
@@ -352,7 +409,15 @@
    "hy": 272,
    "width": 80,
    "swing": -1,
-   "open": true
+   "open": true,
+   "slide": true,
+   "fit": {
+    "off": 10.0,
+    "span": [
+     0,
+     80
+    ]
+   }
   },
   {
    "id": "T10",
@@ -361,7 +426,15 @@
    "hy": 272,
    "width": 80,
    "swing": -1,
-   "open": true
+   "open": true,
+   "slide": true,
+   "fit": {
+    "off": 10.0,
+    "span": [
+     1,
+     84
+    ]
+   }
   },
   {
    "id": "T11",
@@ -370,7 +443,15 @@
    "hy": 272,
    "width": 80,
    "swing": -1,
-   "open": true
+   "open": true,
+   "slide": true,
+   "fit": {
+    "off": 10.0,
+    "span": [
+     -2,
+     82
+    ]
+   }
   },
   {
    "id": "B1",
@@ -379,7 +460,15 @@
    "hy": 608,
    "width": 80,
    "swing": 1,
-   "open": true
+   "open": true,
+   "slide": true,
+   "fit": {
+    "off": -12.0,
+    "span": [
+     -1,
+     88
+    ]
+   }
   },
   {
    "id": "B2",
@@ -388,7 +477,15 @@
    "hy": 608,
    "width": 80,
    "swing": 1,
-   "open": true
+   "open": true,
+   "slide": true,
+   "fit": {
+    "off": -12.0,
+    "span": [
+     8,
+     96
+    ]
+   }
   },
   {
    "id": "B3",
@@ -397,7 +494,15 @@
    "hy": 608,
    "width": 80,
    "swing": 1,
-   "open": true
+   "open": true,
+   "slide": true,
+   "fit": {
+    "off": -11.5,
+    "span": [
+     8,
+     93
+    ]
+   }
   },
   {
    "id": "B4",
@@ -406,7 +511,15 @@
    "hy": 608,
    "width": 80,
    "swing": 1,
-   "open": true
+   "open": true,
+   "slide": true,
+   "fit": {
+    "off": -12.0,
+    "span": [
+     4,
+     87
+    ]
+   }
   },
   {
    "id": "B5",
@@ -415,7 +528,15 @@
    "hy": 608,
    "width": 80,
    "swing": 1,
-   "open": true
+   "open": true,
+   "slide": true,
+   "fit": {
+    "off": -12.0,
+    "span": [
+     0,
+     84
+    ]
+   }
   },
   {
    "id": "B6",
@@ -424,7 +545,15 @@
    "hy": 608,
    "width": 80,
    "swing": 1,
-   "open": true
+   "open": true,
+   "slide": true,
+   "fit": {
+    "off": -12.0,
+    "span": [
+     -15,
+     80
+    ]
+   }
   },
   {
    "id": "B7",
@@ -433,7 +562,15 @@
    "hy": 608,
    "width": 80,
    "swing": 1,
-   "open": true
+   "open": true,
+   "slide": true,
+   "fit": {
+    "off": -12.0,
+    "span": [
+     -14,
+     75
+    ]
+   }
   },
   {
    "id": "B8",
@@ -442,7 +579,15 @@
    "hy": 608,
    "width": 80,
    "swing": 1,
-   "open": true
+   "open": true,
+   "slide": true,
+   "fit": {
+    "off": -12.0,
+    "span": [
+     -12,
+     74
+    ]
+   }
   },
   {
    "id": "B9",
@@ -451,7 +596,15 @@
    "hy": 608,
    "width": 80,
    "swing": 1,
-   "open": true
+   "open": true,
+   "slide": true,
+   "fit": {
+    "off": -12.0,
+    "span": [
+     -13,
+     79
+    ]
+   }
   },
   {
    "id": "W1",
@@ -460,7 +613,15 @@
    "hy": 815,
    "width": 80,
    "swing": -1,
-   "open": true
+   "open": true,
+   "slide": true,
+   "fit": {
+    "off": 7.0,
+    "span": [
+     -4,
+     82
+    ]
+   }
   },
   {
    "id": "W2",
@@ -469,7 +630,15 @@
    "hy": 983,
    "width": 80,
    "swing": -1,
-   "open": true
+   "open": true,
+   "slide": true,
+   "fit": {
+    "off": 7.0,
+    "span": [
+     -15,
+     82
+    ]
+   }
   },
   {
    "id": "W3",
@@ -478,7 +647,15 @@
    "hy": 815,
    "width": 80,
    "swing": 1,
-   "open": true
+   "open": true,
+   "slide": true,
+   "fit": {
+    "off": 3.0,
+    "span": [
+     -15,
+     81
+    ]
+   }
   },
   {
    "id": "W4",
@@ -487,7 +664,15 @@
    "hy": 983,
    "width": 80,
    "swing": 1,
-   "open": true
+   "open": true,
+   "slide": true,
+   "fit": {
+    "off": 3.0,
+    "span": [
+     -5,
+     82
+    ]
+   }
   }
  ],
  "rooms": [],

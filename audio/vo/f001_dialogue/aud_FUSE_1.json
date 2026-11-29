@@ -1,0 +1,60 @@
+{
+ "voice_segments": [
+  {
+   "voice_id": "1rnYMVDXZksVr6x7pZPX",
+   "start_time_seconds": 0.0,
+   "end_time_seconds": 1.68,
+   "character_start_index": 0,
+   "character_end_index": 30,
+   "dialogue_input_index": 0
+  },
+  {
+   "voice_id": "BRXqZ6YAQpe2chRY9PCd",
+   "start_time_seconds": 1.68,
+   "end_time_seconds": 5.359999999999999,
+   "character_start_index": 30,
+   "character_end_index": 115,
+   "dialogue_input_index": 1
+  },
+  {
+   "voice_id": "iP95p4xoKVk53GoZ742B",
+   "start_time_seconds": 5.359999999999999,
+   "end_time_seconds": 7.039,
+   "character_start_index": 115,
+   "character_end_index": 165,
+   "dialogue_input_index": 2
+  },
+  {
+   "voice_id": "BRXqZ6YAQpe2chRY9PCd",
+   "start_time_seconds": 7.039,
+   "end_time_seconds": 8.879999999999999,
+   "character_start_index": 165,
+   "character_end_index": 234,
+   "dialogue_input_index": 3
+  },
+  {
+   "voice_id": "BRXqZ6YAQpe2chRY9PCd",
+   "start_time_seconds": 8.879999999999999,
+   "end_time_seconds": 10.48,
+   "character_start_index": 234,
+   "character_end_index": 267,
+   "dialogue_input_index": 4
+  },
+  {
+   "voice_id": "BRXqZ6YAQpe2chRY9PCd",
+   "start_time_seconds": 10.48,
+   "end_time_seconds": 12.48,
+   "character_start_index": 267,
+   "character_end_index": 327,
+   "dialogue_input_index": 5
+  },
+  {
+   "voice_id": "BRXqZ6YAQpe2chRY9PCd",
+   "start_time_seconds": 12.48,
+   "end_time_seconds": 13.76,
+   "character_start_index": 327,
+   "character_end_index": 374,
+   "dialogue_input_index": 6
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "stability": 0.0,
+ "lines": [
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[quiet, dreading the answer] Cole. [beat] Miller?"
+  },
+  {
+   "who": "COLE",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "say": "[out of breath, kneeling over him, relieved] ...He's alive. [breath] He can't walk."
+  },
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[steady, no hesitation] Then we carry him."
+  },
+  {
+   "who": "REYES",
+   "voice": "1rnYMVDXZksVr6x7pZPX",
+   "say": "[cold, quiet, angry] Let it hit the door."
+  },
+  {
+   "who": "DISPATCH",
+   "voice": "EXAVITQu4vr4xnSDxMaL",
+   "say": "[tight, urgent] Clear. Sixteen seconds."
+  },
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[sharp, low] Go!"
+  },
+  {
+   "who": "FUSE",
+   "voice": "BRXqZ6YAQpe2chRY9PCd",
+   "say": "[quiet, strained with weight, gentle] Got him. [grunts] Lift."
+  },
+  {
+   "who": "DISPATCH",
+   "voice": "EXAVITQu4vr4xnSDxMaL",
+   "say": "[tense, counting] Eight seconds."
+  },
+  {
+   "who": "DISPATCH",
+   "voice": "EXAVITQu4vr4xnSDxMaL",
+   "say": "[urgent, voice rising] Five!"
+  },
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[shouting at full volume] SHUT IT!"
+  },
+  {
+   "who": "COLE",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "say": "[gasping, spent] Shut."
+  },
+  {
+   "who": "DISPATCH",
+   "voice": "EXAVITQu4vr4xnSDxMaL",
+   "say": "[quiet, relief and sorrow together] Team Four accounted for. [soft exhale] Bring them all home."
+  }
+ ]
+}

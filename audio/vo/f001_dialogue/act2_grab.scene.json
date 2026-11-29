@@ -1,0 +1,80 @@
+{
+ "stability": 0.0,
+ "lines": [
+  {
+   "who": "KNOX",
+   "voice": "TxWZERZ5Hc6h9dGxVmXa",
+   "say": "[barely a whisper, every word careful, tense] Reyes... back away. Slow."
+  },
+  {
+   "who": "REYES",
+   "voice": "1rnYMVDXZksVr6x7pZPX",
+   "say": "[sudden panicked yell] KNOX!"
+  },
+  {
+   "who": "REYES",
+   "voice": "1rnYMVDXZksVr6x7pZPX",
+   "say": "[struggling, grunting, furious and scared] Fuck! He's\u2014 he's shoving me in!"
+  },
+  {
+   "who": "MILLER",
+   "voice": "iP95p4xoKVk53GoZ742B",
+   "say": "[shouting, straining with effort] I'm on the door!"
+  },
+  {
+   "who": "REYES",
+   "voice": "1rnYMVDXZksVr6x7pZPX",
+   "say": "[shaky breath, hushed, dread sinking in] Knox... he's stopped looking at me. [swallows] I'm counted."
+  },
+  {
+   "who": "KNOX",
+   "voice": "TxWZERZ5Hc6h9dGxVmXa",
+   "say": "[urgent hiss, alarmed] Miller. Let go. [slower, forcing calm] Slow."
+  },
+  {
+   "who": "KNOX",
+   "voice": "TxWZERZ5Hc6h9dGxVmXa",
+   "say": "[low, grim, thinking fast] Fuse. Can you open it?"
+  },
+  {
+   "who": "FUSE",
+   "voice": "ICwKbPHDHAM3eal5tHEZ",
+   "say": "[grinning, way too happy about it] I can try a charge."
+  },
+  {
+   "who": "KNOX",
+   "voice": "TxWZERZ5Hc6h9dGxVmXa",
+   "say": "[exhales, decided] Do it. [raising his voice] Reyes, back wall!"
+  },
+  {
+   "who": "REYES",
+   "voice": "1rnYMVDXZksVr6x7pZPX",
+   "say": "[tight, scared but ready] Clear."
+  },
+  {
+   "who": "KNOX",
+   "voice": "TxWZERZ5Hc6h9dGxVmXa",
+   "say": "[roaring over the noise, battle cry] They're coming for us! OPEN FIRE!"
+  },
+  {
+   "who": "FUSE",
+   "voice": "ICwKbPHDHAM3eal5tHEZ",
+   "say": "[yelling, laughing wildly over gunfire] More! South passage!"
+  },
+  {
+   "who": "COLE",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "say": "[screaming in terror] He's got me!"
+  },
+  {
+   "who": "KNOX",
+   "voice": "TxWZERZ5Hc6h9dGxVmXa",
+   "say": "[bellowing through clenched teeth, straining under weight] Hold fire east! I need them close!"
+  },
+  {
+   "who": "KNOX",
+   "voice": "TxWZERZ5Hc6h9dGxVmXa",
+   "say": "[explosive shout] NOW! Drop them!"
+  }
+ ]
+}

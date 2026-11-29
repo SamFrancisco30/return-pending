@@ -1,0 +1,46 @@
+[
+{
+"who": "DISPATCH",
+"say": "[flat radio voice, professional, a little tired] Transport, you're cleared in to Greyrock."
+},
+{
+"who": "MILLER",
+"say": "[friendly, teasing, raising his voice over the rotors] First Lapse, Reyes?"
+},
+{
+"who": "REYES",
+"say": "[nervous, trying to sound casual] First one. [uneasy breath] They said it's been sealed nine years."
+},
+{
+"who": "MILLER",
+"say": "[dry, darkly amused] Still running, too. Guards, inmates... whoever was inside."
+},
+{
+"who": "REYES",
+"say": "[uneasy, quieter] And Team Four?"
+},
+{
+"who": "FUSE",
+"say": "[grinning, relaxed, enjoying himself] Four in, none out. [chuckles] My kind of place."
+},
+{
+"who": "KNOX",
+"say": "[low, shutting the joke down, steady] That's why we're here. [quiet, grim] There it is."
+},
+{
+"who": "DISPATCH",
+"say": "[careful, a note of unease under the calm] One more thing. A pulse in the deep block... every twenty seconds. [beat] Source unknown."
+},
+{
+"who": "REYES",
+"say": "[hesitant, small voice] And if they're not alive?"
+},
+{
+"who": "DISPATCH",
+"say": "[quiet, heavy, final] Then you bring them home."
+},
+{
+"who": "MILLER",
+"say": "[warm, joking to calm her down] Mask sealed, Reyes. [light laugh] I'm not carrying you back."
+}
+]

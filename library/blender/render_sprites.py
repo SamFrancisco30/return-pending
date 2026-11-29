@@ -244,6 +244,16 @@ if "Kneeling" in ACTION:
 if os.environ.get("RP_CURL") == "1":
     steady("thigh_l", 0.45); steady("thigh_r", 0.2); steady("shin_l", 0.85); steady("shin_r", 0.6)
 
+# ---- RP_CURL=2 (used by the engine export for the clips in which a man goes down): seen from above a body laid out full length, arms flung
+# wide, is three times the size of anyone standing and reads as a giant with limbs a metre and a half long. Over the fall the knees are
+# drawn up and the arms are brought in over the chest, so what is left on the floor is about the size of the man.
+if os.environ.get("RP_CURL") == "2":
+    for k, inf in (("thigh_l", 0.92), ("thigh_r", 0.8), ("shin_l", 0.9), ("shin_r", 0.8)): steady(k, inf)       # knees right up: from above the legs all but disappear into the body
+    hold("l", (0.20, -0.10, -0.24), (0.04, -0.24, -0.16)); hold("r", (-0.20, -0.10, -0.24), (-0.04, -0.22, -0.20))
+    for pb in arm.pose.bones:
+        for c in pb.constraints:
+            full = c.influence; c.influence = 0.0; c.keyframe_insert("influence", frame=f0 + int((f1 - f0) * 0.2)); c.influence = full; c.keyframe_insert("influence", frame=f0 + int((f1 - f0) * 0.65))
+
 # ---- one-handed shooting: the source clips are two-handed pistol stances, so the left arm is taken off the gun and
 # pointed at the shield grip instead (upper arm to a point low at the front-left, forearm on to where the shield is held)
 if CHAR == "knox" and SHIELD == "upright":
@@ -390,6 +400,29 @@ def ground_speed():
     fps = bpy.context.scene.render.fps; v = sorted(max((ys[i + 1][k] - ys[i][k]) * fps for k in (0, 1)) for i in range(len(ys) - 1))
     return round(v[int(len(v) * 0.6)], 3) if v else 0.0          # forward is -Y, so the planted foot moves +Y
 SPEED = ground_speed() if any(k in ACTION for k in ("Walk", "Jog", "Sprint", "Crouch_Fwd")) else 0.0
+# ---- engine export (RP_EXPORT_GLB=<file.glb>): instead of rendering, bake what the constraints above do to the skeleton into one
+# plain action and write the character, its kit and that action as a glb for a game engine. Rendering is untouched when it is unset.
+if os.environ.get("RP_EXPORT_GLB"):
+    EXPORT = os.environ["RP_EXPORT_GLB"]; NAME = os.environ.get("RP_EXPORT_NAME", ACTION)
+    sc.frame_start, sc.frame_end = f0, f1; sc.frame_set(f0); bpy.context.view_layer.update()
+    mz = bpy.data.objects.get("muzzle"); MZ = [round(c, 4) for c in mz.matrix_world.translation] if mz else None
+    for o in bpy.context.selected_objects: o.select_set(False)
+    bpy.context.view_layer.objects.active = arm; arm.select_set(True)
+    bpy.ops.object.mode_set(mode="POSE"); bpy.ops.pose.select_all(action="SELECT")
+    bpy.ops.nla.bake(frame_start=f0, frame_end=f1, only_selected=True, visual_keying=True, clear_constraints=True, use_current_action=False, bake_types={"POSE"})
+    bpy.ops.object.mode_set(mode="OBJECT")
+    baked = arm.animation_data.action
+    for o in list(bpy.data.objects):
+        if o is not arm and o.animation_data: o.animation_data_clear()
+        if o.type == "EMPTY" and o.name.split("_")[0] in ("hold", "steady", "aim"): bpy.data.objects.remove(o)
+    bpy.data.objects.remove(cam)
+    for ac in list(bpy.data.actions):
+        if ac is not baked: bpy.data.actions.remove(ac)
+    baked.name = NAME
+    os.makedirs(os.path.dirname(EXPORT), exist_ok=True)
+    bpy.ops.export_scene.gltf(filepath=EXPORT, export_format="GLB", export_apply=True, export_animations=True, export_animation_mode="ACTIONS", export_cameras=False, export_lights=False)
+    json.dump({"action": NAME, "source": ACTION, "char": CHAR, "frames": f1 - f0 + 1, "fps": sc.render.fps, **({"speed_mps": SPEED} if SPEED > 0.2 else {}), **({"muzzle_blender_xyz": MZ} if MZ else {})}, open(EXPORT[:-4] + ".json", "w"))
+    print("EXPORTED", NAME, "->", EXPORT); sys.exit(0)
 os.makedirs(OUT, exist_ok=True); n = 0; MUZZLE = []; TIP = []
 for f in os.listdir(OUT):
     if f.endswith(".png"): os.remove(os.path.join(OUT, f))

@@ -1,0 +1,1 @@
+{"action": "crouch", "source": "Crouch_Idle_Loop", "char": "cole", "frames": 71, "fps": 24, "muzzle_blender_xyz": [-0.0121, -0.3759, 0.5853], "follow": 0, "tint": ["cold", "#f2f6f7"]}

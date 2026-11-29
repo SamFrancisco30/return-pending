@@ -17,6 +17,8 @@ export function withFaces(subtitles, { first = Object.keys(PORTRAITS), also = []
   return subtitles.map(s => { const hit = (first.includes(s.who) && !seen.has(s.who)) || also.includes(s.text); seen.add(s.who); return hit && PORTRAITS[s.who] ? { ...s, card: true } : s; });
 }
 export const EQUIP = {
+  // the same piece of kit shown on the action itself: the picture holds on the blow, everything but the man goes dark, and it is named in one line
+  shieldFreeze: ([x, y]) => ({ style: "freeze", focus: [x, y], color: "#6fdcff", label: "SPECIAL EQUIPMENT", klass: "CLASS II", name: "LIGHT SHIELD", line: "Throws back all within 3 m. Then recharges.", sub: "CARRIED BY KNOX", stamp: 0.02, type: [0.3, 0.3 + 45 / 45] }),      // stamp, type: when the title lands and when the line is being typed (seconds into the hold), for the sound
   shield: (from, to) => ({
     from, to, kind: "shield", color: "#6fdcff", img: "../library/characters/knox/guard/0000.png",
     label: "SPECIAL EQUIPMENT", klass: "CLASS II", name: "LIGHT SHIELD", sub: "CARRIED BY KNOX",

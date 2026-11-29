@@ -1,0 +1,50 @@
+[
+{
+"who": "KNOX",
+"say": "[quiet, dreading the answer] Cole. [beat] Miller?"
+},
+{
+"who": "COLE",
+"say": "[long shaky breath, voice breaking] He's gone."
+},
+{
+"who": "KNOX",
+"say": "[low, thick with held-down grief] He comes home too."
+},
+{
+"who": "REYES",
+"say": "[cold, quiet, angry] Let it hit the door."
+},
+{
+"who": "DISPATCH",
+"say": "[tight, urgent] Clear. Sixteen seconds."
+},
+{
+"who": "KNOX",
+"say": "[sharp, low] Go!"
+},
+{
+"who": "FUSE",
+"say": "[quiet, strained with weight, gentle] Got him. [grunts] Lift."
+},
+{
+"who": "DISPATCH",
+"say": "[tense, counting] Eight seconds."
+},
+{
+"who": "DISPATCH",
+"say": "[urgent, voice rising] Five!"
+},
+{
+"who": "KNOX",
+"say": "[shouting at full volume] SHUT IT!"
+},
+{
+"who": "COLE",
+"say": "[gasping, spent] Shut."
+},
+{
+"who": "DISPATCH",
+"say": "[quiet, relief and sorrow together] Team Four accounted for. [soft exhale] Bring them all home."
+}
+]

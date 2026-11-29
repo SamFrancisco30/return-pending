@@ -512,6 +512,16 @@ export function renderFrame(scene: any, plates: { xray: Image; real: Image }, st
   for (const d of geo.doors) {
     const f = doorF[d.id]; const [ex, ey] = leafEnd(d, f);
     if ((d as any).heavy) continue;                       // drawn after the pulse, as a slab
+    if ((d as any).slide) {                               // a barred cell door that slides: it sits in the middle of the wall's thickness and runs back into a pocket inside the wall
+      const ux = d.axis === "v" ? 0 : 1, uy = d.axis === "v" ? 1 : 0, fit = (d as any).fit ?? { off: 0, span: [0, d.width] }, len = fit.span[1] - fit.span[0], o = f * len;      // fit: where the plate really has this wall and this opening (engine_spike/fit_doors.py)
+      if (o >= len - 1) continue;                         // fully open: all of it is inside the wall
+      const ax = d.hx + ux * fit.span[0] + uy * fit.off, ay = d.hy + uy * fit.span[0] + ux * fit.off, bx = ax + ux * (len - o), by = ay + uy * (len - o);       // only what is still across the opening shows
+      ctx.lineCap = "butt"; ctx.strokeStyle = "rgba(150,190,200,0.45)"; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+      ctx.shadowColor = "rgba(120,230,245,0.9)"; ctx.shadowBlur = 10; ctx.strokeStyle = "rgba(160,240,248,0.95)"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke(); ctx.shadowBlur = 0;
+      ctx.strokeStyle = "rgba(20,40,46,0.9)"; ctx.lineWidth = 1.2;                                                   // its bars, seen end on; they travel with the door
+      for (let q = 6 - (o % 9); q < len - o - 1; q += 9) if (q > 1) { ctx.beginPath(); ctx.moveTo(ax + ux * q - uy * 3.5, ay + uy * q + ux * 3.5); ctx.lineTo(ax + ux * q + uy * 3.5, ay + uy * q - ux * 3.5); ctx.stroke(); }
+      continue;
+    }
     ctx.lineCap = "butt";
     ctx.strokeStyle = "rgba(150,190,200,0.45)"; ctx.lineWidth = 8;
     ctx.beginPath(); ctx.moveTo(d.hx, d.hy); ctx.lineTo(ex, ey); ctx.stroke();
@@ -562,6 +572,7 @@ export function renderFrame(scene: any, plates: { xray: Image; real: Image }, st
   }
 
   // 6. entity, 7. operators
+  const EL = (st as any).engineLayer;           // when set, sprite figures are not drawn one by one
   if (style === "S2") {
     drawEntityS2(ctx, st.entity, st.t);
     for (const o of st.operators) drawOperatorS2(ctx, o);
@@ -570,12 +581,12 @@ export function renderFrame(scene: any, plates: { xray: Image; real: Image }, st
     if (!closedLapse) {
       for (const g of (st as any).ghosts ?? []) { ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = g.alpha; drawSprite(ctx, g); ctx.restore(); }     // the trail of something moving fast
       for (const m of st.mobs ?? []) {
-        if ((m as any).sprite) { ctx.save(); ctx.globalAlpha = Math.min(1, m.visible); drawSprite(ctx, m as any, "#eafcff", (m as any).flash ?? 0); ctx.restore(); }      // heat going out = the picture fading
+        if ((m as any).sprite) { if (!EL) { ctx.save(); ctx.globalAlpha = Math.min(1, m.visible); drawSprite(ctx, m as any, "#eafcff", (m as any).flash ?? 0); ctx.restore(); } }      // heat going out = the picture fading
         else drawEntityThermal(ctx, m, st.t + m.x * 0.013, false, m.species, st.unitScale ?? 1);
       }
       if (st.entity.sprite) {
         if (st.entity.visible > 0.01) {
-          drawSprite(ctx, st.entity, "#eafcff", (st.entity as any).flash ?? 0);
+          if (!EL) drawSprite(ctx, st.entity, "#eafcff", (st.entity as any).flash ?? 0);
           for (const q of st.stuck ?? []) {                    // a shaft standing out of it: only the part outside the body is drawn, the head is buried
             const c = Math.cos(q.ang), s = Math.sin(q.ang), n = 30;
             ctx.save(); ctx.globalAlpha = q.alpha; ctx.lineCap = "butt";
@@ -589,9 +600,15 @@ export function renderFrame(scene: any, plates: { xray: Image; real: Image }, st
       } else drawEntityThermal(ctx, st.entity, st.frozenAt ?? st.t, false, st.species, st.unitScale ?? 1);
       drawEntityMarker(ctx, st.entity, st.t);
     }
+    // the people shot in the 3D engine (engine_spike): one picture of every figure, framed exactly as this camera frames the map
+    if (EL && st.camera) { const { cx, cy, zoom } = st.camera; ctx.imageSmoothingEnabled = true; const lay = () => ctx.drawImage(EL, cx - SW / (2 * zoom), cy - SH / (2 * zoom), SW / zoom, SH / zoom); lay();
+      for (const u of [st.entity, ...(st.mobs ?? [])] as any[]) {        // a struck figure flashes: the same picture added to itself, only where that figure stands
+        const f = u.flash ?? 0; if (!(f > 0) || !u.sprite || closedLapse) continue;
+        ctx.save(); ctx.beginPath(); ctx.arc(u.x, u.y, u.sprite.size * 0.3, 0, Math.PI * 2); ctx.clip(); ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = Math.min(1, f); lay(); lay(); ctx.restore();
+      } }
     const spec = (id: string): OperatorSpec => st.roster?.find(r => r.id === id) ?? { id, callsign: id, kit: "recon", build: 1 };
     for (const o of st.operators) if (!o.down && !o.sprite) drawIdentityArc(ctx, o, spec(o.id), st.unitScale ?? 1);
-    for (const o of st.operators) { ctx.save(); if (o.down) ctx.globalAlpha = 0.62; if (o.sprite) { drawSprite(ctx, o, spec(o.id).color ?? "#eafcff"); if ((o.guard ?? 0) > 0.02) drawLightShield(ctx, o, o.guard!, st.unitScale ?? 1, (st as any).shieldStyle ?? "wall", st.t); } else drawOperatorThermal(ctx, o, spec(o.id), st.t, st.unitScale ?? 1); ctx.restore(); }
+    for (const o of st.operators) { ctx.save(); if (o.down) ctx.globalAlpha = 0.62; if (o.sprite) { if (!EL) drawSprite(ctx, o, spec(o.id).color ?? "#eafcff"); if ((o.guard ?? 0) > 0.02) drawLightShield(ctx, o, o.guard!, st.unitScale ?? 1, (st as any).shieldStyle ?? "wall", st.t); } else drawOperatorThermal(ctx, o, spec(o.id), st.t, st.unitScale ?? 1); ctx.restore(); }
     // callsign labels: stack downward instead of overlapping
     const placed: Rect[] = [];
     for (const o of [...st.operators].sort((p, q) => p.y - q.y)) {

@@ -1,0 +1,50 @@
+[
+{
+"who": "KNOX",
+"say": "[whisper, calm, in command] Slow. Eyes up."
+},
+{
+"who": "REYES",
+"say": "[whispering, staring, uneasy] Are they... alive?"
+},
+{
+"who": "KNOX",
+"say": "[low, quiet, matter of fact] No. [beat] Not dead either."
+},
+{
+"who": "REYES",
+"say": "[whisper, can't look away] Then what are they?"
+},
+{
+"who": "KNOX",
+"say": "[low, calm, a veteran explaining quietly, unhurried] Residents. [beat] When a place lapses, its last day never ends. Whoever was inside... stays in it. Same shift. Same round. [beat] Over and over."
+},
+{
+"who": "MILLER",
+"say": "[hushed, dry, he has seen it before] They don't eat. Don't sleep. Don't breathe. [beat] They just do the job."
+},
+{
+"who": "MILLER",
+"say": "[hushed, disbelieving] Nine years... [breath] Still walking his round."
+},
+{
+"who": "REYES",
+"say": "[whispering, tense] Can they see us?"
+},
+{
+"who": "KNOX",
+"say": "[low, steady, a quiet warning] Only if we get in the way of the work. [beat] Every Lapse has rules. Theirs, not ours. Break one... and every head in the room turns at once."
+},
+{
+"who": "REYES",
+"say": "[whisper, afraid of the answer] What are the rules here?"
+},
+{
+"who": "KNOX",
+"say": "[quiet, firm] That's what we find out. [beat] Before we touch anything."
+},
+{
+"who": "REYES",
+"say": "[whispering, realizing] He's counting them."
+}
+]

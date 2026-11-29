@@ -1,0 +1,50 @@
+[
+{
+"who": "KNOX",
+"say": "[hushed, focused, in command] Stack on me. Reyes, watch our back."
+},
+{
+"who": "DISPATCH",
+"say": "[tense, warning, lowered voice] The pulse again. [beat] It has never come through that door."
+},
+{
+"who": "KNOX",
+"say": "[whisper, clipped] Fuse. Door."
+},
+{
+"who": "MILLER",
+"say": "[tense whisper, quick] Left clear."
+},
+{
+"who": "FUSE",
+"say": "[cocky whisper, quick] Right clear."
+},
+{
+"who": "REYES",
+"say": "[whispering, unnerved] One down. One seated... [uneasy] in shackles."
+},
+{
+"who": "KNOX",
+"say": "[low, wary] Fuse, gun on the cell."
+},
+{
+"who": "KNOX",
+"say": "[low, steady] Cole, with me. Miller, left."
+},
+{
+"who": "COLE",
+"say": "[quiet, grief held down] Team Four. [long exhale] Gone."
+},
+{
+"who": "MILLER",
+"say": "[startled shout at full volume] CONTACT!"
+},
+{
+"who": "REYES",
+"say": "[screaming, horrified] Cole's in the cell!"
+},
+{
+"who": "FUSE",
+"say": "[shouting, fast, thrilled] Set!"
+}
+]

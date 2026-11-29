@@ -1,0 +1,62 @@
+[
+{
+"who": "KNOX",
+"say": "[barely a whisper, every word careful, tense] Reyes... back away. Slow."
+},
+{
+"who": "REYES",
+"say": "[sudden panicked yell] KNOX!"
+},
+{
+"who": "REYES",
+"say": "[struggling, grunting, furious and scared] Fuck! He's\u2014 he's shoving me in!"
+},
+{
+"who": "MILLER",
+"say": "[shouting, straining with effort] I'm on the door!"
+},
+{
+"who": "REYES",
+"say": "[shaky breath, hushed, dread sinking in] Knox... he's stopped looking at me. [swallows] I'm counted."
+},
+{
+"who": "KNOX",
+"say": "[urgent hiss, alarmed] Miller. Let go. [slower, forcing calm] Slow."
+},
+{
+"who": "KNOX",
+"say": "[low, grim, thinking fast] Fuse. Can you open it?"
+},
+{
+"who": "FUSE",
+"say": "[grinning, way too happy about it] I can try a charge."
+},
+{
+"who": "KNOX",
+"say": "[exhales, decided] Do it. [raising his voice] Reyes, back wall!"
+},
+{
+"who": "REYES",
+"say": "[tight, scared but ready] Clear."
+},
+{
+"who": "KNOX",
+"say": "[roaring over the noise, battle cry] They're coming for us! OPEN FIRE!"
+},
+{
+"who": "FUSE",
+"say": "[yelling, laughing wildly over gunfire] More! South passage!"
+},
+{
+"who": "COLE",
+"say": "[screaming in terror] He's got me!"
+},
+{
+"who": "KNOX",
+"say": "[bellowing through clenched teeth, straining under weight] Hold fire east! I need them close!"
+},
+{
+"who": "KNOX",
+"say": "[explosive shout] NOW! Drop them!"
+}
+]

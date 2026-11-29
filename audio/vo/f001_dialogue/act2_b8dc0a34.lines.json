@@ -1,0 +1,102 @@
+[
+{
+"who": "REYES",
+"say": "[hushed, tense, eyes on it] Open cell ahead. [breath catches] One of ours inside."
+},
+{
+"who": "KNOX",
+"say": "[whispered command, firm, controlled] Nobody touches them. Cole, confirm. Reyes, cover."
+},
+{
+"who": "COLE",
+"say": "[quiet, shaken, swallowing it] One of ours. [heavy exhale] Gone."
+},
+{
+"who": "KNOX",
+"say": "[sharp urgent whisper] Guard's on you. Out!"
+},
+{
+"who": "KNOX",
+"say": "[barely a whisper, every word careful, tense] Reyes... back away. Slow."
+},
+{
+"who": "REYES",
+"say": "[sudden panicked yell] KNOX!"
+},
+{
+"who": "REYES",
+"say": "[struggling, grunting, furious and scared] Fuck! He's\u2014 he's shoving me in!"
+},
+{
+"who": "MILLER",
+"say": "[shouting, straining with effort] I'm on the door!"
+},
+{
+"who": "REYES",
+"say": "[shaky breath, hushed, dread sinking in] Knox... he's stopped looking at me. [swallows] I'm counted."
+},
+{
+"who": "KNOX",
+"say": "[urgent hiss, alarmed] Miller. Let go. [slower, forcing calm] Slow."
+},
+{
+"who": "KNOX",
+"say": "[low, grim, thinking fast] Fuse. Can you open it?"
+},
+{
+"who": "FUSE",
+"say": "[delighted, like he was hoping someone would ask] I can try a charge."
+},
+{
+"who": "KNOX",
+"say": "[exhales, decided] Do it. [raising his voice] Reyes, back wall!"
+},
+{
+"who": "REYES",
+"say": "[tight, scared but ready] Clear."
+},
+{
+"who": "KNOX",
+"say": "[roaring over the noise, battle cry] They're coming for us! OPEN FIRE!"
+},
+{
+"who": "FUSE",
+"say": "[yelling, laughing wildly over gunfire] More! South passage!"
+},
+{
+"who": "COLE",
+"say": "[screaming in terror] He's got me!"
+},
+{
+"who": "KNOX",
+"say": "[bellowing through clenched teeth, straining under weight] Hold fire east! I need them close!"
+},
+{
+"who": "KNOX",
+"say": "[explosive shout] NOW! Drop them!"
+},
+{
+"who": "KNOX",
+"say": "[out of breath, low, concerned] Reyes. You hurt?"
+},
+{
+"who": "REYES",
+"say": "[shaken, quiet, disturbed] No. He just... counted me."
+},
+{
+"who": "KNOX",
+"say": "[quiet, firm, reassuring] Not anymore. [brisk] Move."
+},
+{
+"who": "COLE",
+"say": "[hollow, quiet, counting the dead] Two more of ours. [sighs] That makes three."
+},
+{
+"who": "MILLER",
+"say": "[uneasy, low] Where's the fourth?"
+},
+{
+"who": "KNOX",
+"say": "[grim, low] Deep block. Move."
+}
+]

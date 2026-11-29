@@ -83,7 +83,7 @@ const row = (label, text, o = {}) => ({ label, segs: [{ text, ...o }] });
       row("MISSION STATUS", "SUCCESS", { bold: true }),
       { ...person("KNOX", "A", "RETURNED", "#6fdcff", "tri"), label: "PERSONNEL" },
       person("FUSE", "B", "RETURNED", "#ffd23f", "circle"), person("REYES", "D", "RETURNED", "#b9a4ff", "diamond"),
-      person("COLE", "C", "RETURNED", "#f2f6f7", "cross"), person("MILLER", "C", "DECEASED", "#f2f6f7", "square", true),
+      person("COLE", "C", "RETURNED", "#f2f6f7", "cross"), person("MILLER", "C", "RETURNED  //  WOUNDED", "#f2f6f7", "square", true),
       row("RECOVERY TEAM 04", "4 OF 4 RECOVERED  //  DECEASED"),
       row("RECOVERED ITEMS", "TEAM 04 BEACON  //  LOCAL LOG INTACT"),
       row("NOT RECOVERED", "TRANSFER SHACKLES  //  UNCLASSIFIED  //  LEFT IN PLACE", { color: AMBER }),

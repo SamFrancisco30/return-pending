@@ -1,0 +1,65 @@
+{
+ "stability": 0.0,
+ "lines": [
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[whisper, calm, in command] Slow. Eyes up."
+  },
+  {
+   "who": "REYES",
+   "voice": "1rnYMVDXZksVr6x7pZPX",
+   "say": "[whispering, staring, uneasy] Are they... alive?"
+  },
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[low, quiet, matter of fact] No. [beat] Not dead either."
+  },
+  {
+   "who": "REYES",
+   "voice": "1rnYMVDXZksVr6x7pZPX",
+   "say": "[whisper, can't look away] Then what are they?"
+  },
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[low, calm, a veteran explaining quietly, unhurried] Residents. [beat] When a place lapses, its last day never ends. Whoever was inside... stays in it. Same shift. Same round. [beat] Over and over."
+  },
+  {
+   "who": "MILLER",
+   "voice": "iP95p4xoKVk53GoZ742B",
+   "say": "[hushed, dry, he has seen it before] They don't eat. Don't sleep. Don't breathe. [beat] They just do the job."
+  },
+  {
+   "who": "MILLER",
+   "voice": "iP95p4xoKVk53GoZ742B",
+   "say": "[hushed, disbelieving] Nine years... [breath] Still walking his round."
+  },
+  {
+   "who": "REYES",
+   "voice": "1rnYMVDXZksVr6x7pZPX",
+   "say": "[whispering, tense] Can they see us?"
+  },
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[low, steady, a quiet warning] Only if we get in the way of the work. [beat] Every Lapse has rules. Theirs, not ours. Break one... and every head in the room turns at once."
+  },
+  {
+   "who": "REYES",
+   "voice": "1rnYMVDXZksVr6x7pZPX",
+   "say": "[whisper, afraid of the answer] What are the rules here?"
+  },
+  {
+   "who": "KNOX",
+   "voice": "FV5VfeCbFVx94BzoAPwQ",
+   "say": "[quiet, firm] That's what we find out. [beat] Before we touch anything."
+  },
+  {
+   "who": "REYES",
+   "voice": "1rnYMVDXZksVr6x7pZPX",
+   "say": "[whispering, realizing] He's counting them."
+  }
+ ]
+}

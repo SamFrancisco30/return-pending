@@ -65,10 +65,10 @@ const subtitles = [
   { from: 5.9, to: 9.3, who: "REYES", text: "First one. They said it's been sealed nine years." },
   { from: 9.6, to: 12.6, who: "MILLER", text: "Still running, too. Guards, inmates, whoever was inside." },
   { from: 13.0, to: 14.2, who: "REYES", text: "And Team 04?" },
-  { from: 14.6, to: 17.6, who: "FUSE", text: "Four went in. Seven days, and nobody's called." },
+  { from: 14.6, to: 17.6, who: "FUSE", text: "Four in, none out. My kind of place." },
   { from: 17.9, to: 20.5, who: "KNOX", text: "That's why we're here. There it is." },
-  { from: 23.0, to: 28.2, who: "DISPATCH", text: "One more thing. A signal in the deep block, every twenty seconds. Source unknown." },
-  { from: 30.6, to: 32.5, who: "REYES", text: "And if they're still alive?" },
+  { from: 23.0, to: 28.2, who: "DISPATCH", text: "One more thing. A pulse in the deep block, every twenty seconds. Source unknown." },
+  { from: 30.6, to: 32.5, who: "REYES", text: "And if they're not alive?" },
   { from: 32.8, to: 34.7, who: "DISPATCH", text: "Then you bring them home." },
   { from: 35.1, to: 38.1, who: "MILLER", text: "Mask sealed, Reyes. I'm not carrying you back." },
 ];
