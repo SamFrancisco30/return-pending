@@ -1,0 +1,1 @@
+{"action": "crouch", "source": "Crouch_Idle_Loop", "char": "harlan", "frames": 71, "fps": 24, "muzzle_blender_xyz": [0.4519, -0.6738, 0.7091], "follow": 0, "tint": ["client", "#ffe7b0"]}

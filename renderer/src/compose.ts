@@ -2,6 +2,7 @@
 // Scene space is 2048x1152; output is scaled to the output canvas size.
 import { createCanvas, loadImage, GlobalFonts, type SKRSContext2D, type Image, type Canvas } from "@napi-rs/canvas";
 import { buildGeometry, type Rect } from "./geometry.ts";
+import { drawSwampFx, drawSwampUnder, SWAMP_KINDS, SWAMP_UNDER } from "./swamp_fx.ts";
 import { drawEquipCard, doorJolt, drawDoorFx, drawGunfire, drawProps, drawHudExtras, applyCollapse, drawWireframe, drawPulse, drawSwap, drawImpacts, drawOrdnance, drawPulseHud, drawHeavyDoor, drawRopes, drawSounds, type Rope, type SoundRing, type DoorFx, type Shot, type Prop, type HudExtras, type Pulse, type Boundary, type SwapFx, type Impact, type PulseHud } from "./fx.ts";
 import { drawOperatorThermal, drawCallsign, callsignWidth, drawEntityThermal, drawFootprints, drawResidue, drawIdentityArc, drawIcon, rgba, type OperatorSpec, type Footprint, type Gait, type EntityState } from "./thermal.ts";
 
@@ -23,6 +24,18 @@ function drawLightShield(ctx: SKRSContext2D, u: { x: number; y: number; heading:
   ctx.save(); ctx.translate(u.x, u.y); ctx.rotate(u.heading * Math.PI / 180); ctx.globalCompositeOperation = "lighter"; ctx.lineCap = "butt"; ctx.lineJoin = "round";
   const arc = (a0: number, a1: number, w: number, col: string) => { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.arc(cx, 0, Rc, a0, a1); ctx.stroke(); };
   for (const sgn of [-1, 1]) { ctx.strokeStyle = `rgba(${C},${0.4 * k})`; ctx.lineWidth = 1.1 * sc; ctx.beginPath(); ctx.moveTo(27 * sc, sgn * 13 * sc); ctx.lineTo(cx + Rc * Math.cos(half), sgn * Rc * Math.sin(half)); ctx.stroke(); }      // thrown from the plate's two edges
+  if (style === "daylight") {                  // the colour feed: in sunlight the wall is a pane of bent air, not neon. Nearly clear, a thin bright edge, a slow glint
+    ctx.globalCompositeOperation = "source-over";                                                                                            // (the lines thrown from the plate's edges above stay: they are faint)
+    const inner = Rc - (10 + 8 * fl) * sc, outer = Rc + (10 + 8 * fl) * sc;
+    ctx.beginPath(); ctx.arc(cx, 0, outer, -half, half); ctx.arc(cx, 0, inner, half, -half, true); ctx.closePath();
+    ctx.fillStyle = `rgba(214,236,246,${0.13 * k + 0.22 * fl})`; ctx.fill();
+    ctx.strokeStyle = `rgba(255,255,255,${0.55 * k + 0.4 * fl})`; ctx.lineWidth = 1.4 * sc; ctx.beginPath(); ctx.arc(cx, 0, outer, -half, half); ctx.stroke();
+    ctx.strokeStyle = `rgba(150,190,210,${0.35 * k})`; ctx.lineWidth = 1 * sc; ctx.beginPath(); ctx.arc(cx, 0, inner, -half, half); ctx.stroke();
+    const gl = ((t * 0.35) % 1) * 2 - 1, ga = gl * half;                       // a highlight that slides across the pane
+    ctx.strokeStyle = `rgba(255,255,255,${0.5 * k * (1 - Math.abs(gl))})`; ctx.lineWidth = 3 * sc; ctx.beginPath(); ctx.arc(cx, 0, Rc, ga - 0.06, ga + 0.06); ctx.stroke();
+    if (fl > 0) { ctx.globalCompositeOperation = "lighter"; ctx.strokeStyle = `rgba(255,250,235,${0.6 * fl})`; ctx.lineWidth = (6 + 10 * fl) * sc; ctx.beginPath(); ctx.arc(cx, 0, Rc, -half, half); ctx.stroke(); }
+    ctx.restore(); return;
+  }
   if (style === "hex") {
     const N = 7, step = 2 * half / N, r = Rc * step / Math.sqrt(3);
     for (let i = 0; i < N; i++) { const a = -half + step * (i + 0.5), px = cx + Rc * Math.cos(a), py = Rc * Math.sin(a), edge = 1 - 0.55 * Math.abs(i - (N - 1) / 2) / ((N - 1) / 2), sh = 0.5 + 0.5 * Math.sin(t * 5 + i * 1.3);
@@ -456,7 +469,7 @@ export function renderFrame(scene: any, plates: { xray: Image; real: Image }, st
 
   // 1. X-ray base
   const wire = closedLapse ? 1 : 0;
-  ctx.filter = style === "S2" ? "brightness(0.7) saturate(0.8)" : `brightness(${(0.85 * (1 - 0.82 * wire)).toFixed(3)}) saturate(${0.7 * (1 - wire)})`;
+  ctx.filter = (plates as any).grade ?? (style === "S2" ? "brightness(0.7) saturate(0.8)" : `brightness(${(0.85 * (1 - 0.82 * wire)).toFixed(3)}) saturate(${0.7 * (1 - wire)})`);      // grade: a plate that sets its own (the colour feed: "none")
   const fit = (plates as any).fit ?? { sx: 1, sy: 1, dx: 0, dy: 0 };
   ctx.drawImage(plates.xray, fit.dx, fit.dy, plates.xray.width * fit.sx * (SW / plates.xray.width), plates.xray.height * fit.sy * (SH / plates.xray.height)); ctx.filter = "none";
   drawWireframe(ctx, geo.walls, wire, st.t);
@@ -536,7 +549,8 @@ export function renderFrame(scene: any, plates: { xray: Image; real: Image }, st
   }
 
   if (!closedLapse) for (const d of geo.doors) drawDoorFx(ctx, d as any, leafEnd(d, doorF[d.id]), st.doorFx?.[d.id], st.t);
-  drawProps(ctx, st.props ?? [], st.t);
+  drawProps(ctx, (st.props ?? []).filter((p: any) => !SWAMP_KINDS.has(p.kind)), st.t);
+  drawSwampUnder(ctx, (st.props ?? []).filter((p: any) => SWAMP_UNDER.has(p.kind)), st.t);
   if (!closedLapse) drawPulse(ctx, st.pulse, st.boundary, st.t);
   for (const d of geo.doors) if ((d as any).heavy) {
     if ((d as any).art && (d as any)._img) {             // a double door from a picture: the top half slides up, the bottom half down, each out of sight behind the frame
@@ -628,6 +642,7 @@ export function renderFrame(scene: any, plates: { xray: Image; real: Image }, st
   for (const q of (st as any).tethers ?? []) drawTether(ctx, q);
   drawOrdnance(ctx, (st as any).ordnance);
   drawSwap(ctx, st.swaps ?? []);
+  drawSwampFx(ctx, (st.props ?? []).filter((p: any) => SWAMP_KINDS.has(p.kind) && !SWAMP_UNDER.has(p.kind)), st.t);
 
   // 8. map event tags (e.g. a door state change)
   for (const ev of st.events ?? []) {

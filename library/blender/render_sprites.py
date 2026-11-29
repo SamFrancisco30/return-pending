@@ -163,6 +163,69 @@ if CHAR == "guard":                                      # a prison officer: wha
     for sx in (-1, 1): box("epaulette", (hd.x + sx * 0.21, hd.y + 0.01, hd.z - 0.10), (0.13, 0.11, 0.03), "chest", M_KIT, bevel=0.01)
     box("baton", (hr.x, hr.y - 0.24, hr.z), (0.05, 0.62, 0.05), "hand_r", M_GUN, bevel=0.015)
     arm.scale = (1.06, 1.10, 1.03)
+# ---- episode 1. Helpers used only by the two builds below (the Skunk Ape and the client): a fixed offset laid over what the clip does
+# with one bone, every frame, done with constraints so it also bakes into the engine export.
+def bone_axes(key):                                  # which local axis of a bone points across the body (world X) and which front to back (world Y)
+    m = arm.data.bones[bone(key)].matrix_local.to_3x3().inverted(); return (m @ Vector((1, 0, 0))).normalized(), (m @ Vector((0, 1, 0))).normalized()
+def add_rot(key, deg, axis=None):                    # + = bent forward (the top of the bone goes the way the figure faces)
+    from mathutils import Quaternion
+    ax = axis if axis is not None else bone_axes(key)[0]
+    e = bpy.data.objects.new("steady_bend_" + key, None); bpy.context.collection.objects.link(e); e.rotation_mode = "QUATERNION"; e.rotation_quaternion = Quaternion(ax, math.radians(deg))
+    c = arm.pose.bones[bone(key)].constraints.new("COPY_ROTATION"); c.target = e; c.target_space = "LOCAL"; c.owner_space = "LOCAL"; c.mix_mode = "BEFORE"; return e
+def add_scale(key, lat, along, depth, inherit=None):  # scale a bone across the body, along its length and front to back, on top of the clip
+    if inherit: arm.data.bones[bone(key)].inherit_scale = inherit
+    xa = bone_axes(key)[0]; s3 = [depth, along, depth]; s3[0 if abs(xa.x) >= abs(xa.z) else 2] = lat; s3[1] = along
+    e = bpy.data.objects.new("steady_size_" + key, None); bpy.context.collection.objects.link(e); e.scale = s3
+    c = arm.pose.bones[bone(key)].constraints.new("COPY_SCALE"); c.target = e; c.target_space = "LOCAL"; c.owner_space = "LOCAL"; c.use_offset = True; return e
+def hat(centre, up, key, m_crown, m_brim, m_band):     # HARLAN's wide-brimmed hunting hat: a broad flat brim, a pinched crown, a dark band. From above it is a big disc.
+    q = Vector((0, 0, 1)).rotation_difference(up).to_euler(); parts = []
+    for nm, r, dep, dz, m in (("hat_brim", 0.215, 0.026, 0.0, m_brim), ("hat_band", 0.112, 0.04, 0.030, m_band), ("hat_crown", 0.102, 0.12, 0.085, m_crown)):
+        c = centre + up * dz; bpy.ops.mesh.primitive_cylinder_add(location=c, rotation=q, radius=r, depth=dep, vertices=32); o = bpy.context.object; o.name = nm
+        if nm == "hat_crown": o.scale = (1.0, 1.12, 1.0)
+        bv = o.modifiers.new("b", "BEVEL"); bv.width = 0.012; bv.segments = 2; bpy.context.view_layer.update(); attach(o, key, m); parts.append(o)
+    return parts
+if CHAR == "skunk":
+    # The Skunk Ape: the same mannequin made into a big stooped ape. Every bone keeps doing what the clip does; over that, per bone, a fixed
+    # forward bend (the hunch) and a fixed size: a chest and shoulders far too broad, long heavy arms, short thick legs, a small head set low.
+    NAMES.update({"spine1": ["spine_01", "DEF-spine.001"], "spine2": ["spine_02", "DEF-spine.002"], "neck": ["neck_01", "DEF-neck"], "clav_l": ["clavicle_l", "DEF-shoulder.L"], "clav_r": ["clavicle_r", "DEF-shoulder.R"]})
+    M_FUR = mat("fur", 0.0, 0.0, 0.92)                # the matted hair over the shoulders: the same heat as the body (one clean bright mass), a little dimmer
+    ch, hd = P("chest"), P("head")
+    ball("hump", (ch.x, ch.y + 0.10, ch.z + 0.10), (0.15, 0.11, 0.10), "chest", M_FUR)          # the hump between the shoulder blades
+    ball("mantle", (ch.x, ch.y + 0.06, ch.z + 0.09), (0.19, 0.13, 0.08), "chest", M_FUR)          # and a shaggy mantle over it, ragged at the edge
+    for i in range(13):
+        t = math.radians(-20 + i * 18.3); x, y = math.cos(t) * 0.19, math.sin(t) * 0.13
+        ball("shag", (ch.x + x, ch.y + 0.06 + y, ch.z + 0.07 - 0.02 * (i % 2)), (0.055, 0.055, 0.045), "chest", M_FUR)
+    SK_SCALE = (1.50, 1.50, 1.50); LEG = 0.80
+    add_scale("spine2", 1.12, 1.0, 1.10); add_scale("chest", 1.32, 1.0, 1.15, "NONE")
+    add_scale("neck", 1.40, 0.80, 1.30, "NONE"); add_scale("head", 0.86, 0.86, 0.86, "NONE")
+    for s_ in "lr":
+        add_scale("clav_" + s_, 1.30, 1.55, 1.30, "NONE"); add_scale("upper_" + s_, 1.30, 1.50, 1.30, "NONE")
+        add_scale("thigh_" + s_, 1.45, LEG, 1.45, "NONE"); arm.data.bones[bone("shin_" + s_)].inherit_scale = "ALIGNED"; arm.data.bones[bone("foot_" + s_)].inherit_scale = "ALIGNED"
+    BEND = {"spine1": 10, "spine2": 16, "chest": 18, "neck": 30, "head": -42}         # about 75 degrees of stoop down the back and neck, the head brought back up to look ahead
+    for k, deg in BEND.items(): add_rot(k, deg)
+    # the shorter legs would leave it standing in the air: lower it by what they lost; and spread the heat over its own height, not a man's
+    th, ft = P("thigh_l"), P("foot_l"); arm.location.z = -(1 - LEG) * (th.z - ft.z) * SK_SCALE[2]
+    for m_ in bpy.data.materials:
+        for n_ in (m_.node_tree.nodes if m_.use_nodes else []):
+            if n_.type == "MAP_RANGE" and abs(n_.inputs[2].default_value - 1.75) < 1e-6: n_.inputs[2].default_value = 2.35
+    arm.scale = SK_SCALE
+if BASE == "harlan":
+    # HARLAN PIKE, the client: a big-game hunter in his sixties. Khaki shirt and trousers, a hunting vest, the wide-brimmed hat (his signature from
+    # above), a cartridge belt with the revolver holstered on the right hip. Weapons are built later in the posed body.
+    M_SHIRT, M_VEST, M_DARK, M_HAT = mat("shirt", 0.05, 0.0, 0.95), mat("vest", 0.05, 0.0, 0.72), mat("leather", 1.0, 0.0, 0.85), mat("hat", 1.0, 1.0, 1.0)     # class values as M_CLOTH / M_GUN (the PNG stores them sRGB-encoded)
+    M_ARMS = mat("arms", 0.2, 0.0, 1.0)                 # rifle and revolver: bright and chunky, with dark details
+    body.data.materials[1] = M_SHIRT
+    for p in body.data.polygons:
+        c = body.matrix_world @ (sum((V[i].co for i in p.vertices), Vector()) / len(p.vertices)); p.material_index = 0 if (abs(c.x) > 0.70 or c.z > 1.52) else 1     # hands and face bare
+    hd, ch, hp = P("head"), P("chest"), P("hips")
+    if PROC != "dragged": hat(Vector((hd.x, hd.y - 0.01, hd.z + 0.19)), Vector((0, 0, 1)), "head", M_HAT, M_HAT, M_DARK)
+    box("vest", (ch.x, ch.y - 0.005, ch.z - 0.03), (0.37, 0.27, 0.40), "chest", M_VEST, bevel=0.06)
+    for sx in (-1, 1): box("vest_pocket", (ch.x + sx * 0.10, ch.y - 0.14, ch.z - 0.12), (0.10, 0.04, 0.10), "chest", M_DARK, bevel=0.012)
+    box("belt", (hp.x, hp.y, hp.z + 0.05), (0.38, 0.27, 0.07), "hips", M_DARK, bevel=0.025)
+    box("holster", (hp.x - 0.21, hp.y + 0.01, hp.z - 0.06), (0.07, 0.13, 0.20), "hips", M_DARK, bevel=0.015)
+    if CHAR != "harlan_pistol":                         # the revolver in its holster: the grip shows above it
+        box("holster_grip", (hp.x - 0.21, hp.y + 0.03, hp.z + 0.07), (0.055, 0.09, 0.08), "hips", M_ARMS, bevel=0.012)
+    arm.scale = (0.98, 0.98, 1.0)
 arm.data.pose_position = "POSE"
 
 # ---- the action
@@ -233,6 +296,62 @@ if TAC and BASE in OPS and not NOWEAPON:
             keys(hr, [(0, READY_H), (6, (-0.30, 0.30, 0.26)), (8, (-0.30, 0.32, 0.28)), (11, (-0.10, -0.60, -0.02)), (13, (0.04, -0.54, -0.26)), (17, (-0.31, -0.08, -0.52)), (20, READY_H)])   # 17: down to the belt, where the hatchet is put away
             twist(CHEST, [(0, 0), (6, -22), (8, -24), (11, 6), (13, 12), (17, 0), (20, 0)])
 
+# ---- the Skunk Ape's own movements
+if CHAR == "skunk" and PROC == "reverse":   # played backwards (going down into the mud is getting up out of it, reversed)
+    fcs = list(getattr(act, "fcurves", None) or [])
+    if not fcs:
+        for ly in act.layers:
+            for st in ly.strips:
+                for cb in st.channelbags: fcs += list(cb.fcurves)
+    for fc in fcs:
+        for kp in fc.keyframe_points:
+            hl, hr_ = kp.handle_left.copy(), kp.handle_right.copy(); kp.co.x = f0 + f1 - kp.co.x
+            kp.handle_left = (f0 + f1 - hr_.x, hr_.y); kp.handle_right = (f0 + f1 - hl.x, hl.y)
+        fc.update()
+if CHAR == "skunk" and PROC == "drag":                # walking off with something heavy: the right arm hangs back and down behind it, fist closed on it
+    hold("r", (-0.24, 0.24, -0.22), (-0.22, 0.52, -0.46))
+# ---- the client's own movements
+def hold_from(base_key, side_keys, pts):              # like hold(), but the aim points ride on another bone (hips for a leg)
+    arm.data.pose_position = "REST"; bpy.context.view_layer.update(); b0 = arm.matrix_world @ arm.pose.bones[bone(base_key)].head; made = []
+    for key, off in zip(side_keys, pts):
+        e = bpy.data.objects.new("hold_" + key, None); bpy.context.collection.objects.link(e); e.location = (b0.x + off[0], b0.y + off[1], b0.z + off[2])
+        bpy.context.view_layer.update(); w = e.matrix_world.copy(); e.parent = arm; e.parent_type = "BONE"; e.parent_bone = bone(base_key); bpy.context.view_layer.update(); e.matrix_world = w
+        c = arm.pose.bones[bone(key)].constraints.new("DAMPED_TRACK"); c.target = e; c.track_axis = "TRACK_Y"; made.append(e)
+    arm.data.pose_position = "POSE"; bpy.context.view_layer.update(); return made
+if BASE == "harlan":
+    if PROC == "dragged":                             # on his back, pulled along by one ankle: the pose LayToIdle starts in, held, arms trailing past his head
+        sc_ = bpy.context.scene; sc_.frame_set(f0); bpy.context.view_layer.update()
+        keep = {pb.name: (pb.location.copy(), pb.rotation_quaternion.copy(), pb.scale.copy()) for pb in arm.pose.bones}
+        arm.animation_data.action = None
+        for pb in arm.pose.bones: pb.location, pb.rotation_quaternion, pb.scale = keep[pb.name]
+        f1 = f0 + 24; bpy.context.view_layer.update()
+        el, hl_ = hold("l", (0.24, 0.03, 0.30), (0.30, 0.06, 0.62)); er, hr = hold("r", (-0.24, 0.03, 0.30), (-0.26, 0.06, 0.60))
+        hold_from("hips", ("thigh_r", "shin_r"), ((-0.10, -0.30, -0.34), (-0.10, -0.56, -0.66)))     # the right leg up, held
+        keys(hl_, [(0, (0.30, 0.06, 0.62)), (12, (0.36, 0.02, 0.60)), (24, (0.30, 0.06, 0.62))]); keys(hr, [(0, (-0.26, 0.06, 0.60)), (12, (-0.20, 0.10, 0.62)), (24, (-0.26, 0.06, 0.60))])
+        bpy.context.scene.frame_set(f0); bpy.context.view_layer.update(); hb = arm.pose.bones[bone("head")]; Mh = arm.matrix_world @ hb.matrix
+        hat(Mh.translation + Vector((0, 0, 0.15)) + (Mh.to_3x3().col[1].normalized() * 0.06), Vector((0, 0, 1)), "head", M_HAT, M_HAT, M_DARK)     # knocked down over his face
+    elif CHAR == "harlan" and not NOWEAPON:
+        SHOULDERED = not CARRY
+        CHEST = steady("chest", 1.0 if SHOULDERED else 0.8); steady("head", 0.8)
+        if "Jog" in ACTION or "Sprint" in ACTION:
+            steady("hips", 0.85)
+            for k in ("thigh_l", "thigh_r"): steady(k, 0.3)
+            for k in ("shin_l", "shin_r"): steady(k, 0.6)
+        if SHOULDERED:                                # the scoped rifle in the right shoulder, left hand out under the fore-end
+            RE, RH = (-0.34, -0.02, -0.22), (-0.15, -0.26, 0.02); er, hr = hold("r", RE, RH); hold("l", (0.14, -0.28, -0.22), (-0.17, -0.50, -0.02))
+            KICK = {"recoil": [(0, 0), (1, 0.09), (3, 0.06), (9, 0), (12, 0)]}.get(PROC)
+            if KICK:
+                f1 = f0 + KICK[-1][0]; kick = lambda p, k: (p[0], p[1] + k, p[2])
+                keys(er, [(f, kick(RE, k)) for f, k in KICK]); keys(hr, [(f, kick(RH, k)) for f, k in KICK]); twist(CHEST, [(f, -60 * k) for f, k in KICK])
+        else:                                         # carried at port arms, across the chest, muzzle up to the left
+            hold("r", (-0.30, -0.02, -0.28), (-0.10, -0.27, -0.17)); hold("l", (0.30, -0.14, -0.25), (0.15, -0.44, -0.10))
+    elif CHAR == "harlan_pistol" and "Sitting" in ACTION:   # sat down on the ground, legs out in front, the revolver still in his hand on his thigh
+        arm.location.z = -0.40; bpy.context.view_layer.update()
+        for k, sx in (("shin_l", 1), ("shin_r", -1)):
+            bpy.context.scene.frame_set(f0); bpy.context.view_layer.update(); kn = arm.matrix_world @ arm.pose.bones[bone(k)].head
+            e = bpy.data.objects.new("steady_legout_" + k, None); bpy.context.collection.objects.link(e); e.location = (kn.x + sx * 0.08, kn.y - 0.70, 0.02)
+            c = arm.pose.bones[bone(k)].constraints.new("DAMPED_TRACK"); c.target = e; c.track_axis = "TRACK_Y"
+        add_rot("head", 18)                           # dazed: head down
 # ---- kneeling: the clip lays the trailing leg out straight behind, which from above reads as a leg a metre and a half long.
 # Bring the trailing thigh and shin most of the way back under the body.
 if "Kneeling" in ACTION:
@@ -356,6 +475,31 @@ if BASE in OPS and BASE != "knox" and not NOWEAPON:
                  part("mag", g + 0.10, (0.09, 0.075, 0.05), M_KIT, lat=0.085), part("handguard", g + 0.30, (0.085, 0.26, 0.07)), part("barrel", g + 0.50, (0.045, 0.16, 0.04)), part("muzzle", g + 0.60, (0.06, 0.05, 0.05), M_KIT)]
         if not CARRY and KICK: ride(rifle)
 
+# ---- HARLAN's weapons. The scoped bolt-action rifle: carried across the chest, or shouldered and pointed (fixed to the chest, so it stays level
+# and true). The revolver: in the right hand once the rifle is gone.
+if BASE == "harlan" and CHAR != "harlan_bare":
+    bpy.context.scene.frame_set(f0); bpy.context.view_layer.update()
+    hand = arm.matrix_world @ arm.pose.bones[bone("hand_r")].head; chest = arm.matrix_world @ arm.pose.bones[bone("chest")].head
+    def hpart(name, org, d, key, fwd, size, m, lat=0.0, dz=0.0, bevel=0.012):
+        side = Vector((-d.y, d.x, 0)); yaw = math.atan2(d.y, d.x) - math.pi / 2; c = org + d * fwd + side * lat
+        return box(name, (c.x, c.y, org.z + dz), size, key, m, rot=(0, 0, yaw), bevel=bevel)
+    if CHAR == "harlan":
+        if CARRY: org = Vector((chest.x - 0.02, chest.y - 0.25, chest.z - 0.10)); d = Vector((0.62, -0.78, 0)).normalized(); g = -0.12
+        else: org = Vector((chest.x - 0.13, chest.y - 0.30, chest.z + 0.14)); d = Vector((0.0, -1, 0)); g = 0.0
+        R = lambda *a, **k: hpart(a[0], org, d, "chest", g + a[1], a[2], a[3], **k)
+        rifle = [R("stock", -0.25, (0.125, 0.36, 0.11), M_ARMS, bevel=0.025), R("receiver", 0.06, (0.10, 0.26, 0.095), M_ARMS),
+                 R("scope", 0.06, (0.07, 0.30, 0.07), M_ARMS, dz=0.085, bevel=0.02), R("scope_eye", -0.10, (0.085, 0.035, 0.085), M_DARK, dz=0.085), R("scope_obj", 0.22, (0.09, 0.035, 0.09), M_DARK, dz=0.085),
+                 R("bolt_knob", 0.10, (0.06, 0.06, 0.06), M_DARK, lat=-0.09), R("forend", 0.30, (0.095, 0.24, 0.085), M_ARMS), R("barrel", 0.56, (0.062, 0.36, 0.055), M_ARMS), R("muzzle", 0.75, (0.075, 0.045, 0.065), M_DARK)]
+        KICK = globals().get("KICK")
+        if KICK and not CARRY:                        # it comes straight back into the shoulder with the hands
+            inv = (arm.matrix_world @ arm.pose.bones[bone("chest")].matrix).to_3x3().inverted()
+            for o in rifle:
+                for fr, k in KICK: o.delta_location = inv @ Vector((0, k, 0)); o.keyframe_insert("delta_location", frame=f0 + fr)
+    if CHAR == "harlan_pistol":                       # a big long-barrelled revolver, chunky so it reads from above: the cylinder bulges either side
+        org = Vector((hand.x, hand.y, hand.z)); d = Vector((0.0, -1, 0)); RV = lambda *a, **k: hpart(a[0], org, d, "hand_r", a[1], a[2], a[3], **k)
+        RV("rv_frame", 0.08, (0.07, 0.16, 0.075), M_ARMS); RV("rv_cylinder", 0.10, (0.11, 0.09, 0.09), M_ARMS, bevel=0.02)
+        RV("rv_barrel", 0.25, (0.06, 0.21, 0.055), M_ARMS); RV("muzzle", 0.365, (0.065, 0.035, 0.06), M_DARK)
+        fist("r")
 # ---- KNOX's pump shotgun. It rides at his right hip and always lies along the way he faces (it is not glued to the
 # wrist), so from above it reads as a gun carried at the hip: wide stock, receiver, fat ribbed pump, thin barrel.
 if CHAR == "knox" and VAR == "v1":                     # first pass: a plain long box in the right hand

@@ -123,6 +123,12 @@ func _ready() -> void:
 	var env := Environment.new(); env.background_mode = Environment.BG_CLEAR_COLOR; cam.environment = env; vp.add_child(cam); cam.current = true
 	post = SubViewport.new(); post.size = Vector2i(W, H); post.transparent_bg = true; post.disable_3d = true; post.render_target_update_mode = SubViewport.UPDATE_ALWAYS; add_child(post)
 	var rect := ColorRect.new(); rect.size = Vector2(W, H); post_mat = ShaderMaterial.new(); post_mat.shader = preload("res://figure_post.gdshader")
+	var REAL: bool = args.get("real", "") == "1"         # real=1: the figures in their own colours under a low sun, for the colour feed
+	if REAL:
+		cam.far = 25.02                                  # the ground is at height 0 and the camera at 25: whatever is below the mud surface is not drawn
+		post_mat.shader = preload("res://real_post.gdshader"); cam.cull_mask = 2
+		env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR; env.ambient_light_color = Color(0.62, 0.66, 0.74); env.tonemap_mode = Environment.TONE_MAPPER_FILMIC; env.ssao_enabled = true; env.ssao_radius = 0.6; env.ssao_intensity = 2.5
+		var sun := DirectionalLight3D.new(); sun.light_color = Color(1.0, 0.86, 0.68); sun.light_energy = 2.7; sun.layers = 2; add_child(sun); sun.rotation = Basis.looking_at(Vector3(1.0, -0.75, 0.28).normalized(), Vector3.UP).get_euler(); env.ambient_light_energy = 0.45
 	post_mat.set_shader_parameter("src", vp.get_texture()); rect.material = post_mat; post.add_child(rect)
 	var wearer: String = args.get("blockout", ""); var eye: Camera3D = null; var bvp: SubViewport = null
 	if wearer != "":
@@ -137,7 +143,7 @@ func _ready() -> void:
 		var d: Dictionary = T.actors[id]; actors[id] = {}; state[id] = -2
 		for ch in d.chars:
 			var a := Actor.new(); add_child(a); a.name = "%s_%s" % [id, ch]
-			a.setup(ch, Color(d.chars[ch].tint), d.chars[ch].mode, wearer != "", false)
+			a.setup(ch, Color(d.chars[ch].tint), d.chars[ch].mode, wearer != "" or args.get("real", "") == "1", false)
 			if wearer == "": a.set_size(d.scale)                   # larger than life is for the overhead feed only
 			a.visible = false; actors[id][ch] = a
 		for c in d.clips:
@@ -158,6 +164,7 @@ func _ready() -> void:
 			a.position = Vector3((p[0] - T.origin[0]) / k, 0, (p[1] - T.origin[1]) / k); a.rotation.y = atan2(cos(h), sin(h))
 			a.visible = p.size() < 4 or p[3] > 0.05
 			if p.size() >= 4: a.set_cool(clamp(p[3], 0.0, 1.0))
+			if p.size() >= 4 and args.get("real", "") == "1": a.position.y = -1.15 * (1.0 - clamp(p[3], 0.0, 1.0))     # the colour feed: no heat to lose, so it is really under the mud (the camera sees nothing below the ground)
 			if ci != state[id]:
 				a.clip = "" if state[id] >= 0 and d.clips[state[id]].char != c.char else a.clip      # coming back to a character: its action starts again
 				a.play(c.action, 0.0 if state[id] == -2 or a.clip == "" else 0.12, 1 if c.get("loop", false) else 0); state[id] = ci

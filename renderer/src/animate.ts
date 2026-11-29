@@ -282,7 +282,7 @@ function mapState(t: number): FrameState {
   const blasts = (tl.blasts ?? []).map((b: any) => ({ x: b.x, y: b.y, r: b.r ?? 150, age: t - b.t, seed: Math.floor(b.t * 1000) })).filter((b: any) => b.age >= 0 && b.age < 2.4);
   const lobs = (tl.throws ?? []).filter((q: any) => t >= q.t0 && t < q.t1).map((q: any) => { const u = (t - q.t0) / (q.t1 - q.t0); return { x: q.from[0] + (q.to[0] - q.from[0]) * u, y: q.from[1] + (q.to[1] - q.from[1]) * u, h: Math.sin(u * Math.PI), spin: u * 9 }; });
   const charges = (process.env.RP_ENGINE_LAYER ? [] : tl.charges ?? []).filter((q: any) => t >= q.from && t < q.to).map((q: any) => ({ x: q.x, y: q.y, rot: q.rot ?? 0, age: t - q.from, left: q.to - t, life: q.to - q.from, on: Math.floor((t - q.from) * (q.to - t < 1 ? 10 : 4)) % 2 === 0 }));
-  const repels = (tl.repels ?? []).map((q: any) => ({ x: q.x, y: q.y, heading: q.heading ?? 0, power: q.power ?? 1, age: t - q.t })).filter((q: any) => q.age >= -0.5 && q.age < 0.8);
+  const repels = (tl.repels ?? []).map((q: any) => ({ x: q.x, y: q.y, heading: q.heading ?? 0, power: q.power ?? 1, age: t - q.t, look: q.look ?? tl.repelLook })).filter((q: any) => q.age >= -0.5 && q.age < 0.8);
   const repelShake = repels.reduce((m: number, q: any) => Math.max(m, q.age >= 0 && q.age < 0.35 ? 16 * q.power * (1 - q.age / 0.35) : 0), 0);
   const tethers = (tl.tethers ?? []).map((q: any) => ({ ax: q.x, ay: q.y, age: t - q.t, dur: q.dur ?? 0.7 })).filter((q: any) => q.age >= 0 && q.age < q.dur);
   const blastShake = blasts.reduce((m: number, b: any) => Math.max(m, b.age < 0.6 ? (b.r / 150) * 18 * (1 - b.age / 0.6) : 0), 0);

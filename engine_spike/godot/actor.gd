@@ -3,6 +3,21 @@ class_name Actor extends Node3D
 # (a rifle slung on the back in one, in the hands in another). Drawn in thermal for the overhead camera (layer 1) and,
 # when asked, a second time in plain colour for the helmet camera (layer 2).
 const THERMAL := preload("res://thermal.gdshader")
+# real-colour clothes for the colour overhead feed (layer.gd real=1) and the helmet blockouts; a part not listed keeps the plain blockout grey
+const PALETTE := {          # keyed by part (the mesh's name from Blender: helmet, carrier, pack, shield ...) first, then by material
+	"knox": {"body": Color(0.17, 0.22, 0.30), "carrier": Color(0.50, 0.42, 0.30), "helmet": Color(0.42, 0.39, 0.33), "pack": Color(0.36, 0.31, 0.23), "mag_pouch": Color(0.45, 0.38, 0.27),
+		"shield": Color(0.34, 0.37, 0.40), "kit": Color(0.45, 0.38, 0.27), "gun": Color(0.07, 0.07, 0.08)},
+	"hound": {"body": Color(0.44, 0.37, 0.29), "carrier": Color(0.22, 0.25, 0.16), "helmet": Color(0.27, 0.29, 0.20), "pack": Color(0.30, 0.22, 0.14), "kit": Color(0.24, 0.27, 0.17), "gun": Color(0.10, 0.08, 0.06)},
+	"reyes": {"body": Color(0.21, 0.21, 0.25), "carrier": Color(0.40, 0.40, 0.44), "helmet": Color(0.30, 0.30, 0.34), "pack": Color(0.33, 0.32, 0.36), "kit": Color(0.38, 0.38, 0.42), "gun": Color(0.06, 0.06, 0.07)},
+	"harlan": {"body": Color(0.52, 0.46, 0.31), "skin": Color(0.72, 0.55, 0.42), "shirt": Color(0.56, 0.49, 0.33), "vest": Color(0.26, 0.19, 0.12), "leather": Color(0.32, 0.21, 0.12), "hat": Color(0.70, 0.64, 0.49), "arms": Color(0.22, 0.16, 0.11), "cloth": Color(0.55, 0.48, 0.33)},
+	"skunk": {"body": Color(0.30, 0.20, 0.13), "skin": Color(0.30, 0.20, 0.13), "fur": Color(0.44, 0.31, 0.19)},
+}
+static var _GRAIN: ImageTexture = (func():           # made at once (a NoiseTexture2D fills in later, after the first frames are already shot)
+	var n := FastNoiseLite.new(); n.frequency = 0.09; n.fractal_octaves = 3; var im := n.get_seamless_image(256, 256)
+	im.convert(Image.FORMAT_RGB8)
+	for y in 256:
+		for x in 256: var v := 0.74 + 0.26 * im.get_pixel(x, y).r; im.set_pixel(x, y, Color(v, v, v))
+	return ImageTexture.create_from_image(im)).call()
 const HEATS := {"ember": [0.42, 0.22, 1.0], "roused": [0.88, 0.70, 0.85], "boss": [1.0, 0.80, 0.62], "hot": [1.0, 0.75, 0.85]}   # strength, rim, gamma
 const LOOPS := ["walk", "idle", "run", "aim"]
 # The two animation libraries use two differently named skeletons, so a performer has one body per skeleton and the body that owns
@@ -17,6 +32,7 @@ var move_to = null; var move_speed := 1.0; var after_move := "idle"; var shoved 
 static func _find(n: Node, type: String) -> Node: return n.find_children("*", type, true, false)[0]
 
 func setup(char_name: String, tint: Color, mode: String, real := true, rim := true) -> void:
+	if mode == "client": mode = "cold"                 # the paying client is a person, drawn like the squad but in his own warm colour (the sprite route has its own "client" tint)
 	var dir := "res://chars/%s/" % char_name; var files := Array(DirAccess.get_files_at(dir)).filter(func(f): return f.ends_with(".glb")); files.sort()
 	if files.has("walk.glb"): files.erase("walk.glb"); files.push_front("walk.glb")
 	for f: String in files:
@@ -69,6 +85,12 @@ func setup(char_name: String, tint: Color, mode: String, real := true, rim := tr
 			if nm == "glow":
 				r.emission_enabled = true; r.emission = tint; r.emission_energy_multiplier = 0.5 if mode == "cold" else 1.6; r.albedo_color = Color(tint, 0.10 if mode == "cold" else 1.0)
 				if mode == "cold": copy.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; r.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; r.cull_mode = BaseMaterial3D.CULL_DISABLED
+			var pal: Dictionary = PALETTE.get(char_name, {}); var part := String(mi.name).split(".")[0].rstrip("0123456789_")
+			if pal.has(part) and (nm != "glow" or part == "shield"): r.albedo_color = pal[part]; r.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED; r.emission_enabled = false
+			elif pal.has(nm): r.albedo_color = pal[nm]; r.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED; r.emission_enabled = false
+			if nm == "glow" and pal.size() > 0 and not pal.has(part): r.albedo_color = tint; r.emission_enabled = true; r.emission = tint; r.emission_energy_multiplier = 0.35; r.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED     # the person's own colour, as an armband or stripe
+			if nm == "fur": r.roughness = 1.0
+			if pal.size() > 0 and nm != "glow" and nm != "gun" and nm != "arms": r.albedo_texture = _GRAIN; r.uv1_triplanar = true; r.uv1_scale = Vector3(5, 5, 5); r.roughness = 0.95     # cloth and fur are not plastic: a fine uneven grain over the colour
 			copy.set_surface_override_material(i, r)
 
 func set_size(k: float) -> void:                    # drawn larger than life on the overhead feed; heat is still read from true height

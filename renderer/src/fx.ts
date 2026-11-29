@@ -494,7 +494,16 @@ export function drawSwap(ctx: SKRSContext2D, swaps: SwapFx[]) {
 export function drawOrdnance(ctx: SKRSContext2D, o?: { blasts: any[]; lobs: any[]; charges: any[]; repels?: any[] }) {
   if (!o) return; ctx.save();
   // the shield's push: its face gathers light for half a second, then a bright crescent is thrown forward and widens as it goes
-  for (const q of o.repels ?? []) { const th = q.heading * Math.PI / 180; ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(th); ctx.globalCompositeOperation = "lighter"; ctx.lineCap = "round";
+  for (const q of o.repels ?? []) if (q.look === "dust" && q.age >= 0 && q.age < 1.4) {      // the colour feed: what the blow does in daylight is throw the ground up, a crescent of mud and dust rolling forward
+    const th = q.heading * Math.PI / 180, u = q.age / 1.4, e = 1 - Math.pow(1 - u, 3), R = 40 + 230 * q.power * e, r = rng(97 + Math.floor(q.x));
+    ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(th);
+    for (let i = 0; i < 26; i++) { const an = (r() - 0.5) * 1.7, d = R * (0.55 + 0.45 * r()), s = (18 + 30 * r()) * (0.5 + e), a = 0.22 * (1 - u) * (0.5 + 0.5 * r());
+      const x = Math.cos(an) * d, y = Math.sin(an) * d, g = ctx.createRadialGradient(x, y, 0, x, y, s); g.addColorStop(0, `rgba(150,132,104,${a})`); g.addColorStop(1, "rgba(120,104,80,0)"); ctx.fillStyle = g; ctx.fillRect(x - s, y - s, 2 * s, 2 * s); }
+    for (let i = 0; i < 34; i++) { const an = (r() - 0.5) * 1.5, sp = 0.5 + 0.7 * r(), d = R * sp * 1.1, fall = Math.min(1, u * 2.2);      // clods: fly out, drop, lie still
+      const x = Math.cos(an) * d, y = Math.sin(an) * d, sz = 2 + 3.5 * r(); ctx.fillStyle = `rgba(${52 + 30 * r()},${42 + 22 * r()},${30 + 14 * r()},${0.9 * (1 - 0.6 * u)})`; ctx.beginPath(); ctx.ellipse(x, y, sz * (1.6 - 0.6 * fall), sz, an, 0, Math.PI * 2); ctx.fill(); }
+    ctx.restore();
+  }
+  for (const q of (o.repels ?? []).filter((q: any) => q.look !== "dust")) { const th = q.heading * Math.PI / 180; ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(th); ctx.globalCompositeOperation = "lighter"; ctx.lineCap = "round";
     if (q.age < 0) { const u = 1 + q.age / 0.5; ctx.strokeStyle = `rgba(150,235,255,${0.75 * u * q.power})`; ctx.shadowColor = "rgba(120,225,255,1)"; ctx.shadowBlur = 18 * u; ctx.lineWidth = 5 + 4 * u; ctx.beginPath(); ctx.arc(-18, 0, 44, -0.75, 0.75); ctx.stroke(); }
     else { const u = q.age / 0.8, e = 1 - Math.pow(1 - u, 3), R = 44 + 430 * q.power * e, half = 0.72 + 0.2 * e;
       for (const [k, a] of [[1, 1], [0.87, 0.6], [0.74, 0.34], [0.6, 0.16]] as number[][]) { ctx.strokeStyle = `rgba(190,245,255,${a * (1 - u)})`; ctx.shadowColor = "rgba(120,225,255,1)"; ctx.shadowBlur = 26; ctx.lineWidth = (30 * (1 - u) + 3) * q.power; ctx.beginPath(); ctx.arc(-18, 0, R * k, -half, half); ctx.stroke(); }

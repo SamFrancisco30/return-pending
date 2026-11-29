@@ -4,12 +4,14 @@ r"""Renders one part of FILE 001 with its people shot in the 3D engine and every
      python engine_spike/render_act.py act3 --review 2      -> renders/review_act3_engine.jpg, a sheet of frames every 2 s
      python engine_spike/render_act.py act3 --review 0.5 --span 26,31 --crop 2
      python engine_spike/render_act.py act3 --seg renders/seg_act3.mp4     a part for render_episode.py to join; nothing else is written or removed
+   --ep <episode folder> renders another episode's part (default file_001_deathrow).
    Parts: card, act1 .. act5, replay, report. A part with no figures in it (the cards, the flight in) goes straight to the compositor.
    Voices: every line that has a take in audio/vo/f001/index.json (tools/vo_f001.py) is put into the mix; a take that runs past its
    window is sped up, by a quarter at most."""
 import subprocess, sys, os, re, glob, json, shutil, time
 from PIL import Image
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); R = os.path.join(ROOT, "renderer"); EP = os.path.join(ROOT, "episodes", "file_001_deathrow")
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); R = os.path.join(ROOT, "renderer"); EPN = sys.argv[sys.argv.index("--ep") + 1] if "--ep" in sys.argv else "file_001_deathrow"; EP = os.path.join(ROOT, "episodes", EPN)      # --ep <folder>: another episode (default FILE 001)
+SERIES = {"file_001_deathrow": "FILE001"}.get(EPN, EPN.upper())
 sys.path.insert(0, HERE); import export_chars, convert_timeline
 GODOT = os.environ.get("GODOT", r"C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe"); GP = os.path.join(HERE, "godot")
 act = sys.argv[1]; arg = lambda k, d=None: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
@@ -25,7 +27,7 @@ def clear_frames():
 T0 = time.time(); stamp = lambda what: print(f"  {what}: {time.time() - T0:.0f} s", flush=True)
 ff = run(["node", "-e", "console.log(require('ffmpeg-static'))"], R).strip()
 if "--nobuild" not in sys.argv:
-    b = subprocess.run(["node", f"episodes/file_001_deathrow/{BUILDER}"], cwd=ROOT, capture_output=True, text=True)      # a failed staging check is reported, not fatal: the timeline is still written
+    b = subprocess.run(["node", f"episodes/{EPN}/{BUILDER}"], cwd=ROOT, capture_output=True, text=True)      # a failed staging check is reported, not fatal: the timeline is still written
     print(act, "::", " | ".join(l.strip() for l in b.stdout.splitlines() if "FAIL" in l) or (b.stdout.strip().splitlines() or ["(built)"])[-1], flush=True)
 t = json.load(open(tl, encoding="utf8")); FZ = sorted(t.get("freezes", []), key=lambda f: f["at"]); dur = t["duration"] + sum(f["dur"] for f in FZ)
 def src_frame(i):                                                   # output frame -> the source frame it shows (a held-picture card stops the source clock), or None outside a map shot
@@ -78,7 +80,7 @@ for s in subs:
         paged.append(pg); at += d
 subs = paged; t["subtitles"] = subs
 for i, s in enumerate(subs[:-1]): s["to"] = min(s["to"], subs[i + 1]["from"] - 0.03)
-tl = os.path.join(EP, f"timeline_{act}_engine.json"); rel = f"../episodes/file_001_deathrow/timeline_{act}_engine.json"; json.dump(t, open(tl, "w"))      # what is actually rendered: the built timeline plus cuts and voices
+tl = os.path.join(EP, f"timeline_{act}_engine.json"); rel = f"../episodes/{EPN}/timeline_{act}_engine.json"; json.dump(t, open(tl, "w"))      # what is actually rendered: the built timeline plus cuts and voices
 pairs = {(os.path.basename(c.get("dir", v["dir"])), c["action"]) for v in t.get("sprites", {}).values() for c in v["clips"]}
 env = dict(os.environ)
 if pairs:
@@ -88,7 +90,7 @@ if pairs:
 stamp(f"ready ({len(pairs)} character actions, {voiced} of {len(subs)} lines voiced)")
 def shoot(only):
     if not pairs or not only: return
-    out = run([GODOT, "--path", GP, "res://layer.tscn", "--", "timeline=" + conv, "out=" + layer.replace("\\", "/")] + (["fx=" + os.environ["RP_FX"]] if os.environ.get("RP_FX") else []) + ["only=" + ",".join(map(str, only))])
+    out = run([GODOT, "--path", GP, "res://layer.tscn", "--", "timeline=" + conv, "out=" + layer.replace("\\", "/")] + (["fx=" + os.environ["RP_FX"]] if os.environ.get("RP_FX") else []) + (["real=1"] if os.environ.get("RP_REAL") else []) + ["only=" + ",".join(map(str, only))])
     if "SHOT" not in out: sys.exit("engine did not finish:\n" + out[-2500:])
     bad = [l for l in out.splitlines() if "ERROR" in l]
     if bad: print("\n".join(bad[:10]))
@@ -109,7 +111,7 @@ if "--review" in sys.argv:
     out = arg("--out", os.path.join(ROOT, "renders", f"review_{act}_engine.jpg")); W.save(out, quality=86); tidy()
     print("review sheet:", out, "frames at", [round(f / 30, 2) for f in fr]); sys.exit()
 seg = arg("--seg")
-series = f"FILE001_{act.upper()}_engine_v"; old = [] if seg else sorted(glob.glob(os.path.join(EP, series + "*.mp4")), key=lambda p: int(re.search(r"_v(\d+)", p).group(1)))
+series = f"{SERIES}_{act.upper()}_engine_v"; old = [] if seg else sorted(glob.glob(os.path.join(EP, series + "*.mp4")), key=lambda p: int(re.search(r"_v(\d+)", p).group(1)))
 n = (int(re.search(r"_v(\d+)", old[-1]).group(1)) + 1) if old else 1; out = seg or os.path.join(EP, f"{series}{n}.mp4")
 silent = os.path.join(ROOT, "renders", f"{act}_engine_silent.mp4"); wav = os.path.join(ROOT, "renders", f"mix_{act}.wav")
 shoot(sorted({q for q in map(src_frame, range(int(round(dur * 30)))) if q is not None}))       # only the frames the overhead feed is on screen

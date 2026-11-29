@@ -1,0 +1,12 @@
+[
+ {
+  "name": "swamp_test_color_a",
+  "model": "gpt-image-2",
+  "size": "2048x1152",
+  "resolution": "2k",
+  "refs": [
+   "scene/swamp_test_layout_ref.png"
+  ],
+  "prompt": "Image 1 is an exact layout plan. Reproduce its geometry EXACTLY in the same frame: every shoreline, the boardwalk, the small roofless building, the half-sunken boat, every tree trunk and the mud pool stay at the same pixel positions and sizes. Do not add, move or remove any of them. Render it as a REAL photograph: a high-resolution aerial drone photo looking STRAIGHT DOWN (90 degrees, orthographic feel, no perspective tilt) over a cypress swamp in the American South in late winter, late afternoon golden sunlight coming low from the WEST (left of the image), so every shadow falls toward the right. Natural true colours. Open water (the darkest areas of the plan) is still, tea-brown and olive with patches of bright green duckweed and floating leaves; reflections of the sky are faint. The two islands are low swamp ground: tussock grass, ferns, saw palmetto, fallen branches, muted greens and straw browns. The brownish patch on the east shore of the big island is a wet grey-brown mud flat, glossy; the darker oval inside it is a deep pool of liquid black-brown mud with a few bubbles and drag marks. Every round fixture is a bald cypress seen from above in winter: needles dropped, so only a sparse lattice of bare grey branches and hanging Spanish moss over a wide fluted trunk base; the ground stays clearly visible through it. The small dots around them are cypress knees. Reed beds along the shorelines. The long strip from the left edge is a weathered grey wooden boardwalk on pilings. Beside it a small faded wooden sign on two posts (no readable text). The rectangle on the small island is a ruined roofless wooden souvenir shack: grey plank walls, a doorway gap in its west wall, an empty floor with a few broken crates. The shape in the channel is an old aluminium tour airboat half sunk at an angle, with the round wire cage of its big fan at the stern. No people, no animals, no text, no labels, no UI, no grid, no vignette."
+ }
+]

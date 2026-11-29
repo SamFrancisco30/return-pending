@@ -47,6 +47,22 @@ CHARS = {
         "idle": C(UAL1, "Idle_Loop", build="prisoner"), "walk": C(UAL1, "Walk_Loop", build="prisoner"), "punch": C(UAL1, "Punch_Cross", build="prisoner"), "sit": C(UAL1, "Sitting_Idle_Loop", build="prisoner"),
         "hit": C(UAL1, "Hit_Chest", build="prisoner"), "knockback": C(UAL2, "Hit_Knockback", build="prisoner", follow=1, span=3.6),
         "run": C(UAL1, "Sprint_Loop", build="prisoner"), "leap": C(UAL2, "NinjaJump_Idle_Loop", build="prisoner", follow=1, span=3.0)}},
+    # episode 1, MERCY SLOUGH. The Skunk Ape: the mannequin made into a big stooped ape (2.3 m if it stood up; per-bone sizes and a fixed hunch in render_sprites.py).
+    # Thrown back it stays on its feet (Idle_Shield_Break); it goes down into the mud on its back (LayToIdle reversed) and comes up out of it the same way.
+    "skunk": {"tint": ["boss"], "actions": {
+        "idle": C(UAL1, "Crouch_Idle_Loop", build="skunk", span=4.0), "walk": C(UAL2, "Zombie_Walk_Fwd_Loop", build="skunk", span=4.0),
+        "charge": C(UAL1, "Sprint_Loop", build="skunk", span=4.4), "flee": C(UAL1, "Sprint_Loop", build="skunk", span=4.4),
+        "rise": C(UAL2, "LayToIdle", build="skunk", follow=1, span=4.6), "sink": C(UAL2, "LayToIdle", build="skunk", follow=1, span=4.6, proc="reverse"),
+        "swipe": C(UAL2, "Zombie_Scratch", build="skunk", span=4.4), "drag": C(UAL2, "Zombie_Walk_Fwd_Loop", build="skunk", span=4.0, proc="drag"),
+        "knockback": C(UAL2, "Idle_Shield_Break", build="skunk", follow=1, span=4.6), "hit": C(UAL1, "Hit_Chest", build="skunk", span=4.0)}},
+    # the client, HARLAN PIKE: warm and pale (tint "client"), so he is neither squad (cold) nor anomaly (red). Scoped rifle until he loses it, then the revolver.
+    "harlan": {"tint": ["client", "#ffe7b0"], "actions": {
+        "idle": C(UAL1, "Idle_Loop", build="harlan", carry=1), "walk": C(UAL1, "Walk_Loop", build="harlan", carry=1), "run": C(UAL1, "Jog_Fwd_Loop", build="harlan", carry=1),
+        "crouch": C(UAL1, "Crouch_Idle_Loop", build="harlan", carry=1),
+        "aim": C(UAL1, "Idle_Loop", build="harlan", span=3.0), "shoot": C(UAL1, "Idle_Loop", build="harlan", span=3.0, proc="recoil"),
+        "aim_pistol": C(UAL1, "Pistol_Idle_Loop", build="harlan_pistol"), "shoot_pistol": C(UAL1, "Pistol_Shoot", build="harlan_pistol"),
+        "hit": C(UAL1, "Hit_Chest", build="harlan_bare"), "dragged": C(UAL2, "LayToIdle", build="harlan_bare", follow=1, span=3.6, proc="dragged"),
+        "sit": C(UAL1, "Sitting_Idle_Loop", build="harlan_pistol", span=3.0)}},
 }
 for name in (sys.argv[1:] or CHARS):
     c = CHARS[name]

@@ -1,0 +1,10 @@
+{
+ "action": "Zombie_Walk_Fwd_Loop",
+ "char": "skunk",
+ "frames": 33,
+ "fps": 24.0,
+ "size": 590,
+ "span_m": 4.0,
+ "speed_mps": 1.188,
+ "source": "Quaternius Universal Animation Library (CC0) / Zombie_Walk_Fwd_Loop"
+}

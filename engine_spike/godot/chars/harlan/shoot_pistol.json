@@ -1,0 +1,1 @@
+{"action": "shoot_pistol", "source": "Pistol_Shoot", "char": "harlan_pistol", "frames": 16, "fps": 24, "muzzle_blender_xyz": [-0.1832, -0.7312, 1.403], "follow": 0, "tint": ["client", "#ffe7b0"]}

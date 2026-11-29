@@ -1,0 +1,24 @@
+[
+ {
+  "name": "swamp_test_plate_a",
+  "model": "gpt-image-2",
+  "size": "2048x1152",
+  "resolution": "2k",
+  "refs": [
+   "scene/swamp_test_layout_ref.png",
+   "concepts/block_plate_b.png"
+  ],
+  "prompt": "Image 1 is an exact layout plan. Reproduce its geometry EXACTLY in the same frame: every shoreline, the boardwalk, the small roofless building, the half-sunken boat, every tree trunk and the mud pool stay at the same pixel positions and sizes. Do not add, move or remove any of them. Image 2 is only a STYLE reference: match its X-ray surveillance rendering, its dark teal-grey palette and the cold cyan glow on the edges of man-made structures. Render the plan as a strict orthographic 90-degree top-down surveillance reconstruction of a cypress swamp at night. Open water (the darkest areas of the plan) is near-black blue-grey, still, with faint duckweed patches and a few slow ripple rings. The two islands are low swamp ground: dense matted grass, ferns and roots in dim grey-teal, slightly raised texture. The brownish patch on the east shore of the big island is a wet mud flat, smoother than the ground, with a glossy sheen; inside it the darker oval is a deep pool of liquid mud with a few bubbles. Every round fixture is the trunk of a bald cypress cut away at waist height, so the ground stays visible: a flared buttressed base with bark ridges and a thin cyan rim; the small dots around them are cypress knees poking out of the water and mud. No tree canopy, no leaves covering the ground; at most a faint shadow of hanging Spanish moss. Reed beds are fine vertical strokes along the shorelines. The long strip from the left edge is a weathered wooden boardwalk on pilings, planks visible, with cyan-glowing edges. Beside it stands a small wooden sign board on two posts (no readable text). The rectangle on the small island is a ruined roofless wooden souvenir shack: thick plank walls with cyan-glowing tops, a doorway gap in its west wall, an empty floor with a few broken crates and shelves. The shape in the channel is an old tour airboat half sunk at an angle: flat hull, the round wire cage of its big fan at the stern, water over its deck at one end. No people, no animals, no text, no labels, no arrows, no UI, no grid."
+ },
+ {
+  "name": "swamp_test_plate_b",
+  "model": "gpt-image-2",
+  "size": "2048x1152",
+  "resolution": "2k",
+  "refs": [
+   "scene/swamp_test_layout_ref.png",
+   "concepts/block_plate_b.png"
+  ],
+  "prompt": "Image 1 is an exact layout plan. Reproduce its geometry EXACTLY in the same frame: every shoreline, the boardwalk, the small roofless building, the half-sunken boat, every tree trunk and the mud pool stay at the same pixel positions and sizes. Do not add, move or remove any of them. Image 2 is only a STYLE reference: match its X-ray surveillance rendering, its dark teal-grey palette and the cold cyan glow on the edges of man-made structures. Render the plan as a strict orthographic 90-degree top-down surveillance reconstruction of a cypress swamp at night. Open water (the darkest areas of the plan) is near-black blue-grey, still, with faint duckweed patches and a few slow ripple rings. The two islands are low swamp ground: dense matted grass, ferns and roots in dim grey-teal, slightly raised texture. The brownish patch on the east shore of the big island is a wet mud flat, smoother than the ground, with a glossy sheen; inside it the darker oval is a deep pool of liquid mud with a few bubbles. Every round fixture is the trunk of a bald cypress cut away at waist height, so the ground stays visible: a flared buttressed base with bark ridges and a thin cyan rim; the small dots around them are cypress knees poking out of the water and mud. No tree canopy, no leaves covering the ground; at most a faint shadow of hanging Spanish moss. Reed beds are fine vertical strokes along the shorelines. The long strip from the left edge is a weathered wooden boardwalk on pilings, planks visible, with cyan-glowing edges. Beside it stands a small wooden sign board on two posts (no readable text). The rectangle on the small island is a ruined roofless wooden souvenir shack: thick plank walls with cyan-glowing tops, a doorway gap in its west wall, an empty floor with a few broken crates and shelves. The shape in the channel is an old tour airboat half sunk at an angle: flat hull, the round wire cage of its big fan at the stern, water over its deck at one end. No people, no animals, no text, no labels, no arrows, no UI, no grid."
+ }
+]

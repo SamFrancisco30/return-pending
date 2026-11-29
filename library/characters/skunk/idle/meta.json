@@ -1,0 +1,9 @@
+{
+ "action": "Crouch_Idle_Loop",
+ "char": "skunk",
+ "frames": 71,
+ "fps": 24.0,
+ "size": 590,
+ "span_m": 4.0,
+ "source": "Quaternius Universal Animation Library (CC0) / Crouch_Idle_Loop"
+}
