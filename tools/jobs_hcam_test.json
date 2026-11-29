@@ -1,0 +1,36 @@
+[
+ {
+  "name": "hcam_test_1_booth",
+  "prompt": "Style: a still frame from a modern AAA video game in the semi-realistic look of Red Dead Redemption 2: physically based materials, real-world lighting, cinematic atmosphere, rich environmental detail; clearly a high-end game render, not a live-action photo, not a cartoon. Camera: a first-person HELMET CAMERA at head height, slight wide angle (about 90 degrees), natural horizon with a slight tilt, a touch of motion blur from the wearer moving, NO fisheye distortion, NO vignette. Nothing overlaid: no HUD, no text overlays, no crosshair, no UI, no glitch or scanlines. 16:9. Scene: late afternoon in late winter in a cypress swamp in the American South, low golden sunlight from the left, long shadows, light haze over the water. The camera wearer walks up the last metres of a weathered grey wooden boardwalk on pilings toward an abandoned roadside-attraction ticket booth: a small wooden kiosk with peeling paint, a cracked window, a little counter shelf. Above the window a faded hand-painted wooden sign reads exactly: GUARANTEED SKUNK APE SIGHTING \u2014 $2 . Inside the window sits a faded, mildewed plush toy of a shaggy ape wearing a small straw hat, glass eyes catching the sun. Spanish moss hanging from bare bald cypress branches behind. At the bottom edge of the frame the wearer's gloved hands hold a modern hunting crossbow with olive green fittings, partly in view.",
+  "model": "gpt-image-2",
+  "size": "2048x1152",
+  "resolution": "2k",
+  "refs": []
+ },
+ {
+  "name": "hcam_test_2_print",
+  "prompt": "Style: a still frame from a modern AAA video game in the semi-realistic look of Red Dead Redemption 2: physically based materials, real-world lighting, cinematic atmosphere, rich environmental detail; clearly a high-end game render, not a live-action photo, not a cartoon. Camera: a first-person HELMET CAMERA at head height, slight wide angle (about 90 degrees), natural horizon with a slight tilt, a touch of motion blur from the wearer moving, NO fisheye distortion, NO vignette. Nothing overlaid: no HUD, no text overlays, no crosshair, no UI, no glitch or scanlines. 16:9. Scene: the same swamp, late afternoon golden light. The camera wearer crouches and looks down at soft grey-brown mud at the edge of a mud flat. In the mud is one enormous knuckle print, as big as a human hand spread wide, deep, the four knuckle dents filled with still water that reflects the warm sky. The wearer's gloved left hand (olive and brown tactical glove, a small forearm screen strapped to the sleeve, dark and switched off) points beside the print for scale. Reeds and tussock grass at the edges, a dragonfly. Detailed wet mud texture.",
+  "model": "gpt-image-2",
+  "size": "2048x1152",
+  "resolution": "2k",
+  "refs": []
+ },
+ {
+  "name": "hcam_test_3_spores",
+  "prompt": "Style: a still frame from a modern AAA video game in the semi-realistic look of Red Dead Redemption 2: physically based materials, real-world lighting, cinematic atmosphere, rich environmental detail; clearly a high-end game render, not a live-action photo, not a cartoon. Camera: a first-person HELMET CAMERA at head height, slight wide angle (about 90 degrees), natural horizon with a slight tilt, a touch of motion blur from the wearer moving, NO fisheye distortion, NO vignette. Nothing overlaid: no HUD, no text overlays, no crosshair, no UI, no glitch or scanlines. 16:9. Scene: inside a thick drifting spore cloud in the swamp: dense yellow-brown haze, diffuse dim light, everything beyond ten metres lost in murk, specks floating in the air. Three metres in front of the camera stands a soldier-like expedition guide facing the camera: navy blue field uniform, a coyote-tan plate carrier with pouches, a grey helmet, a black full-face respirator mask with twin filters, holding up a heavy rectangular dark grey metal shield on his left arm and a short pistol-grip shotgun pointed down in his right hand; his free posture is calm and non-threatening, palm slightly open. At the bottom of the frame the camera wearer's own hands hold a suppressed pistol aimed at him, the muzzle trembling with motion blur. Tense, quiet, the guide is clearly a man, clearly human.",
+  "model": "gpt-image-2",
+  "size": "2048x1152",
+  "resolution": "2k",
+  "refs": []
+ },
+ {
+  "name": "hcam_test_4_wall",
+  "prompt": "Style: a still frame from a modern AAA video game in the semi-realistic look of Red Dead Redemption 2: physically based materials, real-world lighting, cinematic atmosphere, rich environmental detail; clearly a high-end game render, not a live-action photo, not a cartoon. Camera: a first-person HELMET CAMERA at head height, slight wide angle (about 90 degrees), natural horizon with a slight tilt, a touch of motion blur from the wearer moving, NO fisheye distortion, NO vignette. Nothing overlaid: no HUD, no text overlays, no crosshair, no UI, no glitch or scanlines. 16:9. Scene: dusk. The camera wearer peers through a gap between rotten vertical planks into a ruined roofless wooden souvenir shack in a swamp. Inside, the last orange light falls through holes in what is left of the roof, dust and spores hang in the beams. On the far plank wall, hung in one neat straight row on nails, as if deliberately displayed: several faded old hunting caps, a rusted bolt-action rifle, an old film camera on its strap, an olive expedition guide vest hung so its back shows the printed word WAYFARER, and, at the right end on a fresh new nail, a clean cream-coloured wide-brimmed hunting hat that is plainly brand new compared with everything else. Mud on the floor, a broken souvenir shelf. Eerie, careful, like a trophy room. The edges of the frame are dark wet planks very close to the lens.",
+  "model": "gpt-image-2",
+  "size": "2048x1152",
+  "resolution": "2k",
+  "refs": [
+   "concepts/brand/client_harlan_pike.png"
+  ]
+ }
+]
