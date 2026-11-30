@@ -11,6 +11,8 @@ renders/*
 !renders/bodycam_test/
 !renders/exp/
 renders/**/_*
+# the folder of videos staged for Google Drive (hard links to the files above); see MEDIA_ON_DRIVE.md
+_drive_upload/
 # a part's input stamp only means something next to its rendered part, which stays local
 episodes/**/segments/*.inputs.json
 episodes/**/mix.wav
