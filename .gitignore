@@ -10,6 +10,11 @@ renders/*
 # 2026-11-30: the bodycam model tests and the A/B experiment are kept (prompts, frames, notes); scratch files starting with _ are not
 !renders/bodycam_test/
 !renders/exp/
+# the comic-panel demo: the script and its four comparison stills (the rest is rebuilt by the script)
+!renders/panel_demo/
+renders/panel_demo/*
+!renders/panel_demo/make_panel_demo.py
+!renders/panel_demo/still_*.png
 renders/**/_*
 # the folder of videos staged for Google Drive (hard links to the files above); see MEDIA_ON_DRIVE.md
 _drive_upload/
