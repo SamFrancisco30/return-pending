@@ -5,6 +5,8 @@ r"""Renders one part of FILE 001 with its people shot in the 3D engine and every
      python engine_spike/render_act.py act3 --review 0.5 --span 26,31 --crop 2
      python engine_spike/render_act.py act3 --seg renders/seg_act3.mp4     a part for render_episode.py to join; nothing else is written or removed
    --ep <episode folder> renders another episode's part (default file_001_deathrow).
+   --if-changed   with --seg: keep the existing part when nothing it is made from has changed (see fingerprint.py)
+   --allow-fail   render even when the act's staging checks fail (by default a render stops; --review always goes ahead)
    Parts: card, act1 .. act5, replay, report. A part with no figures in it (the cards, the flight in) goes straight to the compositor.
    Voices: every line that has a take in audio/vo/f001/index.json (tools/vo_f001.py) is put into the mix; a take that runs past its
    window is sped up, by a quarter at most."""
@@ -41,8 +43,15 @@ def clear_frames():
 T0 = time.time(); stamp = lambda what: print(f"  {what}: {time.time() - T0:.0f} s", flush=True)
 ff = run(["node", "-e", "console.log(require('ffmpeg-static'))"], R).strip()
 if "--nobuild" not in sys.argv:
-    b = subprocess.run(["node", f"episodes/{EPN}/{BUILDER}"], cwd=ROOT, capture_output=True, text=True)      # a failed staging check is reported, not fatal: the timeline is still written
-    print(act, "::", " | ".join(l.strip() for l in b.stdout.splitlines() if "FAIL" in l) or (b.stdout.strip().splitlines() or ["(built)"])[-1], flush=True)
+    b = subprocess.run(["node", f"episodes/{EPN}/{BUILDER}"], cwd=ROOT, capture_output=True, text=True)
+    fails = [l.strip() for l in b.stdout.splitlines() if "FAIL" in l]
+    print(act, "::", " | ".join(fails) or (b.stdout.strip().splitlines() or ["(built)"])[-1], flush=True)
+    # 2026-11-30: a render that will be watched stops on a failed staging check (or a builder that crashed), so a film is never
+    # labelled as the new version while showing a timeline that breaks the story. --review sheets still go ahead (they are for
+    # looking at the problem); --allow-fail renders anyway, on purpose.
+    if (fails or b.returncode) and "--review" not in sys.argv and "--allow-fail" not in sys.argv:
+        sys.exit(f"STOPPED: {act} did not pass its staging checks (builder exit {b.returncode}). Fix the builder, look with --review, "
+                 f"or render anyway with --allow-fail.\n{b.stdout[-1500:]}\n{b.stderr[-1500:]}")
 t = json.load(open(tl, encoding="utf8")); FZ = sorted(t.get("freezes", []), key=lambda f: f["at"]); dur = t["duration"] + sum(f["dur"] for f in FZ)
 def src_frame(i):                                                   # output frame -> the source frame it shows (a held-picture card stops the source clock), or None outside a map shot
     x = i / 30
@@ -95,6 +104,15 @@ for s in subs:
 subs = paged; t["subtitles"] = subs
 for i, s in enumerate(subs[:-1]): s["to"] = min(s["to"], subs[i + 1]["from"] - 0.03)
 tl = os.path.join(EP, f"timeline_{act}_engine.json"); rel = f"../episodes/{EPN}/timeline_{act}_engine.json"; json.dump(t, open(tl, "w"))      # what is actually rendered: the built timeline plus cuts and voices
+# 2026-11-30: a part for an episode (--seg) carries a stamp of what it was made from. With --if-changed an existing part whose inputs
+# have not changed is kept; any change to the timeline, a file it names, the renderer or engine code, or RP_REAL / RP_FX renders it again.
+seg = arg("--seg")
+if seg and "--review" not in sys.argv:
+    import fingerprint
+    digest, fp_files = fingerprint.fingerprint(t, ROOT, {"ep": EPN, "act": act, "RP_REAL": os.environ.get("RP_REAL"), "RP_FX": os.environ.get("RP_FX"), "novo": "--novo" in sys.argv})
+    if "--if-changed" in sys.argv and fingerprint.unchanged(seg, digest):
+        print(f"reused {seg} (inputs unchanged)", flush=True); sys.exit(0)
+    fingerprint.clear_stamp(seg)
 pairs = {(os.path.basename(c.get("dir", v["dir"])), c["action"]) for v in t.get("sprites", {}).values() for c in v["clips"]}
 env = dict(os.environ)
 if pairs:
@@ -124,7 +142,6 @@ if "--review" in sys.argv:
         W.paste(im.resize((w, h), Image.LANCZOS), ((i % cols) * w, (i // cols) * h))
     out = arg("--out", os.path.join(ROOT, "renders", f"review_{act}_engine.jpg")); W.save(out, quality=86); tidy()
     print("review sheet:", out, "frames at", [round(f / 30, 2) for f in fr]); sys.exit()
-seg = arg("--seg")
 series = f"{SERIES}_{act.upper()}_engine_v"; old = [] if seg else sorted(glob.glob(os.path.join(EP, series + "*.mp4")), key=lambda p: int(re.search(r"_v(\d+)", p).group(1)))
 n = (int(re.search(r"_v(\d+)", old[-1]).group(1)) + 1) if old else 1; out = seg or os.path.join(EP, f"{series}{n}.mp4")
 silent = os.path.join(ROOT, "renders", f"{EPN}_{act}_engine_silent.mp4"); wav = os.path.join(ROOT, "renders", f"mix_{EPN}_{act}.wav")
@@ -133,5 +150,6 @@ run(["node", "src/animate.ts", "S3", rel, silent], R, env); stamp("composited")
 run([sys.executable, "tools/sound_design.py", os.path.relpath(tl, ROOT).replace("\\", "/"), wav])
 run([ff, "-y", "-i", silent, "-i", wav, "-c:v", "libx264", "-crf", "18" if seg else "26", "-r", "30", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-shortest", out])
 os.remove(silent); tidy()
+if seg: fingerprint.write_stamp(seg, digest, fp_files)
 for p in old: os.remove(p); print("removed", os.path.basename(p))
 stamp("done"); print("rendered", out)

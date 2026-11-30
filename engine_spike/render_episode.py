@@ -1,7 +1,8 @@
 r"""Renders the whole of FILE 001 by the engine route and joins the parts with hard cuts.
    python engine_spike/render_episode.py                -> episodes/file_001_deathrow/FILE001_DEATH_ROW_engine_v<next>.mp4 (older engine versions removed)
    python engine_spike/render_episode.py act4 act5      -> only those parts, joined: FILE001_DEATH_ROW_enginepart_v<next>.mp4
-   --keep   leave the rendered parts in renders/ ; --reuse   take a part from renders/ when it is there instead of rendering it again
+   --keep   leave the rendered parts in renders/ ; --reuse   keep a part in renders/ when nothing it is made from has changed
+   --allow-fail   render a part even when its staging checks fail (by default the run stops at that part)
 Each part is rendered by engine_spike/render_act.py (people from the engine where a part has people, voices where lines have takes).
 The films of the sprite route (FILE001_DEATH_ROW_full_v*) are never touched."""
 import subprocess, sys, os, re, glob, time
@@ -15,8 +16,9 @@ for p in parts:
         if not os.path.exists(b): sys.exit(f"missing branded segment {b}")
         segs.append(b); continue
     seg = os.path.join(ROOT, "renders", f"seg_{p}.mp4"); cards = p in ("card", "replay", "report")
-    if "--reuse" in sys.argv and os.path.exists(seg): print("reused", p, flush=True); segs.append(seg); continue       # a part rendered earlier with --keep
-    r = subprocess.run([sys.executable, os.path.join(HERE, "render_act.py"), p, "--seg", seg] + (["--nobuild"] if cards and "cards" in built else []) + [a for a in sys.argv[1:] if a == "--novo"], cwd=ROOT, capture_output=True, text=True)
+    # 2026-11-30: --reuse keeps a part only when nothing it is made from has changed (render_act.py --if-changed), instead of any file that is there
+    r = subprocess.run([sys.executable, os.path.join(HERE, "render_act.py"), p, "--seg", seg] + (["--nobuild"] if cards and "cards" in built else []) + (["--if-changed"] if "--reuse" in sys.argv else [])
+                       + [a for a in sys.argv[1:] if a in ("--novo", "--allow-fail")], cwd=ROOT, capture_output=True, text=True)
     if cards: built.add("cards")
     print(r.stdout.strip(), flush=True)
     if r.returncode or not os.path.exists(seg): sys.exit(f"FAILED at {p}:\n{r.stdout[-1500:]}\n{r.stderr[-2500:]}")
