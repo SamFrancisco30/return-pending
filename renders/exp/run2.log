@@ -1,0 +1,13 @@
+start 13:18:23
+act1 VISUAL :: voices: 0 sped up (max x1.00), 2 start late (max 0.7 s), 1 start early | reused C:\Sam\episodes\ep01_skunk\segments\part_act1.mp4 (inputs unchanged)
+act2 VISUAL :: voices: 0 sped up (max x1.00), 2 start late (max 0.7 s), 1 start early | reused C:\Sam\episodes\ep01_skunk\segments\part_act2.mp4 (inputs unchanged)
+act3 VISUAL :: voices: 0 sped up (max x1.00), 0 start late (max 0.0 s), 0 start early | reused C:\Sam\episodes\ep01_skunk\segments\part_act3.mp4 (inputs unchanged)
+act4v VISUAL :: voices: 0 sped up (max x1.00), 0 start late (max 0.0 s), 0 start early | reused C:\Sam\episodes\ep01_skunk\segments\part_act4v.mp4 (inputs unchanged)
+act4t THERMAL :: voices: 0 sped up (max x1.00), 1 start late (max 0.6 s), 0 start early | reused C:\Sam\episodes\ep01_skunk\segments\part_act4t.mp4 (inputs unchanged)
+act5 THERMAL :: voices: 0 sped up (max x1.00), 3 start late (max 0.7 s), 0 start early | rendered C:\Sam\episodes\ep01_skunk\segments\part_act5.mp4
+act6t THERMAL :: voices: 0 sped up (max x1.00), 0 start late (max 0.0 s), 0 start early | rendered C:\Sam\episodes\ep01_skunk\segments\part_act6t.mp4
+act6v VISUAL :: voices: 0 sped up (max x1.00), 0 start late (max 0.0 s), 0 start early | rendered C:\Sam\episodes\ep01_skunk\segments\part_act6v.mp4
+removed EP01_SKUNK_APE_v4.mp4
+removed EP01_SKUNK_APE_v4_small.mp4
+assembled C:\Sam\episodes\ep01_skunk\EP01_SKUNK_APE_v5.mp4
+exit=0 seconds=1463 end 13:42:46

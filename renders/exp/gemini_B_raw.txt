@@ -1,0 +1,26 @@
+[watch] using local file…
+[watch] uploading to the Gemini Files API…
+[watch] asking gemini-3.7-flash…
+
+# watch: video report
+
+- **Source:** renders/exp/excerpt_B.mp4 (video uploaded to Google, deleted after the answer)
+- **Engine:** gemini-3.7-flash (static clip 00:00–00:42)
+- **Focus range:** 00:00 → 00:42
+- **Gemini tokens:** 5971
+
+## Answer (from Gemini)
+
+_These are Gemini's observations of the video, not frames you viewed yourself. Relay them as such; rerun with `--engine local` to inspect frames directly._
+
+Based on the clip:
+
+1. **Why Reyes thinks Knox is the monster:**  
+   At 00:21–00:24, Dispatch informs Reyes that her mask seal is open and her breath is reading red under high spore density ("Spore density high" at 00:16). The inhaled spores impair her perception/cause hallucinations. As a result, when she faces Knox directly in front of her, she points her weapon at him and says, *"It's here. It's right in front of me"* (00:25–00:27), mistaking her teammate Knox for the creature.
+
+2. **Direction of the real threat:**  
+   The real threat (`TAG 01 // UNK-SA`) is **behind** Reyes (11 meters behind her), as displayed on the Spore Protocol ID Check band at 00:30–00:31, stated by Reyes at 00:35 (*"Behind me"*), and shown emerging behind her on the thermal display at 00:36–00:39.
+
+3. **Second when it is first understood that spores make people see wrongly:**  
+   At **25 seconds** (00:25) from the start of the clip.  
+   *What told this:* Immediately after Dispatch warns Reyes that her mask seal is open in high spore density (00:21–00:24), the camera switches to Reyes's point-of-view (00:25), showing her aiming her handgun at her fully geared human squadmate Knox while claiming, *"It's here. It's right in front of me"* (00:25–00:27). Knox immediately responds by calling for a *"Spore drill"* (00:28–00:30) and opening the *"SPORE PROTOCOL // ID CHECK"* (00:30–00:31) to verify who is actually in front of her versus the real target.

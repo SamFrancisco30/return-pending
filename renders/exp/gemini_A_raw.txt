@@ -1,0 +1,38 @@
+[watch] using local file…
+[watch] uploading to the Gemini Files API…
+[watch] asking gemini-3.7-flash…
+
+# watch: video report
+
+- **Source:** renders/exp/excerpt_A.mp4 (video uploaded to Google, deleted after the answer)
+- **Engine:** gemini-3.7-flash (static clip 00:00–00:42)
+- **Focus range:** 00:00 → 00:42
+- **Gemini tokens:** 8178
+
+## Answer (from Gemini)
+
+_These are Gemini's observations of the video, not frames you viewed yourself. Relay them as such; rerun with `--engine local` to inspect frames directly._
+
+Based on what is seen and heard in the clip:
+
+### 1) Why does Reyes think Knox is the monster?
+* **Spore exposure/hallucination:** At **00:21–00:24**, Dispatch warns Reyes that her mask seal is compromised in high spore density (*"Reyes, your breath reads red. Your seal's open"*). 
+* **Physical proximity:** At **00:25–00:26**, Reyes's bodycam shows Knox standing directly in front of her. 
+* Because the inhaled spores impair her perception, she mistakes Knox for the threat, stating at **00:27–00:30**: *"It's here. It's right in front of me."* 
+*(Note: The video does not visually display what Reyes's hallucination looks like—her bodycam at 00:25–00:26 simply shows Knox in gear—nor does the dialogue state what she specifically sees; it only shows that spore exposure leads her to misidentify Knox as the creature).*
+
+---
+
+### 2) In which direction is the real threat?
+* **Behind Reyes.**
+* **Evidence:** 
+  * At **00:32–00:33**, the HUD radar display (*"SPORE PROTOCOL // ID CHECK"*) identifies contact **TAG 01** as **"10 m BEHIND"**.
+  * At **00:34–00:35**, Knox asks, *"Where's the red?"* and Reyes replies, *"...Behind me."*
+  * At **00:37–00:40**, the overhead thermal view shows the creature marker (**TAG 01 // UNK-SA**) approaching from behind them.
+
+---
+
+### 3) At what second did you first understand that the spores make people see wrongly?
+* **At 31 seconds (00:31):**
+  * **What told you:** Reyes insists the monster is right in front of her (**00:27–00:30**), but Knox immediately counters by ordering: *"Spore drill, Reyes. Check your band"* (**00:31**), immediately followed at **00:32** by the HUD title *"SPORE PROTOCOL // ID CHECK"* (noting *"MASK SEAL: OPEN"*). This indicates that inhaling spores causes perceptual failure, requiring personnel to execute an instrument-based ID check rather than relying on their eyes.
+  *(Alternatively, full confirmation comes at **36–37 seconds (00:36–00:37)**, when Knox confirms the red target is behind her and concludes: "Then the one in front of you is me", verifying that her visual identification was false).*
