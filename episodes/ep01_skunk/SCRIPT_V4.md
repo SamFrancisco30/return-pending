@@ -1,6 +1,7 @@
 # 第一集 · Skunk Ape 狩猎：成片剧本 v4
 
-> 2026-11-29。**和成片 `EP01_SKUNK_APE_v4.mp4`（6:30）一致。** 对白和时间点从各幕排位文件（`build_act*.mjs` → `timeline_*.json`）的字幕导出，和成片逐字相同。
+> 2026-11-29。**和成片 `EP01_SKUNK_APE_v7.mp4`（6:30）一致。** 对白和时间点从各幕排位文件（`build_act*.mjs` → `timeline_*.json`）的字幕导出，和成片逐字相同。
+> - **2026-11-30 更新（B 版，成片 v7）**：孢子规则提前交代。REYES 那句 "It's here..." 提前到 3:08，盖在她自己的头盔镜头上；KNOX 的 "Spore drill" 和 Field Band 插入随之提前约 2 秒。实验记录在 `renders/exp/`（A/B 片段、`gemini_AB.md`）：Gemini 看懂的时间从片段第 31 秒（成片 3:14）提前到第 25 秒（3:08）。
 > - **来历**：剧本 v2（第一版成片的底本）+ 宏观纲领之后的"最小改动"（见 `ADAPTATION_PROPOSAL.md`）。v1、v2、v3（没采用的纯恐怖版）都在 git 历史里。
 > - **基调**：超自然探险惊悚剧（`ANOMALY_TRAVEL_V5.md` 第 4 节）。不写为了好笑的台词。
 > - **语言**：屏幕文字和对白用英文，其余是给我们看的说明。台词清单在 `lines.json`，共 52 句。
@@ -147,12 +148,12 @@ HARLAN 开枪，打偏，子弹钻进它肩后的芦苇。HOUND 的箭已经在�
 
 > 3:04 DISPATCH: Reyes, your breath reads red. Your seal's open.
 
-REYES 的枪口抬起来，对准 KNOX。**头盔镜头（REYES，3:08，2 秒）**：雾里三米外是 KNOX，手臂上挂着盾；她的呼吸很急。观众知道那是 KNOX，她不知道。
+REYES 的枪口抬起来，对准 KNOX。**头盔镜头（REYES，3:08，2 秒）**：雾里三米外是 KNOX，手臂上挂着盾；她的呼吸很急。她的话就在这个镜头上说出来：她说"它就在我面前"，她自己的镜头里却是 KNOX。观众知道那是 KNOX，她不知道。
 
-> 3:10 REYES: It's here. It's right in front of me.
-> 3:12 KNOX: Spore drill, Reyes. Check your band.
+> 3:08 REYES: It's here. It's right in front of me.
+> 3:11 KNOX: Spore drill, Reyes. Check your band.
 
-**插入：REYES 的 Field Band（3:15，1.2 秒，时钟 17:15:32）**：正前方三米一个白点标着 `KNOX`；红色的 `TAG 01` 在她身后，正在靠近。
+**插入：REYES 的 Field Band（3:13，1.2 秒，时钟 17:15:32）**：落在 KNOX 说 "band" 那个词上。正前方三米一个白点标着 `KNOX`；红色的 `TAG 01` 在她身后，正在靠近。插入之后约 2 秒没有对白，她在看手环。
 
 > 3:16 KNOX: Where's the red?
 > 3:18 REYES: ...Behind me.
@@ -277,6 +278,13 @@ CONTRACT    PARTIAL
 
 ## 已知的下一轮修改（Gemini 审片 2026-11-29，未做）
 
-- **孢子规则交代偏晚**：REYES 枪指 KNOX 时（3:10），观众还没听到"眼睛会骗人"。候选修法：KNOX 3:12 那句改成直接点明。
+- ~~**孢子规则交代偏晚**~~：2026-11-30 用 B 版处理了（见开头的更新说明），没有重新生成素材。
 - **两段走路偏拖**：1:23–1:42、3:58–4:08。
 - **木屋里的左轮枪声太干**。
+
+## B 版带出的小问题（2026-11-30，未做）
+
+- **3:08.2–3:10.0 REYES 那句没有字幕**：字幕烧在航拍画面上，被头盔镜头盖住了；切回航拍后才出现。
+- **Field Band 插入里的时钟 17:15:32 比航拍时钟快约 1.4 秒**：插入提前到 act4t 10.6 秒，航拍那时是 17:15:30.6。插入画面是做好的素材，时钟写死在里面。
+- **举枪（3:05.6）仍然比任何解释早约 2.6 秒**。可选的修法：把 REYES 举枪推迟到 act4t 4.8 秒（`build_act4t.mjs` 里 REYES 的 `aim`）。
+- 手环插入之后约 2 秒的空白（3:14.8–3:16.9），节奏是否合适还没人看过。
