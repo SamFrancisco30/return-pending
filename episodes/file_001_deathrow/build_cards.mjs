@@ -41,7 +41,7 @@ const row = (label, text, o = {}) => ({ label, segs: [{ text, ...o }] });
 // The beacon logs only tagged personnel, so the prisoner is not on it: just one dot, thrown between the
 // chamber and the hall every 20 seconds, crawling for the door each time and never getting there.
 {
-  const STEP = 0.9, T0 = 1.3, N = 12, D = 15.5, tl = base(D, "T04 BEACON // LOCAL LOG // x22");
+  const STEP = 0.9, T0 = 1.3, N = 12, D = 15.5, tl = base(D, "T04 BEACON // E. COLE // LOCAL LOG");
   const K = [[0, 0.6, 0.2, 0], [T0, 2.6, 0.5, 0]];
   const reach = [9.6, 8.9, 8.0, 7.2, 6.3, 5.7];               // how far he gets toward the door on each try, shrinking
   let out = 0;

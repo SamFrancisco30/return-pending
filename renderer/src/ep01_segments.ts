@@ -6,6 +6,8 @@
 // Sound: this script owns the timeline. It writes audio/sfx/ep01/brand/cues.json and runs tools/ep01_brand_audio.py, which
 // builds the sound logo (audio/sfx/ep01/sound_logo.wav) and one stereo track per segment (audio/sfx/ep01/brand/seg_*.wav).
 // The ad has no voice: the announcer lines are mixed in later at 0.8 s and 3.6 s (the music ducks under both windows).
+// DEATH ROW (FILE 001) re-frame: add --ep f001 to either command. Four segments (ad booking summary review) go to
+// episodes/file_001_deathrow/segments/, their sound to audio/sfx/f001/brand/ (same audio tool; the ad's announcer is mixed in here).
 import fs from "node:fs";
 import path from "node:path";
 import { spawn, spawnSync } from "node:child_process";
@@ -18,8 +20,11 @@ import { luma } from "./brand_luma.ts";
 
 const FFMPEG: string = createRequire(import.meta.url)("ffmpeg-static");
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
-const BRAND = path.join(ROOT, "concepts", "brand"), OUT = path.join(ROOT, "episodes", "ep01_skunk", "segments");
-const AUD = path.join(ROOT, "audio", "sfx", "ep01", "brand");
+const EP = (() => { const i = process.argv.indexOf("--ep"); return i > 0 ? process.argv.splice(i, 2)[1] : "ep01"; })();
+if (EP !== "ep01" && EP !== "f001") throw new Error(`unknown --ep ${EP} (ep01 | f001)`);
+const F001 = EP === "f001";
+const BRAND = path.join(ROOT, "concepts", "brand"), OUT = path.join(ROOT, "episodes", F001 ? "file_001_deathrow" : "ep01_skunk", "segments");
+const AUD = path.join(ROOT, "audio", "sfx", F001 ? "f001" : "ep01", "brand");
 const W = 1920, H = 1080, FPS = 30, T = THEME_R1;
 
 // ---------------------------------------------------------------- timing helpers
@@ -146,7 +151,7 @@ function bookingSeg(photo: Image | null): Seg {
   return { name: "booking", dur: 10.0, frame, cues, checks: [0.3, 1.0, 3.2, 5.45, 6.4, 7.3, 8.5, 9.3, 9.8] };
 }
 
-// ================================================================ D · trip summary (12 s), copy per script v2
+// ================================================================ D · trip summary (12 s), copy per script v2 (2026-11-29: no taxidermy line; ADD-ON actual is just "Used")
 function summarySeg(): Seg {
   const { cv: bg, ctx: b } = retroBase(T); swamp(b, T.panel, T.night, 990); headerR1(b, T, "TRIP SUMMARY", "ATC-0719");
   const c = work.ctx;
@@ -158,7 +163,7 @@ function summarySeg(): Seg {
   const rows = [
     { label: "SERVICE", booked: "Private Hunt — Skunk Ape", actual: "Emergency Recovery", struck: true, a: 2.6, b: 3.5 },
     { label: "PRICE", booked: "$1,250,000", actual: "$1,443,900", roll: true, a: 4.0, b: 4.35 },
-    { label: "ADD-ON", booked: "Trip Band", actual: "Used · 1 priority alert", a: 5.1, b: 5.45 },
+    { label: "ADD-ON", booked: "Trip Band", actual: "Used", a: 5.1, b: 5.45 },
     { label: "SPECIAL REQUEST", booked: "“Guides stay 30 m back”", actual: "Honored until 17:15:55", a: 6.0, b: 6.4 },
   ];
   const extras: [string, string, number][] = [["Emergency recovery surcharge", "$180,000", 7.2], ["Respirators (1 filter, 1 mask lost)", "$1,400", 7.5], ["Shield refinish (5 impacts)", "$12,500", 7.8]];
@@ -232,8 +237,6 @@ function summarySeg(): Seg {
       text(c, k, BX, yy, 700, ez, T.sans, { color: T.ink }); text(c, v, amtX, yy, 700, ez, T.sans, { color: T.ink, align: "right" });
       c.globalAlpha = 1;
     });
-    const ny = ey0 + ez + 12 + extras.length * (ez + 12) + 8;
-    if (t >= 9.1) { fade(t, 9.1); text(c, "Taxidermy deposit: non-refundable.", BX, ny, 700, 32, T.sans, { color: T.soft }); c.globalAlpha = 1; }
     // PARTIAL stamp
     if (t >= t1.stamp) {
       const k = lin(t, t1.stamp, t1.hit), s = 1 + 0.9 * (1 - eIn(k)), cy = y + 168;
@@ -249,39 +252,41 @@ function summarySeg(): Seg {
     ...outcomes.map((o, i) => tick(o.at + 0.1, 0.2, 0.2 + i * 0.5)),
     ...rows.flatMap((f, i) => [tick(f.a, 0.18, 1.0 + i * 0.3), tick(f.b, f.roll ? 0.6 : 0.2, 1.8 + i * 0.2)]),
     { t: 3.05, s: "pen", g: 0.6 },
-    ...extras.map(([, , at], i) => tick(at, 0.18, 0.5 + i * 0.4)), tick(8.55, 0.25, 2.2), tick(9.1, 0.25, 1.4),
+    ...extras.map(([, , at], i) => tick(at, 0.18, 0.5 + i * 0.4)), tick(8.55, 0.25, 2.2),
     { t: t1.hit - 0.02, s: "stamp", g: 0.8 }, { t: t1.hit, s: "logo_muted", g: 1.0 },
   ];
   return { name: "summary", dur: 12.0, frame, cues, checks: [0.4, 2.0, 3.2, 4.6, 6.6, 8.2, 9.7, 11.9] };
 }
 
-// ================================================================ E · customer review (8 s)
+// ================================================================ E · customer review (8 s). 2026-11-29: sincere quote, no booking-request push; the block sits OY lower to stay centred.
 function reviewSeg(photo: Image | null): Seg {
   const { cv: bg, ctx: b } = retroBase(T); swamp(b, T.panel, T.night, 985); headerR1(b, T, "CUSTOMER REVIEW", "ATC-0719");
   const c = work.ctx;
-  const quote = "Didn’t get it. Got grabbed, gassed, and shot my own guide. Best week of my life.";
-  const lines = wrap(c, `“${quote.toUpperCase()}”`, 1560, 400, 92, T.cond);
-  const author = "HARLAN P.", detail = "Verified client · Private Hunt, Mercy Slough", req: [string, string] = ["NEW BOOKING REQUEST", "Mercy Slough · Return trip · Same guides"];
-  const ay = 410 + lines.length * 96 - 30;
+  const quote = "My father paid two dollars to see a man in a suit. I saw the real thing.";
+  // one sentence per line; the type comes down a little (from 92 px) until the longer sentence fits
+  const q = `“${quote.toUpperCase()}”`, cut = q.indexOf(". ") + 1, lines = [q.slice(0, cut), q.slice(cut + 1)];
+  const QS = Math.min(...lines.map(l => fit(c, l, 400, 92, T.cond, 1560, 1))), QL = QS + 4;
+  const author = "HARLAN P.", detail = "Verified client · Private Hunt, Mercy Slough", OY = 80, SY = 262 + OY, QY = 410 + OY;
+  const ay = QY + lines.length * QL - 30;
   const nw = Math.max(measure(c, author, 700, 38, T.sans, 3), measure(c, detail, 700, 34, T.sans) + 30), gx = W / 2 - (120 + 30 + nw) / 2;
   const ph = layer(); posterPhoto(ph.ctx, photo, gx, ay - 6, 120, 120, [T.night, "#2E5E63", T.accent, T.ink], "circle", 0.34, 1.5);
-  const starT = [0.6, 0.9, 1.2, 1.5, 2.15], push = 5.3;
+  const starT = [0.6, 0.9, 1.2, 1.5, 2.15];
   const frame = (t: number) => {
     c.globalAlpha = 1; c.drawImage(bg, 0, 0);
     for (let i = 0; i < 5; i++) {
       const x = W / 2 + (i - 2) * 92, k = lin(t, starT[i], starT[i] + 0.2);
-      c.globalAlpha = sm(lin(t, 0.25, 0.5)); star(c, x, 262, 38, null, T.faint); c.globalAlpha = 1;
+      c.globalAlpha = sm(lin(t, 0.25, 0.5)); star(c, x, SY, 38, null, T.faint); c.globalAlpha = 1;
       if (k <= 0) continue;
       const big = i === 4 ? 0.75 : 0.5, s = 1 + big * Math.sin(Math.PI * Math.min(1, k * 1.25)) * (1 - k * 0.4);
-      c.save(); c.translate(x, 262); c.scale(s, s); c.globalAlpha = cl(k * 3); star(c, 0, 0, 38, T.mustard, null); c.restore();
+      c.save(); c.translate(x, SY); c.scale(s, s); c.globalAlpha = cl(k * 3); star(c, 0, 0, 38, T.mustard, null); c.restore();
       if (i === 4 && k < 1) {   // a ring flicks out from the fifth star
-        c.save(); c.globalAlpha = (1 - k) * 0.8; c.strokeStyle = T.mustard; c.lineWidth = 3; c.beginPath(); c.arc(x, 262, 40 + 50 * eOut(k), 0, Math.PI * 2); c.stroke(); c.restore();
+        c.save(); c.globalAlpha = (1 - k) * 0.8; c.strokeStyle = T.mustard; c.lineWidth = 3; c.beginPath(); c.arc(x, SY, 40 + 50 * eOut(k), 0, Math.PI * 2); c.stroke(); c.restore();
       }
     }
     lines.forEach((l, i) => {
       const a = 2.55 + i * 0.35; if (t < a) return;
       const k = lin(t, a, a + 0.3); c.globalAlpha = sm(k);
-      printText(c, l, W / 2, 410 + i * 96 + (1 - eOut(k)) * 16, 92, T.cond, T.ink, T.accent, { align: "center", track: 1 });
+      printText(c, l, W / 2, QY + i * QL + (1 - eOut(k)) * 16, QS, T.cond, T.ink, T.accent, { align: "center", track: 1 });
       c.globalAlpha = 1;
     });
     if (t >= 3.5) {
@@ -289,7 +294,6 @@ function reviewSeg(photo: Image | null): Seg {
       text(c, author, gx + 150, ay + 42, 700, 38, T.sans, { color: T.ink, track: 3 });
       dtext(c, detail, gx + 150, ay + 88, 700, 34, T.sans, { color: T.soft }); c.globalAlpha = 1;
     }
-    if (t >= push) { const ny = 1100 - (1100 - 790) * eBack(lin(t, push, push + 0.42)); notifyR(c, T, W / 2 - 600, ny, 1200, req); }
     grain(c, 0.09);
     return present(sm(lin(t, 0, 0.4)));
   };
@@ -297,9 +301,8 @@ function reviewSeg(photo: Image | null): Seg {
   const cues: Cue[] = [
     { t: 0.0, s: "whoosh", g: 0.4 },
     ...starT.map((st, i): Cue => ({ t: st, s: "note", f: notes[i], g: i === 4 ? 0.26 : 0.18, p: (i - 2) * 0.2, bright: i === 4 ? 1.2 : 0.8, bell: i === 4 })),
-    { t: push - 0.03, s: "whoosh", g: 0.3, p: 0.0 }, { t: push + 0.08, s: "notify", g: 0.85 },
   ];
-  return { name: "review", dur: 8.0, frame, cues, checks: [0.7, 1.7, 2.3, 3.3, 4.5, 5.45, 7.9] };
+  return { name: "review", dur: 8.0, frame, cues, checks: [0.7, 1.7, 2.3, 3.3, 4.5, 7.9] };
 }
 
 // ================================================================ A · ad (8 s)
@@ -318,6 +321,26 @@ const FINE_PRINT = [
   "Licensed lapse outfitter since 1957. Not affiliated with any roadside attraction, gift shop, or man in a suit.",
   "A work of fiction.",
 ];
+// the mark, drawn in parts: ring arcs sweep in on the three notes, the arrow flies through on the ding
+function markAnim(c: SKRSContext2D, cx: number, cy: number, r: number, ringK: number, arrowK: number) {
+  const lw = r * 0.17, a = -Math.PI / 4, gap = 0.34, ux = Math.cos(a), uy = Math.sin(a), px = -uy, py = ux, span = Math.PI - 2 * gap;
+  c.save(); c.lineCap = "butt"; c.strokeStyle = T.ink; c.lineWidth = lw;
+  if (ringK > 0) {
+    c.beginPath(); c.arc(cx, cy, r, a + gap, a + gap + span * ringK); c.stroke();
+    c.beginPath(); c.arc(cx, cy, r, a + Math.PI + gap, a + Math.PI + gap + span * ringK); c.stroke();
+  }
+  if (arrowK > 0) {
+    const off = -r * 3.4 * (1 - eOut(arrowK));
+    const P = (t: number, s = 0): [number, number] => [cx + ux * (t + off) + px * s, cy + uy * (t + off) + py * s];
+    const aw = r * 0.13, t0 = -r * 1.62, t1 = r * 1.6, head = r * 0.46;
+    c.globalAlpha = cl(arrowK * 4); c.strokeStyle = T.accent; c.lineWidth = aw;
+    c.beginPath(); c.moveTo(...P(t0)); c.lineTo(...P(t1 - head * 0.6)); c.stroke();
+    c.fillStyle = T.accent; c.beginPath(); c.moveTo(...P(t1)); c.lineTo(...P(t1 - head, head * 0.34)); c.lineTo(...P(t1 - head * 0.78)); c.lineTo(...P(t1 - head, -head * 0.34)); c.closePath(); c.fill();
+    c.lineWidth = aw * 0.62; c.lineCap = "round";
+    for (let k = 0; k < 3; k++) { const tt = t0 + r * 0.06 + k * r * 0.16; for (const sg of [1, -1]) { c.beginPath(); c.moveTo(...P(tt + r * 0.16)); c.lineTo(...P(tt, sg * r * 0.2)); c.stroke(); } }
+  }
+  c.restore();
+}
 function adSeg(img1: Image, img2: Image): Seg {
   const c = work.ctx;
   const vig = layer(); { const v = vig.ctx.createRadialGradient(W / 2, H / 2, H * 0.4, W / 2, H / 2, W * 0.7);
@@ -334,26 +357,7 @@ function adSeg(img1: Image, img2: Image): Seg {
     c.save(); c.translate(fx + dx, fy); c.scale(s, s); c.translate(-fx, -fy); c.drawImage(img, 0, 0, W, H); c.restore(); c.drawImage(vig.cv, 0, 0);
   };
   const rise = (t: number, a: number) => { const k = lin(t, a, a + 0.32); c.globalAlpha = sm(k); return (1 - eOut(k)) * 14; };
-  // the mark, drawn in parts: ring arcs sweep in on the three notes, the arrow flies through on the ding
-  const mark = (cx: number, cy: number, r: number, ringK: number, arrowK: number) => {
-    const lw = r * 0.17, a = -Math.PI / 4, gap = 0.34, ux = Math.cos(a), uy = Math.sin(a), px = -uy, py = ux, span = Math.PI - 2 * gap;
-    c.save(); c.lineCap = "butt"; c.strokeStyle = T.ink; c.lineWidth = lw;
-    if (ringK > 0) {
-      c.beginPath(); c.arc(cx, cy, r, a + gap, a + gap + span * ringK); c.stroke();
-      c.beginPath(); c.arc(cx, cy, r, a + Math.PI + gap, a + Math.PI + gap + span * ringK); c.stroke();
-    }
-    if (arrowK > 0) {
-      const off = -r * 3.4 * (1 - eOut(arrowK));
-      const P = (t: number, s = 0): [number, number] => [cx + ux * (t + off) + px * s, cy + uy * (t + off) + py * s];
-      const aw = r * 0.13, t0 = -r * 1.62, t1 = r * 1.6, head = r * 0.46;
-      c.globalAlpha = cl(arrowK * 4); c.strokeStyle = T.accent; c.lineWidth = aw;
-      c.beginPath(); c.moveTo(...P(t0)); c.lineTo(...P(t1 - head * 0.6)); c.stroke();
-      c.fillStyle = T.accent; c.beginPath(); c.moveTo(...P(t1)); c.lineTo(...P(t1 - head, head * 0.34)); c.lineTo(...P(t1 - head * 0.78)); c.lineTo(...P(t1 - head, -head * 0.34)); c.closePath(); c.fill();
-      c.lineWidth = aw * 0.62; c.lineCap = "round";
-      for (let k = 0; k < 3; k++) { const tt = t0 + r * 0.06 + k * r * 0.16; for (const sg of [1, -1]) { c.beginPath(); c.moveTo(...P(tt + r * 0.16)); c.lineTo(...P(tt, sg * r * 0.2)); c.stroke(); } }
-    }
-    c.restore();
-  };
+  const mark = (cx: number, cy: number, r: number, ringK: number, arrowK: number) => markAnim(c, cx, cy, r, ringK, arrowK);
   const LOGO = 5.55;   // sound logo starts: notes at +0, +0.14, +0.28, ding at +0.5
   const frame = (t: number) => {
     c.globalAlpha = 1; c.fillStyle = "#000"; c.fillRect(0, 0, W, H);
@@ -459,7 +463,7 @@ function fieldbandSeg(): Seg {
     const blink = t >= 0.03 && t < 0.13;
     if (blink) { c.fillStyle = FB.ink; rr(c, 960 - 290, 26, 580, 52, 6); c.fill(); }
     text(c, "SPORE PROTOCOL // ID CHECK", 960, 66, 700, 38, T.sans, { color: blink ? FB.bg : FB.ink, align: "center", track: 4 });
-    text(c, t < 0.7 ? "17:13:41" : "17:13:42", 1500 - 40, 63, 400, 26, FB.mono, { color: FB.ink, align: "right" });
+    text(c, "17:15:32", 1500 - 40, 63, 400, 26, FB.mono, { color: FB.ink, align: "right" });
     // the target closes in from behind
     const d = 12 - 1.9 * (t / 1.2), ty = CY + d * PM, dm = Math.round(d);
     c.save(); rr(c, MX, MY, MW, MH, 14); c.clip();
@@ -568,11 +572,321 @@ function tripbandSeg(): Seg {
   return { name: "tripband", dur: 2.0, frame, cues: [{ t: SLAM - 0.04, s: "whoosh", g: 0.4 }, { t: HIT - 0.01, s: "trip_chime", g: 0.9 }], checks: [0.3, 0.68, 0.9, 1.97] };
 }
 
+// ================================================================ DEATH ROW (FILE 001) · --ep f001
+// The same R1 templates, re-framed for a serious episode: ATC's own Guide Team 04 went into the Greyrock Island Penitentiary Lapse on an
+// artifact retrieval and never came out; the client, Daniel Cole (brother of Team 04's Eli Cole), goes in with the search team.
+// No jokes, no prices, no sound logo (a quiet low tone at most). The swamp ground becomes the island at night.
+// Ad poster: concepts/brand/ad_f001_src_1.png (gpt-image-2). Announcer: audio/vo/f001/ANNOUNCER_ad_{1,2}.wav (eleven_v3, ANNOUNCER voice),
+// mixed into seg_ad at 0.8 s and 3.6 s with the low pad ducked under both lines.
+const F001_ID = "ATC-0613-R";
+// ground: night sea along the bottom, a far islet on the left, the penitentiary island on the right (ridge, cellhouse, tower), near rocks
+function island(ctx: SKRSContext2D, far: string, near: string, y0: number, moon: string | null = null, seed = 4) {
+  const r = rng(seed), wl = y0 + 52;
+  if (moon) { ctx.fillStyle = moon; ctx.beginPath(); ctx.arc(W * 0.5, wl, 150, Math.PI, 0); ctx.fill(); }
+  ctx.fillStyle = far;
+  ctx.beginPath(); ctx.moveTo(60, wl); ctx.quadraticCurveTo(210, wl - 30, 380, wl); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(1180, wl);
+  for (const [x, y] of [[1260, 10], [1340, 26], [1420, 48], [1500, 60], [1600, 68], [1700, 66], [1790, 54], [1860, 42], [1920, 36]]) ctx.lineTo(x, wl - y);
+  ctx.lineTo(W, wl); ctx.closePath(); ctx.fill();
+  ctx.fillRect(1480, wl - 110, 250, 50); ctx.fillRect(1494, wl - 120, 222, 12);   // cellhouse block and its roof step
+  ctx.fillRect(1744, wl - 158, 30, 100);                                           // tower
+  ctx.beginPath(); ctx.moveTo(1738, wl - 158); ctx.lineTo(1759, wl - 176); ctx.lineTo(1780, wl - 158); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = near;
+  for (let row = 0; row < 2; row++) for (let x = 1496; x < 1718; x += 17) ctx.fillRect(x, wl - 100 + row * 20, 5, 9);
+  ctx.fillRect(1755, wl - 148, 8, 10);
+  ctx.fillRect(0, wl, W, H - wl);
+  ctx.fillStyle = far;
+  for (let i = 0; i < 26; i++) { const yy = wl + 6 + r() * (H - wl - 10), xx = r() * W; ctx.fillRect(xx, yy, 30 + r() * 120, 2); }
+  if (moon) {   // moonlight on the water
+    ctx.save(); ctx.fillStyle = moon; ctx.globalAlpha = 0.35;
+    for (let i = 0; i < 9; i++) { const yy = wl + 8 + i * 7, ww = 220 - i * 18 + r() * 30; ctx.fillRect(W / 2 - ww / 2 + (r() - 0.5) * 30, yy, ww, 2); }
+    ctx.restore();
+  }
+  const rock = (x0: number, x1: number, h: number) => {
+    ctx.beginPath(); ctx.moveTo(x0, H); ctx.lineTo(x0, wl + 6);
+    for (let k = 1; k < 7; k++) ctx.lineTo(x0 + (x1 - x0) * k / 7, wl + 4 - h * Math.sin(Math.PI * k / 7) * (0.7 + r() * 0.5));
+    ctx.lineTo(x1, wl + 6); ctx.lineTo(x1, H); ctx.closePath(); ctx.fill();
+  };
+  ctx.fillStyle = near; rock(-40, 250, 80); rock(170, 400, 34); rock(960, 1100, 12); rock(1660, 1960, 60);
+}
+const SAND_MOON = "rgba(226,207,165,0.85)";
+
+// ---------------------------------------------------------------- A · ad (8 s): one poster, two framings, then the logo
+const FINE_PRINT_F001 = [
+  "Anomaly Travel Co. is a licensed lapse outfitter. Lapse entry is subject to licence conditions and may be withdrawn without notice.",
+  "Search and recovery is undertaken at the discretion of the lead guide. Recovery of persons, living or deceased, is not guaranteed.",
+  "Next of kin may accompany a recovery team only by written request, and at their own risk.",
+  "Anomalous objects found during a recovery may be left in place until they are assessed. Do not touch or carry them.",
+  "Beacon logs recovered during a search are held by Anomaly Travel Co. and released to next of kin on request.",
+  "Licensed lapse outfitter since 1957.",
+  "A work of fiction.",
+];
+function adF001(img: Image): Seg {
+  const c = work.ctx;
+  const vig = layer(); { const v = vig.ctx.createRadialGradient(W / 2, H / 2, H * 0.4, W / 2, H / 2, W * 0.7);
+    v.addColorStop(0, "rgba(10,25,28,0)"); v.addColorStop(1, "rgba(10,25,28,0.55)"); vig.ctx.fillStyle = v; vig.ctx.fillRect(0, 0, W, H); }
+  const logo = retroBase(T); island(logo.ctx, T.panel, T.night, 960, SAND_MOON);
+  const FS = 21, LH = 27, WX = 360, WW = 1200, WY = 700, WH = 150;
+  const fl: string[] = []; for (const p of FINE_PRINT_F001) fl.push(...wrap(c, p, WW - 40, 700, FS, T.sans));
+  const strip = createCanvas(WW, fl.length * LH + 20), sc = strip.getContext("2d");
+  fl.forEach((l, i) => text(sc, l, WW / 2, 20 + i * LH, 700, FS, T.sans, { color: T.soft, align: "center" }));
+  const win = createCanvas(WW, WH), wc = win.getContext("2d");
+  const lastY = 20 + (fl.length - 1) * LH, fp = { a: 6.45, b: 7.6 };
+  const pic = (s: number, fx: number, fy: number, dx: number) => {
+    c.save(); c.translate(fx + dx, fy); c.scale(s, s); c.translate(-fx, -fy); c.drawImage(img, 0, 0, W, H); c.restore(); c.drawImage(vig.cv, 0, 0);
+  };
+  const rise = (t: number, a: number) => { const k = lin(t, a, a + 0.32); c.globalAlpha = sm(k); return (1 - eOut(k)) * 14; };
+  const LOGO = 5.55;   // no sound logo here: the mark draws in silently, one low tone under it
+  const frame = (t: number) => {
+    c.globalAlpha = 1; c.fillStyle = "#000"; c.fillRect(0, 0, W, H);
+    // framing 1: slow push-in on the column of guides climbing from the shore
+    if (t < 3.8) {
+      pic(1 + 0.02 * t, 760, 760, 0);
+      let d = rise(t, 0.65); printText(c, "WHEN SOMEONE", 96, 190 + d, 140, T.cond, T.ink, T.night, { track: 3, maxW: 960 });
+      d = rise(t, 1.35); printText(c, "DOESN’T COME BACK,", 96, 334 + d, 140, T.cond, T.ink, T.night, { track: 3, maxW: 960 });
+      c.globalAlpha = 1;
+    }
+    // framing 2 dissolves in: closer, drifting up the path toward the cellhouse
+    const k2 = sm(lin(t, 3.25, 3.75));
+    if (k2 > 0 && t < 5.7) {
+      c.globalAlpha = k2; pic(1.24 + 0.04 * lin(t, 3.25, 5.7), 1240, 440, 40 - 90 * lin(t, 3.25, 5.7));
+      const base = k2;
+      let d = rise(t, 3.62); c.globalAlpha *= base; printText(c, "WE GO IN", 96, 200 + d, 140, T.cond, T.ink, T.night, { track: 3 });
+      d = rise(t, 4.0); c.globalAlpha *= base; printText(c, "AFTER THEM.", 96, 344 + d, 140, T.cond, T.ink, T.night, { track: 3, maxW: 760 });
+      c.globalAlpha = sm(lin(t, 4.55, 4.85)) * base;
+      drawMarkThrough(c, 136, 474, 34, T.ink, T.accent);
+      text(c, "ANOMALY TRAVEL CO.", 196, 488, 700, 40, T.sans, { color: T.ink, track: 5 });
+      text(c, "SEARCH & RECOVERY", 198, 526, 700, 26, T.sans, { color: T.soft, track: 6 });
+      c.globalAlpha = 1;
+    }
+    // logo lockup, as in episode 1, on the night island
+    const kl = sm(lin(t, 5.3, 5.6));
+    if (kl > 0) {
+      c.globalAlpha = kl; c.drawImage(logo.cv, 0, 0); c.globalAlpha = 1;
+      markAnim(c, W / 2, 300, 110, eOut(lin(t, LOGO - 0.05, LOGO + 0.4)), lin(t, LOGO + 0.36, LOGO + 0.52));
+      let d = rise(t, LOGO + 0.25); printText(c, "ANOMALY TRAVEL CO.", W / 2, 560 + d, 150, T.cond, T.ink, T.night, { align: "center", track: 6 });
+      c.globalAlpha = sm(lin(t, LOGO + 0.5, LOGO + 0.75));
+      const tag = "EST. 1957", tw = measure(c, tag, 700, 30, T.sans, 8), rl = 140 * eOut(lin(t, LOGO + 0.5, LOGO + 0.85));
+      text(c, tag, W / 2, 626, 700, 30, T.sans, { color: T.mustard, align: "center", track: 8 });
+      hline(c, W / 2 - tw / 2 - 30 - rl, W / 2 - tw / 2 - 30, 615, T.mustard, 2); hline(c, W / 2 + tw / 2 + 30, W / 2 + tw / 2 + 30 + rl, 615, T.mustard, 2);
+      c.globalAlpha = sm(lin(t, LOGO + 0.6, LOGO + 0.85)) * 0.85;
+      text(c, "LICENSED LAPSE OUTFITTERS", W / 2, 668, 700, 24, T.sans, { color: T.soft, align: "center", track: 9 });
+      c.globalAlpha = 1;
+      if (t >= fp.a) {
+        const k = lin(t, fp.a, fp.b), oy = (WH + 10) - k * (lastY + WH + 10 - WH / 2 - 8);
+        wc.globalCompositeOperation = "source-over"; wc.clearRect(0, 0, WW, WH); wc.drawImage(strip, 0, oy - 20);
+        const m = wc.createLinearGradient(0, 0, 0, WH); m.addColorStop(0, "rgba(0,0,0,0)"); m.addColorStop(0.22, "rgba(0,0,0,1)"); m.addColorStop(0.78, "rgba(0,0,0,1)"); m.addColorStop(1, "rgba(0,0,0,0)");
+        wc.globalCompositeOperation = "destination-in"; wc.fillStyle = m; wc.fillRect(0, 0, WW, WH); wc.globalCompositeOperation = "source-over";
+        c.globalAlpha = sm(lin(t, fp.a, fp.a + 0.1)); c.drawImage(win, WX, WY); c.globalAlpha = 1;
+      }
+    }
+    grain(c, 0.09);
+    return present(sm(lin(t, 0, 0.35)));
+  };
+  const cues: Cue[] = [
+    { t: 0.0, s: "pad", duck: [[0.75, 2.75], [3.55, 5.45]], fade: [7.3, 7.97], rms_db: -30, attack: 0.6 },
+    { t: 0.0, s: "file", f: "audio/sfx/f001/amb_sea.wav", rms_db: -40, attack: 0.5, fade: [7.3, 7.97] },
+    { t: 0.8, s: "vo", f: "audio/vo/f001/ANNOUNCER_ad_1.wav", peak_db: -3 },
+    { t: 3.6, s: "vo", f: "audio/vo/f001/ANNOUNCER_ad_2.wav", peak_db: -3 },
+    { t: LOGO + 0.5, s: "tone", f: 73.42, g: 0.3 },
+  ];
+  return { name: "ad", dur: 8.0, frame, cues, checks: [0.2, 1.2, 2.2, 3.5, 4.3, 5.2, 5.95, 6.9, 7.9] };
+}
+
+// ---------------------------------------------------------------- B · booking (10 s): episode 1's animation; fades out instead of shrinking
+function bookingF001(photo: Image | null): Seg {
+  const { cv: bg, ctx: b } = retroBase(T); island(b, T.panel, T.night, 990); headerR1(b, T, "BOOKING CONFIRMATION", F001_ID);
+  const ax = 1360, ay = 222, aw = 440, ah = 560;
+  // COLE's portrait is a tight head shot: no extra zoom, so the whole head fits the arch
+  const ph = layer(); posterPhoto(ph.ctx, photo, ax, ay, aw, ah, [T.night, "#2E5E63", T.accent, T.ink], "arch", 0.36, 1.0);
+  ph.ctx.strokeStyle = T.ink; ph.ctx.lineWidth = 4; clipShape(ph.ctx, "arch", ax, ay, aw, ah); ph.ctx.stroke();
+  const st = layer(); roundStamp(st.ctx, T, "CONFIRMED", `BOOKING ${F001_ID}`, "ANOMALY TRAVEL CO.", 1222, 548, 96, T.accent, -0.2);
+  const c = work.ctx;
+  const L1 = "GREYROCK ISLAND", L2 = "PENITENTIARY LAPSE", s1 = fit(c, L1, 400, 232, T.cond, 1160), s2 = fit(c, L2, 400, 92, T.cond, 980, 18);
+  const share = [0.56, 0.44];
+  const cols = [
+    { label: "SERVICE", value: "SEARCH & RECOVERY — GUIDE TEAM 04 (4)", brk: "GUIDE", a: 2.75, b: 3.75 },
+    { label: "GUIDES", value: "KNOX · FUSE · REYES · MILLER", brk: "", a: 3.95, b: 4.7 },
+  ].map((f, i) => {
+    const x = 120 + 1150 * share.slice(0, i).reduce((p, q) => p + q, 0), cw = 1150 * share[i];
+    const k = f.brk ? f.value.indexOf(" " + f.brk) : -1;   // break the service line before "GUIDE TEAM", not before "(4)"
+    const lines = k > 0 ? [f.value.slice(0, k), f.value.slice(k + 1)] : wrap(c, f.value, cw - 30, 700, 42, T.sans);
+    return { ...f, x, cw, lines, size: lines.map(l => fit(c, l, 700, 42, T.sans, cw - 24)) };
+  });
+  const REQ = "“I go in with you. I’ll know him.”", rx1 = 1280, sReq = fit(c, REQ, 400, 56, T.cond, rx1 - 200, 1);
+  const FINE = "Team 04 original trip ATC-0598 · artifact retrieval · client offshore";
+  const t1 = { ribbon: 5.3, reqA: 5.75, reqB: 6.95, stamp: 7.3, hit: 7.46, out: 9.2 };
+  const frame = (t: number) => {
+    c.globalAlpha = 1; c.drawImage(bg, 0, 0);
+    const fade = (a: number, d = 0.15) => { c.globalAlpha = sm(lin(t, a, a + d)); };
+    if (t >= 0.5) { fade(0.5); rlabel(c, T, "DESTINATION", 120, 250); c.globalAlpha = 1; }
+    if (t >= 0.6) {
+      const s = typed(L1, t, 0.6, 1.35), w = printText(c, s, 116, 452, s1, T.cond, T.ink, T.accent, {});
+      if (typing(t, 0.6, 1.35)) cursor(c, 116 + w, 452, s1 * 0.8);
+    }
+    if (t >= 1.35) {
+      const s = typed(L2, t, 1.35, 1.75), w = text(c, s, 122, 552, 400, s2, T.cond, { color: T.mustard, track: 18 });
+      if (typing(t, 1.35, 1.75)) cursor(c, 122 + w, 552, s2);
+    }
+    if (t >= 1.8) {
+      const k = eOut(lin(t, 1.8, 2.25)); c.save(); c.beginPath(); c.rect(0, ay + ah - ah * k - 4, W, ah * k + 8); c.clip();
+      c.globalAlpha = sm(lin(t, 1.8, 2.0)); c.drawImage(ph.cv, 0, 0); c.restore(); c.globalAlpha = 1;
+    }
+    if (t >= 2.0) { fade(2.0); rlabel(c, T, "CLIENT · NEXT OF KIN", ax, 846); c.globalAlpha = 1; }
+    if (t >= 2.1) {
+      const s = typed("DANIEL COLE", t, 2.1, 2.55), w = text(c, s, ax, 920, 400, 72, T.cond, { color: T.ink, track: 2 });
+      if (typing(t, 2.1, 2.55)) cursor(c, ax + w, 920, 72);
+    }
+    for (const f of cols) {
+      if (t < f.a - 0.05) continue;
+      fade(f.a - 0.05); rlabel(c, T, f.label, f.x, 628); c.globalAlpha = 1;
+      let left = Math.round(f.value.length * lin(t, f.a, f.b));
+      f.lines.forEach((l, j) => {
+        if (left <= 0) return;
+        const s = l.slice(0, left); left -= l.length + 1;
+        const w = text(c, s, f.x, 680 + j * 46, 700, f.size[j], T.sans, { color: T.ink });
+        if (typing(t, f.a, f.b) && (left <= 0 || j === f.lines.length - 1)) cursor(c, f.x + w, 680 + j * 46, f.size[j]);
+      });
+    }
+    if (t >= t1.ribbon) {
+      const dx = -1400 * (1 - eBack(lin(t, t1.ribbon, t1.ribbon + 0.38))), y = 786, h = 116, x0 = 96;
+      c.save(); c.translate(dx, 0);
+      c.fillStyle = T.mustard; c.beginPath(); c.moveTo(x0, y); c.lineTo(rx1, y); c.lineTo(rx1 - 26, y + h / 2); c.lineTo(rx1, y + h);
+      c.lineTo(x0, y + h); c.lineTo(x0 + 26, y + h / 2); c.closePath(); c.fill();
+      text(c, "SPECIAL REQUEST", 150, y + 38, 700, 24, T.sans, { color: T.night, track: 3.5 });
+      const s = typed(REQ, t, t1.reqA, t1.reqB), w = text(c, s, 150, y + 94, 400, sReq, T.cond, { color: T.night, track: 1 });
+      if (typing(t, t1.reqA, t1.reqB)) { c.fillStyle = T.night; c.fillRect(150 + w + 5, y + 94 - sReq * 0.72, 4, sReq * 0.8); }
+      c.restore();
+    }
+    if (t >= t1.stamp) {
+      const k = lin(t, t1.stamp, t1.hit), s = 1 + 0.9 * (1 - eIn(k));
+      c.save(); c.globalAlpha = 0.25 + 0.75 * k; c.translate(1222, 548); c.scale(s, s); c.translate(-1222, -548); c.drawImage(st.cv, 0, 0); c.restore();
+    }
+    if (t >= 7.7) { c.globalAlpha = sm(lin(t, 7.7, 8.0)); dtext(c, FINE, 120, 1062, 400, 18, T.sans, { color: T.soft, track: 0.8 }); c.globalAlpha = 1; }
+    grain(c, 0.09);
+    const sIn = 1.035 - 0.035 * eOut(lin(t, 0, 0.6)), sx = shake(t, t1.hit, 5), sy = shake(t, t1.hit + 0.03, 4);
+    return present(sm(lin(t, 0, 0.5)) * (1 - sm(lin(t, t1.out, 9.97))), sIn, (W / 2) * (1 - sIn) + sx, (H / 2) * (1 - sIn) + sy);
+  };
+  const cues: Cue[] = [
+    { t: 0.0, s: "pad", fade: [9.2, 9.97], rms_db: -38, attack: 0.8 },
+    { t: 0.0, s: "whoosh", g: 0.45 },
+    { t: 0.6, s: "typing", len: 1.15, off: 0.0, g: 0.55 }, { t: 2.1, s: "typing", len: 0.45, off: 1.1, g: 0.55 },
+    { t: 2.75, s: "typing", len: 1.0, off: 1.6, g: 0.55 }, { t: 3.95, s: "typing", len: 0.75, off: 0.4, g: 0.55 },
+    { t: 5.27, s: "whoosh", g: 0.3, p: -0.3 }, { t: 5.75, s: "typing", len: 1.2, off: 0.7, g: 0.55 },
+    { t: t1.hit - 0.02, s: "stamp", g: 0.75 },
+  ];
+  return { name: "booking", dur: 10.0, frame, cues, checks: [0.3, 1.0, 2.4, 3.4, 4.6, 6.4, 7.3, 8.5, 9.5, 9.95] };
+}
+
+// ---------------------------------------------------------------- D · trip summary (12 s): episode 1's template, no prices
+function summaryF001(): Seg {
+  const { cv: bg, ctx: b } = retroBase(T); island(b, T.panel, T.night, 990); headerR1(b, T, "TRIP SUMMARY", F001_ID);
+  const c = work.ctx;
+  const outcomes: (Outcome & { at: number })[] = [
+    { label: "CLIENT", status: "RETURNED", kind: "ok", detail: "Daniel Cole", at: 0.6 },
+    { label: "OBJECTIVE", status: "RECOVERED", kind: "ok", detail: "Guide Team 04 · 4 of 4 · deceased", at: 1.6 },
+    { label: "GUIDES", status: "RETURNED", kind: "ok", detail: "Knox · Fuse · Reyes · Miller (wounded)", at: 2.6 },
+  ];
+  // what came out and what stayed: label in its status colour (sage = recovered, slate = left behind), then the item
+  const items: { label: string; kind: Outcome["kind"]; value: string; detail: string; at: number }[] = [
+    { label: "RECOVERED", kind: "ok", value: "Team 04 beacon", detail: "Local log intact", at: 4.0 },
+    { label: "LEFT IN PLACE", kind: "lost", value: "Transfer shackles", detail: "CLASS unassessed", at: 5.4 },
+  ];
+  const BX = 740, RX = 1800, X0 = 120, STEP = 200, Y0 = 226, SX = 1090, SY = 816, STAMP_R = 118;
+  const t1 = { stamp: 8.2, hit: 8.36 };
+  const fade = (t: number, a: number, d = 0.15) => { c.globalAlpha = sm(lin(t, a, a + d)); };
+  const frame = (t: number) => {
+    c.globalAlpha = 1; c.drawImage(bg, 0, 0);
+    const dk = eOut(lin(t, 0.3, 0.9)); c.globalAlpha = 0.5; c.fillStyle = T.mustard; c.fillRect(690, 222, 2, 690 * dk); c.globalAlpha = 1;
+    outcomes.forEach((o, i) => {
+      const y = Y0 + i * STEP, col = statusColor(T, o.kind);
+      if (t >= o.at) { fade(t, o.at); rlabel(c, T, o.label, X0, y); }
+      if (t >= o.at + 0.1) {
+        const k = lin(t, o.at + 0.1, o.at + 0.28); c.globalAlpha = sm(k);
+        text(c, o.status, X0 - 2, y + 12 + 96 + (1 - eOut(k)) * 10, 400, 112, T.cond, { color: col, maxW: 540, track: 2 });
+      }
+      if (t >= o.at + 0.25) { fade(t, o.at + 0.25); dtext(c, o.detail, X0, y + 12 + 96 + 46, 700, 34, T.sans, { color: T.soft, maxW: 548 }); }
+      c.globalAlpha = 1;
+    });
+    if (t >= 3.6) {
+      fade(t, 3.6); rlabel(c, T, "ITEMS", BX, 246);
+      hline(c, BX, BX + (RX - BX) * eOut(lin(t, 3.6, 4.0)), 262, T.mustard, 2); c.globalAlpha = 1;
+    }
+    let y = 262;
+    items.forEach(f => {
+      if (t >= f.at) {
+        fade(t, f.at); rlabel(c, T, f.label, BX, y + 46, { color: statusColor(T, f.kind) }); c.globalAlpha = 1;
+      }
+      if (t >= f.at + 0.25) {
+        fade(t, f.at + 0.25, 0.2); text(c, f.value, BX, y + 108, 700, 52, T.sans, { color: T.ink, maxW: RX - BX });
+        c.globalAlpha = 1;
+      }
+      if (t >= f.at + 0.5) { fade(t, f.at + 0.5, 0.2); text(c, f.detail, BX, y + 156, 700, 36, T.sans, { color: T.soft, maxW: RX - BX }); c.globalAlpha = 1; }
+      y += 186;
+      if (t >= f.at) { c.globalAlpha = sm(lin(t, f.at, f.at + 0.3)); hline(c, BX, RX, y, T.rule); c.globalAlpha = 1; }
+    });
+    if (t >= 7.7) { fade(t, 7.7); rlabel(c, T, "CONTRACT", BX, y + 74); c.globalAlpha = 1; }
+    if (t >= t1.stamp) {
+      const k = lin(t, t1.stamp, t1.hit), s = 1 + 0.9 * (1 - eIn(k));
+      c.save(); c.globalAlpha = 0.25 + 0.75 * k; c.translate(SX, SY); c.scale(s, s); c.translate(-SX, -SY);
+      roundStamp(c, T, "COMPLETE", "CONTRACT", F001_ID, SX, SY, STAMP_R, T.ok, -0.1, 21); c.restore();
+    }
+    c.globalAlpha = 1; grain(c, 0.09);
+    return present(sm(lin(t, 0, 0.5)), 1, shake(t, t1.hit, 4), shake(t, t1.hit + 0.03, 3));
+  };
+  const tick = (t: number, len = 0.18, off = 0.3): Cue => ({ t, s: "typing", len, off, g: 0.4 });
+  const cues: Cue[] = [
+    { t: 0.0, s: "pad", rms_db: -38, attack: 1.0 },
+    { t: 0.0, s: "whoosh", g: 0.4 },
+    ...outcomes.map((o, i) => tick(o.at + 0.1, 0.2, 0.2 + i * 0.5)),
+    ...items.flatMap((f, i) => [tick(f.at + 0.25, 0.22, 1.0 + i * 0.3), tick(f.at + 0.5, 0.2, 1.8 + i * 0.2)]),
+    { t: t1.hit - 0.02, s: "stamp", g: 0.7 }, { t: t1.hit + 0.05, s: "tone", f: 73.42, g: 0.3 },
+  ];
+  return { name: "summary", dur: 12.0, frame, cues, checks: [0.4, 1.9, 2.9, 4.6, 6.2, 8.3, 9.0, 11.9] };
+}
+
+// ---------------------------------------------------------------- E · customer review (6 s): no stars, a quiet card
+function reviewF001(): Seg {
+  const { cv: bg, ctx: b } = retroBase(T); island(b, T.panel, T.night, 985); headerR1(b, T, "CUSTOMER REVIEW", F001_ID);
+  const c = work.ctx;
+  const quote = "My brother Eli tried twelve times to reach that door. You brought him through it.";      // names Eli: "he" read as the client himself (Gemini review 2026-11-29)
+  const lines = ["“MY BROTHER ELI TRIED TWELVE TIMES", "TO REACH THAT DOOR.", "YOU BROUGHT HIM THROUGH IT.”"], LHQ = 100;      // the quote above, as it is laid out
+  const QY = 520 - (lines.length - 1) * LHQ / 2, AY = QY + (lines.length - 1) * LHQ + 96;
+  const author = "— D. COLE";
+  const frame = (t: number) => {
+    c.globalAlpha = 1; c.drawImage(bg, 0, 0);
+    lines.forEach((l, i) => {
+      const a = 0.7 + i * 0.7; if (t < a) return;
+      const k = lin(t, a, a + 0.5); c.globalAlpha = sm(k);
+      printText(c, l, W / 2, QY + i * LHQ + (1 - eOut(k)) * 10, 92, T.cond, T.ink, T.night, { align: "center", track: 1 });
+      c.globalAlpha = 1;
+    });
+    const aa = 0.7 + lines.length * 0.7 + 0.3;
+    if (t >= aa) { c.globalAlpha = sm(lin(t, aa, aa + 0.5)); text(c, author, W / 2, AY, 700, 38, T.sans, { color: T.soft, align: "center", track: 4 }); c.globalAlpha = 1; }
+    grain(c, 0.09);
+    return present(sm(lin(t, 0, 0.5)) * (1 - sm(lin(t, 5.3, 5.97))));
+  };
+  const cues: Cue[] = [
+    { t: 0.0, s: "pad", rms_db: -36, attack: 1.0, fade: [5.3, 5.97] },
+    { t: 0.7, s: "tone", f: 98.0, g: 0.22 },
+  ];
+  return { name: "review", dur: 6.0, frame, cues, checks: [0.5, 1.2, 2.2, 3.4, 5.0, 5.9] };
+}
+
 // ================================================================ run
 const FILES: Record<string, string> = { ad: "seg_ad.mp4", booking: "seg_booking.mp4", summary: "seg_summary.mp4", review: "seg_review.mp4", fieldband: "insert_fieldband.mp4", tripband: "insert_tripband.mp4" };
 
 async function build() {
   loadBrandFonts();
+  if (F001) {   // client photo: COLE's portrait (episodes/file_001_deathrow/cast_ui.mjs -> scene/portraits/cole.png), treated like Harlan's
+    const cole = path.join(ROOT, "scene", "portraits", "cole.png");
+    let photo: Image | null = null;
+    if (fs.existsSync(cole)) {   // the 264 px head shot sits right of centre: crop it to the head (x 86..264) so the arch centres the face
+      const img = await loadImage(cole), cc = createCanvas(178, 264); cc.getContext("2d").drawImage(img, 86, 0, 178, 264, 0, 0, 178, 264);
+      photo = cc as unknown as Image;
+    }
+    return [adF001(await loadImage(path.join(BRAND, "ad_f001_src_1.png"))), bookingF001(photo), summaryF001(), reviewF001()];
+  }
   const photo = fs.existsSync(path.join(BRAND, "client_harlan_pike.png")) ? await loadImage(path.join(BRAND, "client_harlan_pike.png")) : null;
   return [adSeg(await loadImage(path.join(BRAND, "ad_R1_src_1.png")), await loadImage(path.join(BRAND, "ad_R1_src_2.png"))),
     bookingSeg(photo), summarySeg(), reviewSeg(photo), fieldbandSeg(), tripbandSeg()];

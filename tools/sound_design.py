@@ -9,7 +9,8 @@ Mix structure (v2, cleaner):
 Automatic: footsteps from operator keyframes, one soft HUD blip per warning, transition static.
 Explicit "sfx" cues: ambience, creak, relocate, drone, insert_bed, door_push, feed_cut,
 feed_back, scrape, hit, oneshot (any named sample), held (thumps on a held door), freeze (drone
-dips), lapse_close (impacts stop, drone dies, outside air), typing (card ticks).
+dips), lapse_close (impacts stop, drone dies, outside air), typing (card ticks), hush (from/to/level:
+the room bus drains to near silence before a burst, ramped; fx and voices are not affected).
   ui    : cards and HUD (typing, stamp, countdown ticks, the beacon radio) -> dry, not ducked
 Room sound is muted on card / black shots. Operators may be plain key lists or {interp, keys}.
 """
@@ -305,6 +306,8 @@ def ramp_gate(gate, a, b, lo, r=0.25):
     if i1 + k < N: gate[i1:i1 + k] = np.minimum(gate[i1:i1 + k], np.linspace(lo, 1, k))
 drone_gate = np.ones(N)
 for a, b in freezes: ramp_gate(drone_gate, a, b, 0.25, 0.08)
+for c in cues:                                     # "hush": the room (ambience, steps, drone) drains away before a burst; fx and voices still play
+    if c["type"] == "hush": ramp_gate(room_gate, c["from"], c["to"], c.get("level", 0.06), c.get("ramp", 0.6))
 if lapse_t is not None:
     ramp_gate(drone_gate, lapse_t, DUR + 1, 0.0, 0.3)
     out_s = smp("outside", trim=False)

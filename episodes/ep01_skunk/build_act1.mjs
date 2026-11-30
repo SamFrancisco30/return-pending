@@ -3,7 +3,7 @@
 // The airboat comes out of the fog line on the west and noses up to the dock; the engine dies. HOUND (who drove) is first off, then the
 // client, KNOX, REYES. They walk the dock and the boardwalk east, then north to the old ticket booth at its end. HOUND, on point, looks at
 // the booth (helmet shot inserted at assembly, 29.0-30.8 s). HARLAN stops in front of it: his father brought him here in '84. KNOX states
-// the contract; HARLAN wrote it. They go on north toward the hammock.
+// the contract; HARLAN wrote it. (2026-11-29: no talk while the boat glides in and the engine dies: a wide, quiet look at the place.) They go on north toward the hammock.
 import { map, at, clipsFor, hold, BASE, say, waterLife, checker, soundFor, frame, pxTrack, write, face, cam, L, SCALE } from "./common.mjs";
 const m = map("A"), P = m.P, DUR = 45, pal = "color";
 // ---- the boat: [t, x, y, heading]
@@ -25,7 +25,7 @@ const sprites = {
   C: { dir: L + "reyes", pxPerM: m.M, scale: m.S, clips: clipsFor(tracks.C, BASE, [hold(0, 13.6, "idle")]) },
 };
 const subtitles = [
-  say(1.2, "DISPATCH", "Trip zero-seven"), say(5.0, "HARLAN", "Look at that"), say(7.6, "HOUND", "You're on the insurance"),
+  say(1.2, "DISPATCH", "Trip zero-seven"),
   say(11.0, "DISPATCH", "Reyes, first trip"), say(13.6, "REYES", "Copy"),
   say(31.2, "HARLAN", "My father brought"), say(35.4, "HARLAN", "Two dollars"), say(37.4, "KNOX", "Thirty metres"), say(41.0, "HARLAN", "I wrote the contract"),
 ];
@@ -42,7 +42,7 @@ const tl = {
     { kind: "haze", from: -5, to: DUR + 5, x: P(2.5, 0)[0], y: P(2.5, 0)[1], r: 6.5 * m.M, drift: [6, 0], seed: 11, fadeIn: 0.01, rgb: "232,230,222", speck: "245,245,240" },      // the fog line
   ],
   events: [{ from: 1.0, to: 5.0, x: P(...MOOR)[0], y: P(...MOOR)[1] - 30, text: "ENTERING MERCY SLOUGH LAPSE" }, { from: 27.5, to: 31.5, x: P(27.5, -7.4)[0], y: P(27.5, -7.4)[1], text: "STRUCTURE // TICKET BOOTH (DISUSED)" }],
-  camera: [cam(m, 0, 8.5, 1.0, 1.15), cam(m, 6.0, 12.0, 1.0, 1.25), cam(m, 11.0, 16.5, 0.6, 1.55), cam(m, 16.0, 19.5, 0.0, 1.45), cam(m, 24.0, 24.5, -1.5, 1.45), cam(m, 31.0, 26.0, -4.0, 1.6), cam(m, DUR, 26.4, -4.6, 1.6)],
+  camera: [cam(m, 0, 12.0, 0.0, 0.95), cam(m, 6.0, 13.0, 0.6, 1.02), cam(m, 9.5, 15.0, 0.6, 1.25), cam(m, 12.0, 16.5, 0.6, 1.55), cam(m, 16.0, 19.5, 0.0, 1.45), cam(m, 24.0, 24.5, -1.5, 1.45), cam(m, 31.0, 26.0, -4.0, 1.6), cam(m, DUR, 26.4, -4.6, 1.6)],
   subtitles,
 };
 soundFor(tl, { ambience: "amb_swamp_day", extra: [{ type: "oneshot", t: -6.0, sample: "airboat_run", gain: 0.8 }, { type: "oneshot", t: 7.6, sample: "airboat_cut", gain: 0.9 }] });

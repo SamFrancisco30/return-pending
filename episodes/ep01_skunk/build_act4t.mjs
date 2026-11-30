@@ -33,7 +33,7 @@ const sprites = {
 const subtitles = [
   say(1.4, "DISPATCH", "Reyes, your breath"), say(7.3, "REYES", "It's here"), say(9.8, "KNOX", "Spore drill"), say(13.9, "KNOX", "Where's the red"), say(15.3, "REYES", "...Behind me"),
   say(16.5, "KNOX", "Then the one in front"), say(20.7, "KNOX", "On me. Swap"), say(26.6, "DISPATCH", "Tag's moving fast"), say(30.6, "HARLAN", "Come on, then"),
-  say(37.6, "TRIP BAND", "You are more than"), say(43.6, "DISPATCH", "Client signal moving"), say(53.4, "KNOX", "Contract's void"),
+  say(37.6, "TRIP BAND", "Warning. Your guide"), say(43.6, "DISPATCH", "Client signal moving"), say(53.4, "KNOX", "Contract's void"),
 ];
 const tl = {
   ...frame(m, { mode: "THERMAL", dur: DUR, clock: "17:15:20" }),
@@ -63,7 +63,7 @@ const tl = {
   subtitles,
 };
 function xy(x, y) { const [a, b] = P(x, y); return { x: a, y: b }; }
-soundFor(tl, { ambience: "amb_spore", extra: [{ type: "oneshot", t: 0.0, sample: "feed_switch", gain: 1.0 }, { type: "oneshot", t: 12.3, sample: "fieldband_beep", gain: 0.8 }, { type: "oneshot", t: 17.4, sample: "ape_huff", gain: 1.0 },
+soundFor(tl, { ambience: "amb_spore", extra: [{ type: "drone", t: 0.5, gain: 0.8 }, { type: "hush", from: 15.6, to: 17.35, level: 0.05, ramp: 0.7 }, { type: "oneshot", t: 0.0, sample: "feed_switch", gain: 1.0 }, { type: "oneshot", t: 12.3, sample: "fieldband_beep", gain: 0.8 }, { type: "oneshot", t: 17.4, sample: "ape_huff", gain: 1.0 },
   { type: "oneshot", t: 23.0, sample: "mask_seal", gain: 0.8, pan: -0.2 }, { type: "oneshot", t: 37.4, sample: "tripband_chime", gain: 0.8, pan: 0.5 }, { type: "oneshot", t: 35.3, sample: "ape_huff", gain: 1.0, pan: 0.5 }] });
 write("act4t", tl);
 const c = checker(m);

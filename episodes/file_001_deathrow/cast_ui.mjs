@@ -9,7 +9,7 @@ export const PORTRAITS = {
   FUSE: { img: F + "fuse.png", tag: "RANK B  //  DEMOLITIONS" },
   REYES: { img: F + "reyes.png", tag: "RANK D  //  RECON" },
   MILLER: { img: F + "miller.png", tag: "RANK C  //  RIFLEMAN" },
-  COLE: { img: F + "cole.png", tag: "RANK C  //  RECOVERY" },
+  COLE: { img: F + "cole.png", tag: "CLIENT  //  NEXT OF KIN" },      // 2026-11-29: Daniel Cole, the client, brother of Team 04's Eli Cole
 };
 // marks the first line each of the named people speaks (and any line whose text is listed) to be shown with the face
 export function withFaces(subtitles, { first = Object.keys(PORTRAITS), also = [] } = {}) {
@@ -26,3 +26,9 @@ export const EQUIP = {
     stat: { label: "REACH", value: "3 M", frac: 0.3 },
   }),
 };
+
+// the client's marker on the overhead feed (the dashed ring of the ATC feed), riding on COLE's track. Call after operators are set.
+export function markClient(tl, id = "E") {
+  const tr = tl.operators?.[id]; if (!tr) return tl;
+  (tl.props ??= []).push({ kind: "client", from: -1, to: tl.duration + 1, track: tr }); return tl;
+}

@@ -1,8 +1,11 @@
-"""Episode 1 branded segments: the sound logo and one mixed stereo track per segment.
-   python tools/ep01_brand_audio.py audio/sfx/ep01/brand/cues.json
+"""Branded segments: the sound logo and one mixed stereo track per segment.
+   python tools/ep01_brand_audio.py audio/sfx/ep01/brand/cues.json      (episode 1)
+   python tools/ep01_brand_audio.py audio/sfx/f001/brand/cues.json      (DEATH ROW, ep01_segments.ts --ep f001)
 The cue list is written by renderer/src/ep01_segments.ts (it owns the timeline), so picture and sound share one set of times.
 Out: audio/sfx/ep01/sound_logo.wav (reused every episode), audio/sfx/ep01/brand/sound_logo_muted.wav,
-     audio/sfx/ep01/brand/seg_<name>.wav (48 kHz stereo, exact segment length).
+     seg_<name>.wav beside the cue list (48 kHz stereo, exact segment length).
+Serious episodes (DEATH ROW) use no sound logo: cues "pad" (a quiet synthesised low chord, ducked like the music), "tone" (one soft low
+struck tone), "file" (a sample from the repo, e.g. sea ambience, levelled to rms_db) and "vo" (an announcer line, levelled to peak_db).
 The sound logo is synthesised here (no credits): three ascending vibraphone notes C5 F5 A5, then a soft bell "ding" on F6.
 Generated with ElevenLabs (2026-11-29): brand/ad_music.wav, notify.wav, pen_strike.wav, card_whoosh.wav. Reused: f001/typing.wav,
 f01/stamp.wav, ep01/fieldband_beep.wav and ep01/tripband_chime.wav (made by the episode sound pass)."""
@@ -131,9 +134,31 @@ def music_bed(c, n):
     return y
 
 
+def pad(c, n):   # slow low chord: detuned sine pairs, soft swell; levelled to rms_db, ducked and faded like the music bed
+    t = np.arange(n) / SR; x = np.zeros((n, 2))
+    for i, f in enumerate(c.get("notes", [73.42, 110.0, 146.83, 174.61])):
+        a = 1 / np.sqrt(i + 1)
+        for k, (d, p) in enumerate(((0.9985, -0.5), (1.0015, 0.5))):
+            v = np.sin(2 * np.pi * f * d * t + i + k) * (1 + 0.08 * np.sin(2 * np.pi * (0.11 + 0.03 * i) * t + k))
+            x += pan(v * a, p)
+    x = x * 10 ** (c.get("rms_db", -32) / 20) / np.sqrt((x ** 2).mean())
+    keys = [(0, -60), (c.get("attack", 1.2), 0)]
+    for a, b in c.get("duck", []): keys += [(a - 0.15, 0), (a, c.get("duck_db", -8)), (b, c.get("duck_db", -8)), (b + 0.3, 0)]
+    if "fade" in c: fa, fb = c["fade"]; keys += [(fa, 0), (fb, -60)]
+    keys.sort()
+    return x * ramp_env(n, keys)[:, None]
+
+
+def low_tone(f, dur=3.5):   # one soft struck low tone, no brightness: the serious-episode stand-in for the sound logo
+    t = np.arange(int(dur * SR)) / SR
+    x = np.sin(2 * np.pi * f * t) * np.exp(-t / 1.4) + 0.35 * np.sin(2 * np.pi * 2 * f * t + 1) * np.exp(-t / 0.7) + 0.08 * np.sin(2 * np.pi * 3.01 * f * t) * np.exp(-t / 0.3)
+    x *= (1 - np.exp(-t / 0.01))
+    return reverb(pan(x, 0.0), 0.25)
+
+
 def main(cues_path):
     cues = json.load(open(cues_path, encoding="utf8"))
-    os.makedirs(BR, exist_ok=True)
+    os.makedirs(BR, exist_ok=True); OUTD = os.path.dirname(os.path.abspath(cues_path))
     logo = sound_logo(); save(os.path.join(EP, "sound_logo.wav"), logo)
     muted = peak_to(lowpass(lowpass(logo, 1100), 1100), -12.0); save(os.path.join(BR, "sound_logo_muted.wav"), muted)
     smp = {
@@ -147,6 +172,17 @@ def main(cues_path):
         for c in seg["cues"]:
             s, t, g = c["s"], c["t"], c.get("g", 1.0)
             if s == "music": mix += music_bed(c, n); continue
+            if s == "pad": mix += pad(c, n) * g; continue
+            if s in ("file", "vo"):
+                src = load(os.path.join(ROOT, c["f"]))
+                if s == "vo": src = peak_to(src, c.get("peak_db", -3.0))
+                else:
+                    src = src * 10 ** (c.get("rms_db", -40) / 20) / max(np.sqrt((src ** 2).mean()), 1e-9)
+                    keys = [(0, -60), (c.get("attack", 0.8), 0)]
+                    if "fade" in c: fa, fb = c["fade"]; keys += [(fa - t, 0), (fb - t, -60)]
+                    src = src * ramp_env(len(src), sorted(keys))[:, None]
+                place(mix, src, t, g); continue
+            if s == "tone": place(mix, low_tone(c["f"], c.get("dur", 3.5)), t, g); continue
             if s == "note":
                 src = pan(mallet(c["f"], 1.6, c.get("bright", 1.0)), c.get("p", 0.0))
                 if c.get("bell"): src = src + pan(bell(c["f"] * 2, 1.6), 0) * 0.35
@@ -162,7 +198,7 @@ def main(cues_path):
         pk = np.abs(mix).max()
         if pk > 10 ** (-1 / 20): mix *= 10 ** (-1 / 20) / pk
         fo = int(0.01 * SR); mix[-fo:] *= np.linspace(1, 0, fo)[:, None]
-        save(os.path.join(BR, f"seg_{name}.wav"), mix)
+        save(os.path.join(OUTD, f"seg_{name}.wav"), mix)
         print(f"seg_{name}.wav {n / SR:.2f}s peak {db(np.abs(mix).max()):.1f} dBFS rms {db(np.sqrt((mix ** 2).mean())):.1f} dBFS")
     print(f"sound_logo.wav {len(logo) / SR:.2f}s")
 

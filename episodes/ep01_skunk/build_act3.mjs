@@ -1,5 +1,5 @@
 // Episode 1 · 3 First contact (30 s) · map B · VISUAL · 17:14:30
-// Eight metres from HARLAN the pool bursts and the ape rises out of the mud: seen whole for the first time, in sunlight. HARLAN fires and
+// Eight metres from HARLAN the pool bursts and the ape rises out of the mud, only to the shoulders (2026-11-29: never seen whole here). HARLAN fires and
 // misses (into the reeds past its shoulder). HOUND, 25 m back, already has a bolt in the air: the tag locks on. It does not charge. It looks
 // at them, lies back down into the mud and is gone from the picture; only the tag stays, sliding slowly under the mud toward the north shore.
 import { map, at, clipsFor, hold, once, BASE, say, waterLife, checker, soundFor, frame, pxTrack, entityKeys, write, face, cam, L, SCALE } from "./common.mjs";
@@ -11,7 +11,7 @@ const tracks = {
   C: [[0, 8.8, -1.4, 8], [DUR, 8.8, -1.4, 8]],
 };
 const LOOK = face(POOL, STOP);
-const Ek = [[0, ...POOL, LOOK, 0], [0.25, ...POOL, LOOK, 0], [1.2, ...POOL, LOOK, 1], [3.5, POOL[0] - 0.2, POOL[1] - 0.1, LOOK - 10, 1], [5.5, POOL[0] - 0.2, POOL[1] - 0.1, LOOK + 15, 1], [6.5, POOL[0], POOL[1], LOOK, 1],
+const Ek = [[0, ...POOL, LOOK, 0], [0.25, ...POOL, LOOK, 0], [1.2, ...POOL, LOOK, 0.5], [3.5, POOL[0] - 0.2, POOL[1] - 0.1, LOOK - 10, 0.5], [5.5, POOL[0] - 0.2, POOL[1] - 0.1, LOOK + 15, 0.5], [6.5, POOL[0], POOL[1], LOOK, 0.5],
   [8.6, POOL[0], POOL[1], LOOK, 0], [18.0, 46.4, 1.6, -60, 0], [DUR, 47.4, -3.0, -80, 0]];
 const ape = [{ from: 0, action: "sink" }, { from: 0.25, action: "rise" }, { from: 1.2, action: "idle", loop: true }, { from: 6.5, action: "sink" }];
 const sprites = {
@@ -42,7 +42,7 @@ const tl = {
   camera: [cam(m, 0, 42.4, 2.3, 2.0), cam(m, 1.0, 42.0, 2.2, 2.05), cam(m, 2.0, 40.0, 2.0, 1.85), cam(m, 3.2, 41.0, 2.2, 1.9), cam(m, 8.6, 41.5, 2.4, 1.9), cam(m, 10.0, 38.5, 1.2, 1.9), cam(m, 12.3, 38.5, 1.2, 1.9), cam(m, 12.8, 11.0, 0.2, 1.9), cam(m, 17.0, 11.0, 0.2, 1.9), cam(m, 18.0, 45.0, 1.5, 1.9), cam(m, DUR, 46.5, -1.5, 1.9)],
   subtitles,
 };
-soundFor(tl, { ambience: "amb_swamp_day", extra: [{ type: "oneshot", t: 0.9, sample: "ape_huff", gain: 0.9 }, { type: "oneshot", t: 7.0, sample: "mud_sink", gain: 0.9 }] });
+soundFor(tl, { ambience: "amb_swamp_day", extra: [{ type: "hush", from: 0, to: 0.22, level: 0.05, ramp: 0.5 }, { type: "drone", t: 1.0, gain: 0.6 }, { type: "oneshot", t: 0.9, sample: "ape_huff", gain: 0.9 }, { type: "oneshot", t: 7.0, sample: "mud_sink", gain: 0.9 }] });
 write("act3", tl);
 const c = checker(m);
 c.ground(tracks, DUR); c.spacing(tracks, DUR, 1.0);

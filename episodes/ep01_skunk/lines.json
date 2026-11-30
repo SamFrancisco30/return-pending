@@ -21,18 +21,6 @@
   },
   {
    "part": "act1",
-   "who": "HARLAN",
-   "text": "Look at that. I'm on television.",
-   "note": "glancing at his Trip Band"
-  },
-  {
-   "part": "act1",
-   "who": "HOUND",
-   "text": "You're on the insurance record.",
-   "note": ""
-  },
-  {
-   "part": "act1",
    "who": "DISPATCH",
    "text": "Reyes, first trip. Stay on Knox's shoulder.",
    "note": ""
@@ -153,6 +141,12 @@
   },
   {
    "part": "act4",
+   "who": "REYES",
+   "text": "...It's beautiful.",
+   "note": "quiet, caught off guard by the golden cloud in the low sun, before she knows what it is"
+  },
+  {
+   "part": "act4",
    "who": "KNOX",
    "text": "Masks. Now.",
    "note": ""
@@ -220,8 +214,8 @@
   {
    "part": "act4",
    "who": "TRIP BAND",
-   "text": "You are more than thirty metres from your guide. Enjoy your private hunt!",
-   "note": ""
+   "text": "Warning. Your guide is more than thirty metres away.",
+   "note": "neutral automated safety alert (2026-11-29: replaces the 'Enjoy your private hunt!' joke)"
   },
   {
    "part": "act4",

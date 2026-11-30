@@ -32,28 +32,6 @@
   "words_ok": true,
   "wps": 2.89
  },
- "HARLAN|Look at that. I'm on television.": {
-  "file": "../audio/vo/ep01_skunk/HARLAN_05049a3a3c.wav",
-  "spoken": "[amused, delighted] Look at that. I'm on television.",
-  "part": "act1",
-  "i": 3,
-  "redos": 0,
-  "dur": 1.83,
-  "heard": "Look at that, I'm on television.",
-  "words_ok": true,
-  "wps": 4.35
- },
- "HOUND|You're on the insurance record.": {
-  "file": "../audio/vo/ep01_skunk/HOUND_7a9bcb564f.wav",
-  "spoken": "[dry, deadpan, low] You're on the insurance record.",
-  "part": "act1",
-  "i": 4,
-  "redos": 0,
-  "dur": 1.42,
-  "heard": "You're on the insurance record.",
-  "words_ok": true,
-  "wps": 4.24
- },
  "DISPATCH|Reyes, first trip. Stay on Knox's shoulder.": {
   "file": "../audio/vo/ep01_skunk/DISPATCH_d13fd75154.wav",
   "spoken": "[calm, even, professional] Reyes, first trip. Stay on Knox's shoulder.",
@@ -263,6 +241,17 @@
   "words_ok": true,
   "wps": 3.33
  },
+ "REYES|...It's beautiful.": {
+  "file": "../audio/vo/ep01_skunk/REYES_0937d71a98.wav",
+  "spoken": "[quiet, half a breath, caught off guard] ...It's beautiful.",
+  "part": "act4",
+  "i": 23,
+  "redos": 0,
+  "dur": 1.11,
+  "heard": "It's beautiful.",
+  "words_ok": true,
+  "wps": 3.03
+ },
  "HOUND|It's going round us. Upwind.": {
   "file": "../audio/vo/ep01_skunk/HOUND_e370b9cf06.wav",
   "spoken": "[low, quick, tense] It's going round us. Upwind.",
@@ -395,16 +384,16 @@
   "words_ok": true,
   "wps": 3.52
  },
- "TRIP BAND|You are more than thirty metres from your guide. Enjoy your private hunt!": {
-  "file": "../audio/vo/ep01_skunk/TRIP_BAND_141eec5f94.wav",
-  "spoken": "[bright, relentlessly cheerful automated assistant] You are more than thirty metres from your guide. Enjoy your private hunt!",
+ "TRIP BAND|Warning. Your guide is more than thirty metres away.": {
+  "file": "../audio/vo/ep01_skunk/TRIP_BAND_eb8e87e7de.wav",
+  "spoken": "[neutral, even, automated safety voice] Warning. Your guide is more than thirty metres away.",
   "part": "act4",
-  "i": 36,
+  "i": 35,
   "redos": 0,
-  "dur": 4.68,
-  "heard": "You are more than 30 meters from your guide. Enjoy your private hunt.",
+  "dur": 3.39,
+  "heard": "Warning! Your guide is more than 30 meters away.",
   "words_ok": true,
-  "wps": 2.9
+  "wps": 2.83
  },
  "DISPATCH|Client signal moving. Four hundred metres. Stopped. His earpiece is down.": {
   "file": "../audio/vo/ep01_skunk/DISPATCH_59913dd4a9.wav",

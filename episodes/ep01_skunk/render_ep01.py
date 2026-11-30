@@ -29,6 +29,7 @@ if "--assemble" not in sys.argv:
         if mode == "VISUAL": env["RP_REAL"] = "1"
         out = run([sys.executable, "engine_spike/render_act.py", p, "--ep", "ep01_skunk", "--seg", part_path(p)], env)
         print(p, mode, "::", " | ".join(l.strip() for l in out.splitlines() if "FAIL" in l or "rendered" in l or "voices" in l), flush=True)
+if "--parts-only" in sys.argv: sys.exit(0)                 # render the parts, do not assemble (branded segments may still be in the making)
 # ---- the ad: its two announcer lines go into its sound
 VO = json.load(open(os.path.join(ROOT, "audio", "vo", "ep01_skunk", "index.json"), encoding="utf8"))
 ann = [os.path.join(ROOT, "renderer", v["file"]) for k, v in VO.items() if k.startswith("ANNOUNCER|")]

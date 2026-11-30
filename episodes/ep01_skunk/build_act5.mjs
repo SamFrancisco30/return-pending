@@ -65,7 +65,7 @@ const tl = {
     cam(m, 50.0, 14.0, 4.0, 1.35), cam(m, 54.0, 23.0, 1.5, 1.55), cam(m, 70.0, 26.0, 0.0, 1.5), cam(m, 73.5, 28.0, -0.6, 1.75), cam(m, 84.0, 27.5, -0.8, 1.75), cam(m, 90.0, 29.0, -2.0, 1.5), cam(m, DUR, 26.0, -1.5, 1.5)],
   subtitles,
 };
-soundFor(tl, { ambience: "amb_swamp_dusk", extra: [{ type: "oneshot", t: 0, sample: "amb_spore", gain: 0.5 }, { type: "oneshot", t: 22.0, sample: "trophy_creak", gain: 0.7 }, { type: "oneshot", t: 73.2, sample: "ape_huff", gain: 1.0 },
+soundFor(tl, { ambience: "amb_swamp_dusk", extra: [{ type: "drone", t: 0, gain: 0.7 }, { type: "hush", from: 70.4, to: 73.15, level: 0.06, ramp: 0.8 }, { type: "oneshot", t: 0, sample: "amb_spore", gain: 0.5 }, { type: "oneshot", t: 22.0, sample: "trophy_creak", gain: 0.7 }, { type: "oneshot", t: 73.2, sample: "ape_huff", gain: 1.0 },
   { type: "oneshot", t: 83.4, sample: "tripband_chime", gain: 0.8 }, { type: "oneshot", t: LAST + 0.25, sample: "ape_roar", gain: 1.0 }] });
 write("act5", tl);
 const c = checker(m);

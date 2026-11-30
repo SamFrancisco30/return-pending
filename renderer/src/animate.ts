@@ -379,10 +379,11 @@ async function frameAtSrc(t: number) {
     const lt = t - shot.from;
     const frames = clipFrames.get(shot.clip && fs.existsSync(shot.clip) ? shot.clip : shot.still)!;
     const k = Math.min(frames.length - 1, Math.floor((lt + (shot.clipOffset ?? 0)) * FPS));
-    const label = shot.type === "cctv" ? shot.label : `BODYCAM // ${shot.unit}`;
+    const own = shot.hud === false;                      // a clip that carries its own HUD (the client's escort cam): no second label, clock or REC dot
+    const label = own ? "" : shot.type === "cctv" ? shot.label : `BODYCAM // ${shot.unit}`;
     const sub = subAt(t);
     const subSt = sub ? { subtitle: subState(sub, t), roster: scene.roster } : undefined;
-    return renderBodycam(frames[Math.max(0, k)], t, lt, label, clockAt(t), staticAt(t), W, H, shot.type, subSt);
+    return renderBodycam(frames[Math.max(0, k)], t, lt, label, own ? "" : clockAt(t), staticAt(t), W, H, own ? "raw" : shot.type, subSt);
   }
   const lt = t - shot.from, cards = tl.cards ?? {};
   if (shot.type === "black") return renderTitleCard(cards, lt, shot.to - shot.from, W, H);

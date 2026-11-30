@@ -1,923 +1,477 @@
 {
  "DISPATCH|Transport, you're cleared in to Greyrock.": {
-  "file": "../audio/vo/f001/DISPATCH_dc849a432a.wav",
-  "dur": 2.06,
-  "spoken": "[flat radio voice, professional, a little tired] Transport, you're cleared in to Greyrock.",
-  "take": 0,
-  "src": "act1_65c5a75d_t0",
-  "i": 0,
-  "heard": "Transport, you're cleared into Grayrock."
+  "file": "../audio/vo/f001/DISPATCH_45815b9a21.wav",
+  "dur": 2.23,
+  "spoken": "[calm, level, over radio] Transport, you're cleared in to Greyrock."
  },
  "MILLER|First Lapse, Reyes?": {
-  "file": "../audio/vo/f001/MILLER_d464524de9.wav",
-  "dur": 1.26,
-  "spoken": "[friendly, teasing, raising his voice over the rotors] First Lapse, Reyes?",
-  "take": 1,
-  "src": "act1_65c5a75d_t1",
-  "i": 1,
-  "heard": "First -lapse Reyes?"
+  "file": "../audio/vo/f001/MILLER_cd5f734f96.wav",
+  "dur": 1.58,
+  "spoken": "[easy, teasing] First Lapse, Reyes?"
  },
  "REYES|First one. They said it's been sealed nine years.": {
-  "file": "../audio/vo/f001/REYES_d469db44f5.wav",
-  "dur": 3.89,
-  "spoken": "[nervous, trying to sound casual] First one. [uneasy breath] They said it's been sealed nine years.",
-  "take": 0,
-  "src": "act1_65c5a75d_t0",
-  "i": 2,
-  "heard": "First one. They said it's been sealed nine years."
+  "file": "../audio/vo/f001/REYES_689deda7c8.wav",
+  "dur": 3.43,
+  "spoken": "[young, alert, a little tight] First one. They said it's been sealed nine years."
  },
  "MILLER|Still running, too. Guards, inmates, whoever was inside.": {
-  "file": "../audio/vo/f001/MILLER_dbc0555b4c.wav",
-  "dur": 4.25,
-  "spoken": "[dry, darkly amused] Still running, too. Guards, inmates... whoever was inside.",
-  "take": 0,
-  "src": "act1_65c5a75d_t0",
-  "i": 3,
-  "heard": "Still running too. Guards, inmates, whoever was inside."
+  "file": "../audio/vo/f001/MILLER_677a565b47.wav",
+  "dur": 3.36,
+  "spoken": "[dry, amused, brisk] Still running, too. Guards, inmates, whoever was inside."
  },
  "REYES|And Team 04?": {
-  "file": "../audio/vo/f001/REYES_d6e699c055.wav",
-  "dur": 1.33,
-  "spoken": "[uneasy, quieter] And Team Four?",
-  "take": 0,
-  "src": "act1_65c5a75d_t0",
-  "i": 4,
-  "heard": "And team four?"
+  "file": "../audio/vo/f001/REYES_5c1c845847.wav",
+  "dur": 1.69,
+  "spoken": "[quietly] And Team Four?"
  },
  "KNOX|That's why we're here. There it is.": {
-  "file": "../audio/vo/f001/KNOX_db1aa77188.wav",
-  "dur": 2.9,
-  "spoken": "[low, shutting the joke down, steady] That's why we're here. [quiet, grim] There it is.",
-  "take": 1,
-  "src": "act1_65c5a75d_t1",
-  "i": 6,
-  "heard": "That's why we're here. There it is."
+  "file": "../audio/vo/f001/KNOX_8c5b71e61e.wav",
+  "dur": 2.57,
+  "spoken": "[low, steady, brisk] That's why we're here. There it is."
  },
  "DISPATCH|One more thing. A pulse in the deep block, every twenty seconds. Source unknown.": {
-  "file": "../audio/vo/f001/DISPATCH_de61dcbaf8.wav",
-  "dur": 5.75,
-  "spoken": "[careful, a note of unease under the calm] One more thing. A pulse in the deep block... every twenty seconds. [beat] Source unknown.",
-  "take": 0,
-  "src": "act1_65c5a75d_t0",
-  "i": 7,
-  "heard": "One more thing. A pulse in the deep block. Every 20 seconds. Source unknown."
+  "file": "../audio/vo/f001/DISPATCH_26ac601fa4.wav",
+  "dur": 5.68,
+  "spoken": "[calm, measured] One more thing. A pulse in the deep block, every twenty seconds. [beat] Source unknown."
  },
  "REYES|And if they're not alive?": {
-  "file": "../audio/vo/f001/REYES_db976adcfa.wav",
-  "dur": 1.67,
-  "spoken": "[hesitant, small voice] And if they're not alive?",
-  "take": 0,
-  "src": "act1_65c5a75d_t0",
-  "i": 8,
-  "heard": "And if they're not alive?"
+  "file": "../audio/vo/f001/REYES_79aab5d350.wav",
+  "dur": 1.49,
+  "spoken": "[hesitant, quiet] And if they're not alive?"
  },
  "DISPATCH|Then you bring them home.": {
-  "file": "../audio/vo/f001/DISPATCH_d4668d18e1.wav",
-  "dur": 1.29,
-  "spoken": "[quiet, heavy, final] Then you bring them home.",
-  "take": 1,
-  "src": "act1_65c5a75d_t1",
-  "i": 9,
-  "heard": "then you bring them home"
+  "file": "../audio/vo/f001/DISPATCH_66426c81bb.wav",
+  "dur": 1.24,
+  "spoken": "[level, without warmth] Then you bring them home."
  },
  "MILLER|Mask sealed, Reyes. I'm not carrying you back.": {
-  "file": "../audio/vo/f001/MILLER_ddc4ba5c9a.wav",
-  "dur": 3.11,
-  "spoken": "[warm, joking to calm her down] Mask sealed, Reyes. [light laugh] I'm not carrying you back.",
-  "take": 1,
-  "src": "act1_65c5a75d_t1",
-  "i": 10,
-  "heard": "mask sealed Reyes I'm not carrying you back"
+  "file": "../audio/vo/f001/MILLER_cfcc158ff3.wav",
+  "dur": 2.94,
+  "spoken": "[grinning, relaxed] Mask sealed, Reyes. I'm not carrying you back."
  },
  "REYES|Open cell ahead. One of ours inside.": {
-  "file": "../audio/vo/f001/REYES_d78e6a7ffb.wav",
-  "dur": 3.37,
-  "spoken": "[hushed, tense, eyes on it] Open cell ahead. [breath catches] One of ours inside.",
-  "take": 0,
-  "src": "act2_b8dc0a34_t0",
-  "i": 0,
-  "heard": "Open cell ahead. One of ours inside."
+  "file": "../audio/vo/f001/REYES_ee99dfc094.wav",
+  "dur": 2.73,
+  "spoken": "[hushed, precise] Open cell ahead. One of ours inside."
  },
  "KNOX|Nobody touches them. Cole, confirm. Reyes, cover.": {
-  "file": "../audio/vo/f001/KNOX_d3640fc009.wav",
-  "dur": 4.52,
-  "spoken": "[whispered command, firm, controlled] Nobody touches them. Cole, confirm. Reyes, cover.",
-  "take": 1,
-  "src": "act2_b8dc0a34_t1",
-  "i": 1,
-  "heard": "Nobody touches them. Cole, confirm. Reyes, cover."
- },
- "COLE|One of ours. Gone.": {
-  "file": "../audio/vo/f001/COLE_d7adaefdbb.wav",
-  "dur": 2.84,
-  "spoken": "[quiet, shaken, swallowing it] One of ours. [heavy exhale] Gone.",
-  "take": 1,
-  "src": "act2_b8dc0a34_t1",
-  "i": 2,
-  "heard": "One of ours. Gone."
+  "file": "../audio/vo/f001/KNOX_f957ab0ad9.wav",
+  "dur": 4.69,
+  "spoken": "[low, firm, quiet] Nobody touches them. Cole, confirm. Reyes, cover."
  },
  "KNOX|Guard's on you. Out.": {
-  "file": "../audio/vo/f001/KNOX_d28a410897.wav",
-  "dur": 1.6,
-  "spoken": "[sharp urgent whisper] Guard's on you. Out!",
-  "take": 0,
-  "src": "act2_b8dc0a34_t0",
-  "i": 3,
-  "heard": "Guards on you. Out!"
+  "file": "../audio/vo/f001/KNOX_b38e1e56e2.wav",
+  "dur": 1.56,
+  "spoken": "[low, quick] Guard's on you. Out."
  },
  "KNOX|Reyes. Back away. Slow.": {
-  "file": "../audio/vo/f001/KNOX_dad29bcf1e.wav",
-  "dur": 3.32,
-  "spoken": "[barely a whisper, every word careful, tense] Reyes... back away. Slow.",
-  "take": 0,
-  "src": "act2_b8dc0a34_t0",
-  "i": 4,
-  "heard": "Reyes, back away. Slow."
+  "file": "../audio/vo/f001/KNOX_a8ea94f82c.wav",
+  "dur": 3.43,
+  "spoken": "[tense whisper, clipped, quick] Reyes. Back away. Slow."
  },
  "REYES|Knox!": {
-  "file": "../audio/vo/f001/REYES_d5d3820dda.wav",
-  "dur": 1.09,
-  "spoken": "[sudden panicked yell] KNOX!",
-  "take": 0,
-  "src": "act2_b8dc0a34_t0",
-  "i": 5,
-  "heard": "Knox!"
+  "file": "../audio/vo/f001/REYES_3c866fde7b.wav",
+  "dur": 0.85,
+  "spoken": "[sharp, frightened] Knox!"
  },
  "REYES|Fuck! He's shoving me in!": {
-  "file": "../audio/vo/f001/REYES_d3db2afc22.wav",
-  "dur": 2.67,
-  "spoken": "[struggling, grunting, furious and scared] Fuck! He's\u2014 he's shoving me in!",
-  "take": 1,
-  "src": "act2_b8dc0a34_t1",
-  "i": 6,
-  "heard": "Fuck! He's - he's shoving me in!"
+  "file": "../audio/vo/f001/REYES_fb98e856f8.wav",
+  "dur": 2.59,
+  "spoken": "[breathless, struggling, panicked] Fuck! He's shoving me in!"
  },
  "MILLER|I'm on the door!": {
-  "file": "../audio/vo/f001/MILLER_db5c6b22ca.wav",
-  "dur": 1.08,
-  "spoken": "[shouting, straining with effort] I'm on the door!",
-  "take": 0,
-  "src": "act2_b8dc0a34_t0",
-  "i": 7,
-  "heard": "I'm on the door!"
+  "file": "../audio/vo/f001/MILLER_64ccbf59fc.wav",
+  "dur": 2.02,
+  "spoken": "[urgent, running] I'm on the door!"
  },
  "REYES|Knox. He's stopped looking at me. I'm counted.": {
-  "file": "../audio/vo/f001/REYES_d82e66d0ac.wav",
-  "dur": 5.06,
-  "spoken": "[shaky breath, hushed, dread sinking in] Knox... he's stopped looking at me. [swallows] I'm counted.",
-  "take": 0,
-  "src": "act2_b8dc0a34_t0",
-  "i": 8,
-  "heard": "Knox, he's stopped looking at me. I'm counted"
+  "file": "../audio/vo/f001/REYES_a7e8cd8e7b.wav",
+  "dur": 6.14,
+  "spoken": "[whispers, dead still, afraid to breathe] Knox. He's stopped looking at me. [pause] I'm counted."
  },
  "KNOX|Miller. Let go. Slow.": {
-  "file": "../audio/vo/f001/KNOX_dcfd39ecf8.wav",
-  "dur": 3.54,
-  "spoken": "[urgent hiss, alarmed] Miller. Let go. [slower, forcing calm] Slow.",
-  "take": 1,
-  "src": "act2_b8dc0a34_t1",
-  "i": 9,
-  "heard": "Miller let go slow"
+  "file": "../audio/vo/f001/KNOX_6aa35889dc.wav",
+  "dur": 3.25,
+  "spoken": "[urgent whisper, clipped, very fast] Miller. Let go. Slow."
  },
  "KNOX|Fuse. Can you open it?": {
-  "file": "../audio/vo/f001/KNOX_d97aa6764b.wav",
-  "dur": 1.76,
-  "spoken": "[low, grim, thinking fast] Fuse. Can you open it?",
-  "take": 0,
-  "src": "act2_b8dc0a34_t0",
-  "i": 10,
-  "heard": "fuse can you open it"
+  "file": "../audio/vo/f001/KNOX_2e060bfdcf.wav",
+  "dur": 1.97,
+  "spoken": "[low] Fuse. Can you open it?"
  },
  "FUSE|I can try a charge.": {
-  "file": "../audio/vo/f001/FUSE_d3ccf49ecf.wav",
-  "dur": 1.32,
-  "spoken": "[delighted, like he was hoping someone would ask] I can try a charge.",
-  "take": 1,
-  "src": "act2_b8dc0a34_t1",
-  "i": 11,
-  "heard": "I can try a charge"
+  "file": "../audio/vo/f001/FUSE_331ff3383b.wav",
+  "dur": 1.41,
+  "spoken": "[eager, delighted, like he was hoping to be asked] I can try a charge."
  },
  "KNOX|Do it. Reyes, back wall.": {
-  "file": "../audio/vo/f001/KNOX_d0ed67d65a.wav",
-  "dur": 3.1,
-  "spoken": "[exhales, decided] Do it. [raising his voice] Reyes, back wall!",
-  "take": 0,
-  "src": "act2_b8dc0a34_t0",
-  "i": 12,
-  "heard": "do it Reyes back wall"
+  "file": "../audio/vo/f001/KNOX_091c19fd98.wav",
+  "dur": 2.16,
+  "spoken": "[decided, brisk] Do it. Reyes, back wall."
  },
  "REYES|Clear.": {
-  "file": "../audio/vo/f001/REYES_d726d56c63.wav",
-  "dur": 0.63,
-  "spoken": "[tight, scared but ready] Clear.",
-  "take": 1,
-  "src": "act2_b8dc0a34_t1",
-  "i": 13,
-  "heard": "clear"
+  "file": "../audio/vo/f001/REYES_bf98e6542a.wav",
+  "dur": 0.48,
+  "spoken": "[tight, quick] Clear."
  },
  "KNOX|They're coming for us. Open fire!": {
-  "file": "../audio/vo/f001/KNOX_d55add71f1.wav",
-  "dur": 2.72,
-  "spoken": "[roaring over the noise, battle cry] They're coming for us! OPEN FIRE!",
-  "take": 0,
-  "src": "act2_b8dc0a34_t0",
-  "i": 14,
-  "heard": "they're coming for us open fire"
+  "file": "../audio/vo/f001/KNOX_55c992cc0f.wav",
+  "dur": 2.36,
+  "spoken": "[shouting, commanding] They're coming for us. Open fire!"
  },
  "FUSE|More! South passage!": {
-  "file": "../audio/vo/f001/FUSE_d2c2c89f39.wav",
-  "dur": 1.92,
-  "spoken": "[yelling, laughing wildly over gunfire] More! South passage!",
-  "take": 1,
-  "src": "act2_b8dc0a34_t1",
-  "i": 15,
-  "heard": "more south passage"
+  "file": "../audio/vo/f001/FUSE_d753b43ead.wav",
+  "dur": 2.08,
+  "spoken": "[whooping, shouting fast over gunfire] More! South passage!"
  },
  "COLE|He's got me!": {
-  "file": "../audio/vo/f001/COLE_dbd7214948.wav",
-  "dur": 0.83,
-  "spoken": "[screaming in terror] He's got me!",
-  "take": 0,
-  "src": "act2_b8dc0a34_t0",
-  "i": 16,
-  "heard": "he's got me"
+  "file": "../audio/vo/f001/COLE_db4a8846a3.wav",
+  "dur": 2.4,
+  "spoken": "[low, grunting, struggling, through his teeth] He's got me!"
  },
  "KNOX|Hold fire east. I need them close.": {
-  "file": "../audio/vo/f001/KNOX_de34c5f627.wav",
-  "dur": 2.78,
-  "spoken": "[bellowing through clenched teeth, straining under weight] Hold fire east! I need them close!",
-  "take": 0,
-  "src": "act2_b8dc0a34_t0",
-  "i": 17,
-  "heard": "hold fire east I need them close"
+  "file": "../audio/vo/f001/KNOX_5914b927c9.wav",
+  "dur": 3.35,
+  "spoken": "[loud, strained, holding weight] Hold fire east. I need them close."
  },
  "KNOX|Now. Drop them.": {
-  "file": "../audio/vo/f001/KNOX_d32ea06e60.wav",
-  "dur": 1.49,
-  "spoken": "[explosive shout] NOW! Drop them!",
-  "take": 0,
-  "src": "act2_b8dc0a34_t0",
-  "i": 18,
-  "heard": "now drop them"
+  "file": "../audio/vo/f001/KNOX_f740fe10fa.wav",
+  "dur": 1.56,
+  "spoken": "[sharp, commanding] Now. Drop them."
  },
  "KNOX|Reyes. You hurt?": {
-  "file": "../audio/vo/f001/KNOX_dd658ebab8.wav",
-  "dur": 1.47,
-  "spoken": "[out of breath, low, concerned] Reyes. You hurt?",
-  "take": 0,
-  "src": "act2_b8dc0a34_t0",
-  "i": 19,
-  "heard": "Reyes you You hurt?"
+  "file": "../audio/vo/f001/KNOX_280be9fbcf.wav",
+  "dur": 1.5,
+  "spoken": "[low, quick] Reyes. You hurt?"
  },
  "REYES|No. He just... counted me.": {
-  "file": "../audio/vo/f001/REYES_de11160292.wav",
-  "dur": 2.99,
-  "spoken": "[shaken, quiet, disturbed] No. He just... counted me.",
-  "take": 0,
-  "src": "act2_b8dc0a34_t0",
-  "i": 20,
-  "heard": "No, he just...counted me."
+  "file": "../audio/vo/f001/REYES_70a8fd4465.wav",
+  "dur": 2.38,
+  "spoken": "[shaken, quiet] No. He just counted me."
  },
  "KNOX|Not anymore. Move.": {
-  "file": "../audio/vo/f001/KNOX_d30a1eb421.wav",
-  "dur": 2.09,
-  "spoken": "[quiet, firm, reassuring] Not anymore. [brisk] Move.",
-  "take": 1,
-  "src": "act2_b8dc0a34_t1",
-  "i": 21,
-  "heard": "Not anymore. Move."
- },
- "COLE|Two more of ours. That makes three.": {
-  "file": "../audio/vo/f001/COLE_d1e731e866.wav",
-  "dur": 2.09,
-  "spoken": "[hollow, quiet, counting the dead] Two more of ours. [sighs] That makes three.",
-  "take": 0,
-  "src": "act2_b8dc0a34_t0",
-  "i": 22,
-  "heard": "Two more of ours, that makes three."
+  "file": "../audio/vo/f001/KNOX_f1bb128874.wav",
+  "dur": 2.35,
+  "spoken": "[quiet, firm, brisk] Not anymore. Move."
  },
  "MILLER|Where's the fourth?": {
-  "file": "../audio/vo/f001/MILLER_dfbf427e07.wav",
-  "dur": 1.07,
-  "spoken": "[uneasy, low] Where's the fourth?",
-  "take": 1,
-  "src": "act2_b8dc0a34_t1",
-  "i": 23,
-  "heard": "Where's the fourth?"
+  "file": "../audio/vo/f001/MILLER_194db85b78.wav",
+  "dur": 0.88,
+  "spoken": "[uneasy, the ease gone] Where's the fourth?"
  },
  "KNOX|Deep block. Move.": {
-  "file": "../audio/vo/f001/KNOX_dea3598c4c.wav",
-  "dur": 1.75,
-  "spoken": "[grim, low] Deep block. Move.",
-  "take": 0,
-  "src": "act2_b8dc0a34_t0",
-  "i": 24,
-  "heard": "Deep block. Move."
+  "file": "../audio/vo/f001/KNOX_37df0798c3.wav",
+  "dur": 2.37,
+  "spoken": "[low] Deep block. Move."
  },
  "KNOX|Stack on me. Reyes, watch our back.": {
-  "file": "../audio/vo/f001/KNOX_d5cc4f4c80.wav",
-  "dur": 3.5,
-  "spoken": "[hushed, focused, in command] Stack on me. Reyes, watch our back.",
-  "take": 1,
-  "src": "act3_43f6d5cf_t1",
-  "i": 0,
-  "heard": "Stack on me, Reyes watch our back"
+  "file": "../audio/vo/f001/KNOX_7e332ae6e5.wav",
+  "dur": 3.36,
+  "spoken": "[low, steady] Stack on me. Reyes, watch our back."
  },
  "DISPATCH|The pulse again. It has never come through that door.": {
-  "file": "../audio/vo/f001/DISPATCH_dd4ef2b92c.wav",
-  "dur": 3.56,
-  "spoken": "[tense, warning, lowered voice] The pulse again. [beat] It has never come through that door.",
-  "take": 0,
-  "src": "act3_43f6d5cf_t0",
-  "i": 1,
-  "heard": "the pulse again. It has never come through that door"
+  "file": "../audio/vo/f001/DISPATCH_02d4567181.wav",
+  "dur": 3.65,
+  "spoken": "[calm, level] The pulse again. It has never come through that door."
  },
  "KNOX|Fuse. Door.": {
-  "file": "../audio/vo/f001/KNOX_da0b4849ca.wav",
-  "dur": 1.64,
-  "spoken": "[whisper, clipped] Fuse. Door.",
-  "take": 0,
-  "src": "act3_43f6d5cf_t0",
-  "i": 2,
-  "heard": "fuse door"
+  "file": "../audio/vo/f001/KNOX_d1bbc02ea0.wav",
+  "dur": 1.71,
+  "spoken": "[quiet] Fuse. Door."
  },
  "MILLER|Left clear.": {
-  "file": "../audio/vo/f001/MILLER_d1e719d696.wav",
+  "file": "../audio/vo/f001/MILLER_15e594a344.wav",
   "dur": 0.6,
-  "spoken": "[tense whisper, quick] Left clear.",
-  "take": 0,
-  "src": "act3_43f6d5cf_t0",
-  "i": 3,
-  "heard": "Left clear"
+  "spoken": "[clipped, fast] Left clear."
  },
  "FUSE|Right clear.": {
-  "file": "../audio/vo/f001/FUSE_df7a521c0b.wav",
-  "dur": 0.77,
-  "spoken": "[cocky whisper, quick] Right clear.",
-  "take": 1,
-  "src": "act3_43f6d5cf_t1",
-  "i": 4,
-  "heard": "right clear"
+  "file": "../audio/vo/f001/FUSE_53a371f8fc.wav",
+  "dur": 1.19,
+  "spoken": "[easy, cocky, quick] Right clear."
  },
  "REYES|One down. One seated, in shackles.": {
-  "file": "../audio/vo/f001/REYES_d2d38d1939.wav",
-  "dur": 4.51,
-  "spoken": "[whispering, unnerved] One down. One seated... [uneasy] in shackles.",
-  "take": 1,
-  "src": "act3_43f6d5cf_t1",
-  "i": 5,
-  "heard": "one down one seated in shackles"
+  "file": "../audio/vo/f001/REYES_15e139b465.wav",
+  "dur": 3.46,
+  "spoken": "[hushed, precise, brisk] One down. One seated, in shackles."
  },
  "KNOX|Fuse, gun on the cell.": {
-  "file": "../audio/vo/f001/KNOX_d26aff33b0.wav",
-  "dur": 1.96,
-  "spoken": "[low, wary] Fuse, gun on the cell.",
-  "take": 1,
-  "src": "act3_43f6d5cf_t1",
-  "i": 6,
-  "heard": "fuse gun on the cell"
+  "file": "../audio/vo/f001/KNOX_3bba3aa5dd.wav",
+  "dur": 2.3,
+  "spoken": "[low] Fuse, gun on the cell."
  },
  "KNOX|Cole, with me. Miller, left.": {
-  "file": "../audio/vo/f001/KNOX_dd63d6601f.wav",
-  "dur": 2.78,
-  "spoken": "[low, steady] Cole, with me. Miller, left.",
-  "take": 1,
-  "src": "act3_43f6d5cf_t1",
-  "i": 7,
-  "heard": "Cole with me Miller left"
- },
- "COLE|Team Four. Gone.": {
-  "file": "../audio/vo/f001/COLE_d9569e8c84.wav",
-  "dur": 2.46,
-  "spoken": "[quiet, grief held down] Team Four. [long exhale] Gone.",
-  "take": 1,
-  "src": "act3_43f6d5cf_t1",
-  "i": 8,
-  "heard": "team for Gone"
+  "file": "../audio/vo/f001/KNOX_da0bfee575.wav",
+  "dur": 3.25,
+  "spoken": "[low] Cole, with me. Miller, left."
  },
  "MILLER|CONTACT!": {
-  "file": "../audio/vo/f001/MILLER_d87381f2d2.wav",
-  "dur": 0.71,
-  "spoken": "[startled shout at full volume] CONTACT!",
-  "take": 0,
-  "src": "act3_43f6d5cf_t0",
-  "i": 9,
-  "heard": "contact"
+  "file": "../audio/vo/f001/MILLER_3dcd269b00.wav",
+  "dur": 0.83,
+  "spoken": "[shouting] Contact!"
  },
  "REYES|Cole's in the cell!": {
-  "file": "../audio/vo/f001/REYES_dcf0ff04d0.wav",
-  "dur": 1.27,
-  "spoken": "[screaming, horrified] Cole's in the cell!",
-  "take": 0,
-  "src": "act3_43f6d5cf_t0",
-  "i": 10,
-  "heard": "coals in the cell"
+  "file": "../audio/vo/f001/REYES_f7fdf75e45.wav",
+  "dur": 1.66,
+  "spoken": "[shouting, disbelieving] Cole's in the cell!"
  },
  "FUSE|Set!": {
-  "file": "../audio/vo/f001/FUSE_d50f2fa881.wav",
-  "dur": 0.53,
-  "spoken": "[shouting, fast, thrilled] Set!",
-  "take": 0,
-  "src": "act3_43f6d5cf_t0",
-  "i": 11,
-  "heard": "set"
+  "file": "../audio/vo/f001/FUSE_afd9b7e7b9.wav",
+  "dur": 0.96,
+  "spoken": "[shouting, pleased with himself] Set!"
  },
  "KNOX|Fuse. Take his cover away.": {
-  "file": "../audio/vo/f001/KNOX_d110f51d2d.wav",
-  "dur": 2.51,
-  "spoken": "[shouting, hard, fast] Fuse! Take his cover away!",
-  "take": 1,
-  "src": "act4_897725ca_t1",
-  "i": 0,
-  "heard": "Fuse! Take his cover away!"
+  "file": "../audio/vo/f001/KNOX_7e062e7c20.wav",
+  "dur": 1.92,
+  "spoken": "[loud, fast] Fuse. Take his cover away."
  },
  "FUSE|Fire in the hole.": {
-  "file": "../audio/vo/f001/FUSE_da1cae1d78.wav",
-  "dur": 1.61,
-  "spoken": "[gleeful shout] Fire in the hole!",
-  "take": 0,
-  "src": "act4_897725ca_t0",
-  "i": 1,
-  "heard": "Fire in the hole!"
- },
- "MILLER|I'll get eyes.": {
-  "file": "../audio/vo/f001/MILLER_ddcfa898e9.wav",
-  "dur": 0.66,
-  "spoken": "[breathless, eager, moving] I'll get eyes.",
-  "take": 0,
-  "src": "act4_897725ca_t0",
-  "i": 2,
-  "heard": "I'll get eyes."
- },
- "REYES|He's not hiding. He's waiting.": {
-  "file": "../audio/vo/f001/REYES_dc642e5754.wav",
-  "dur": 2.24,
-  "spoken": "[dawning horror, fast] He's not hiding. He's waiting!",
-  "take": 0,
-  "src": "act4_897725ca_t0",
-  "i": 3,
-  "heard": "He's not hiding. He's waiting."
- },
- "KNOX|Miller, behind me!": {
-  "file": "../audio/vo/f001/KNOX_d468431908.wav",
-  "dur": 1.45,
-  "spoken": "[desperate shout] Miller, behind me!",
-  "take": 0,
-  "src": "act4_897725ca_t0",
-  "i": 4,
-  "heard": "Miller! Behind me!"
+  "file": "../audio/vo/f001/FUSE_8bcc42f898.wav",
+  "dur": 1.29,
+  "spoken": "[gleeful shout] Fire in the hole!"
  },
  "REYES|MILLER!": {
-  "file": "../audio/vo/f001/REYES_d4c272c1e2.wav",
-  "dur": 0.78,
-  "spoken": "[anguished scream] MILLER!",
-  "take": 0,
-  "src": "act4_897725ca_t0",
-  "i": 5,
-  "heard": "Miller!"
+  "file": "../audio/vo/f001/REYES_055b26827f.wav",
+  "dur": 1.08,
+  "spoken": "[screaming, raw] Miller!"
  },
  "KNOX|It switched us! Man down!": {
-  "file": "../audio/vo/f001/KNOX_d63f830f18.wav",
-  "dur": 2.36,
-  "spoken": "[shouting, shocked, voice cracking] It switched us! Man down!",
-  "take": 0,
-  "src": "act4_897725ca_t0",
-  "i": 6,
-  "heard": "It switched us! Man down!"
+  "file": "../audio/vo/f001/KNOX_fe794c65db.wav",
+  "dur": 2.12,
+  "spoken": "[shouting very fast, control cracking] It switched us! Man down!"
  },
  "FUSE|He's breathing.": {
-  "file": "../audio/vo/f001/FUSE_d39e6492f6.wav",
-  "dur": 0.96,
-  "spoken": "[all the fun gone, low, urgent] He's breathing.",
-  "take": 0,
-  "src": "act4_897725ca_t0",
-  "i": 7,
-  "heard": "He's breathing."
+  "file": "../audio/vo/f001/FUSE_1c5f90abee.wav",
+  "dur": 1.02,
+  "spoken": "[the joking gone, urgent, low] He's breathing."
  },
  "KNOX|Go. I'm your wall.": {
-  "file": "../audio/vo/f001/KNOX_d4dd2da92e.wav",
-  "dur": 1.74,
-  "spoken": "[growling through effort, fast] Go! I'm your wall.",
-  "take": 1,
-  "src": "act4_897725ca_t1",
-  "i": 8,
-  "heard": "Go. I'm your wall."
+  "file": "../audio/vo/f001/KNOX_520549ab4f.wav",
+  "dur": 2.26,
+  "spoken": "[strained, fast] Go. I'm your wall."
  },
  "REYES|It swaps with whoever's closest.": {
-  "file": "../audio/vo/f001/REYES_d402b87f1a.wav",
-  "dur": 2.18,
-  "spoken": "[fast, breathless, working it out] It swaps with whoever's closest!",
-  "take": 0,
-  "src": "act4_897725ca_t0",
-  "i": 9,
-  "heard": "It swaps with whoever's closest."
- },
- "KNOX|Everyone out. Then it swaps Cole.": {
-  "file": "../audio/vo/f001/KNOX_d6957d241b.wav",
-  "dur": 3.18,
-  "spoken": "[decisive, shouting over the noise] Everyone out! Then it swaps Cole.",
-  "take": 1,
-  "src": "act4_897725ca_t1",
-  "i": 10,
-  "heard": "Everyone out. Then it swaps Cole."
- },
- "FUSE|He's riding your shield.": {
-  "file": "../audio/vo/f001/FUSE_ddfec46288.wav",
-  "dur": 1.41,
-  "spoken": "[alarmed warning, fast] He's riding your shield!",
-  "take": 1,
-  "src": "act4_897725ca_t1",
-  "i": 11,
-  "heard": "He's riding your shield."
- },
- "KNOX|He will. On my mark.": {
-  "file": "../audio/vo/f001/KNOX_d8cad74850.wav",
-  "dur": 2.11,
-  "spoken": "[straining, teeth gritted, steady] He will. On my mark.",
-  "take": 1,
-  "src": "act4_897725ca_t1",
-  "i": 12,
-  "heard": "He will. On my mark."
+  "file": "../audio/vo/f001/REYES_9598163ea3.wav",
+  "dur": 1.61,
+  "spoken": "[fast, working it out] It swaps with whoever's closest."
  },
  "KNOX|Mark!": {
-  "file": "../audio/vo/f001/KNOX_d3e5bbaff1.wav",
-  "dur": 0.58,
-  "spoken": "[explosive shout] MARK!",
-  "take": 1,
-  "src": "act4_897725ca_t1",
-  "i": 13,
-  "heard": "Mark!"
+  "file": "../audio/vo/f001/KNOX_96cacc7e3d.wav",
+  "dur": 0.96,
+  "spoken": "[shouting] Mark!"
  },
  "FUSE|Door's shut.": {
-  "file": "../audio/vo/f001/FUSE_d01f43e9f1.wav",
-  "dur": 0.73,
-  "spoken": "[panting, quick] Door's shut!",
-  "take": 1,
-  "src": "act4_897725ca_t1",
-  "i": 14,
-  "heard": "Door shut."
+  "file": "../audio/vo/f001/FUSE_c08ee9bb1b.wav",
+  "dur": 1.09,
+  "spoken": "[quick, out of breath] Door's shut."
  },
  "DISPATCH|Pulse out. Cole's in reach.": {
-  "file": "../audio/vo/f001/DISPATCH_dff918c6f2.wav",
-  "dur": 2.12,
-  "spoken": "[fast, tense, urgent] Pulse out. Cole's in reach!",
-  "take": 0,
-  "src": "act4_897725ca_t0",
-  "i": 15,
-  "heard": "Pulse out. Cole's in reach."
+  "file": "../audio/vo/f001/DISPATCH_3df889a8a0.wav",
+  "dur": 2.46,
+  "spoken": "[calm, quick] Pulse out. Cole's in reach."
  },
  "KNOX|Cole. Land running.": {
-  "file": "../audio/vo/f001/KNOX_d97b5694e7.wav",
-  "dur": 2.45,
-  "spoken": "[urgent, loud, willing him on] Cole! Land running!",
-  "take": 0,
-  "src": "act4_897725ca_t0",
-  "i": 16,
-  "heard": "Cole, land running."
+  "file": "../audio/vo/f001/KNOX_597e939d2c.wav",
+  "dur": 1.38,
+  "spoken": "[urgent, clear] Cole. Land running."
  },
  "COLE|...I'm out. I'm out.": {
-  "file": "../audio/vo/f001/COLE_d477ccf039.wav",
-  "dur": 2.57,
-  "spoken": "[gasping, sobbing with relief] I'm out. [panting] I'm out.",
-  "take": 1,
-  "src": "act4_897725ca_t1",
-  "i": 17,
-  "heard": "I'm out. I'm out."
+  "file": "../audio/vo/f001/COLE_6da2cd9214.wav",
+  "dur": 2.53,
+  "spoken": "[low, gasping, shaken] I'm out. I'm out."
  },
  "FUSE|Shut. He's in the cell.": {
-  "file": "../audio/vo/f001/FUSE_d4f26619c5.wav",
+  "file": "../audio/vo/f001/FUSE_3d5aab66a4.wav",
   "dur": 2.69,
-  "spoken": "[breathing hard, flat, no humor left] Shut. He's in the cell.",
-  "take": 0,
-  "src": "act4_897725ca_t0",
-  "i": 18,
-  "heard": "Shut. He's in the cell."
+  "spoken": "[breathing out, flat, no humor left] Shut. He's in the cell."
  },
  "KNOX|Cole. Miller.": {
-  "file": "../audio/vo/f001/KNOX_d68faae88b.wav",
-  "dur": 2.1,
-  "spoken": "[quiet, dreading the answer] Cole. [beat] Miller?",
-  "take": 0,
-  "src": "act5_a48c281e_t0",
-  "i": 0,
-  "heard": "Cole, Miller,"
- },
- "COLE|...He's gone.": {
-  "file": "../audio/vo/f001/COLE_d46c299de0.wav",
-  "dur": 2.44,
-  "spoken": "[long shaky breath, voice breaking] He's gone.",
-  "take": 1,
-  "src": "act5_a48c281e_t1",
-  "i": 1,
-  "heard": "He's gone. He"
- },
- "KNOX|He comes home too.": {
-  "file": "../audio/vo/f001/KNOX_d94ac64c52.wav",
-  "dur": 1.36,
-  "spoken": "[low, thick with held-down grief] He comes home too.",
-  "take": 1,
-  "src": "act5_a48c281e_t1",
-  "i": 2,
-  "heard": "comes home too."
+  "file": "../audio/vo/f001/KNOX_fa32a815c2.wav",
+  "dur": 2.12,
+  "spoken": "[low, quiet] Cole. Miller."
  },
  "REYES|Let it hit the door.": {
-  "file": "../audio/vo/f001/REYES_d8d8d41b31.wav",
-  "dur": 1.58,
-  "spoken": "[cold, quiet, angry] Let it hit the door.",
-  "take": 1,
-  "src": "act5_a48c281e_t1",
-  "i": 3,
-  "heard": "Let it hit the door."
+  "file": "../audio/vo/f001/REYES_145259971c.wav",
+  "dur": 1.14,
+  "spoken": "[low, steady] Let it hit the door."
  },
  "DISPATCH|Clear. Sixteen seconds.": {
-  "file": "../audio/vo/f001/DISPATCH_db87ce9c16.wav",
-  "dur": 1.64,
-  "spoken": "[tight, urgent] Clear. Sixteen seconds.",
-  "take": 1,
-  "src": "act5_a48c281e_t1",
-  "i": 4,
-  "heard": "Clear. 16 seconds."
+  "file": "../audio/vo/f001/DISPATCH_d394b85c33.wav",
+  "dur": 1.65,
+  "spoken": "[calm, level] Clear. Sixteen seconds."
  },
  "KNOX|Go.": {
-  "file": "../audio/vo/f001/KNOX_d4a4d0f900.wav",
-  "dur": 0.56,
-  "spoken": "[sharp, low] Go!",
-  "take": 0,
-  "src": "act5_a48c281e_t0",
-  "i": 5,
-  "heard": "Go."
+  "file": "../audio/vo/f001/KNOX_3ec873dc0a.wav",
+  "dur": 1.21,
+  "spoken": "[sharp] Go."
  },
  "FUSE|Got him. Lift.": {
-  "file": "../audio/vo/f001/FUSE_db7d1d97e1.wav",
-  "dur": 1.94,
-  "spoken": "[quiet, strained with weight, gentle] Got him. [grunts] Lift.",
-  "take": 0,
-  "src": "act5_a48c281e_t0",
-  "i": 6,
-  "heard": "Got him. Lift."
+  "file": "../audio/vo/f001/FUSE_30795bdb55.wav",
+  "dur": 1.76,
+  "spoken": "[quiet, strained, gentle] Got him. Lift."
  },
  "DISPATCH|Eight seconds.": {
-  "file": "../audio/vo/f001/DISPATCH_dc7c5b8b33.wav",
-  "dur": 0.9,
-  "spoken": "[tense, counting] Eight seconds.",
-  "take": 1,
-  "src": "act5_a48c281e_t1",
-  "i": 7,
-  "heard": "8 seconds."
+  "file": "../audio/vo/f001/DISPATCH_9b815363f4.wav",
+  "dur": 1.16,
+  "spoken": "[level] Eight seconds."
  },
  "DISPATCH|Five.": {
-  "file": "../audio/vo/f001/DISPATCH_d78f9e3bb0.wav",
-  "dur": 0.7,
-  "spoken": "[urgent, voice rising] Five!",
-  "take": 1,
-  "src": "act5_a48c281e_t1",
-  "i": 8,
-  "heard": "5."
+  "file": "../audio/vo/f001/DISPATCH_ccd7599771.wav",
+  "dur": 0.72,
+  "spoken": "[level, a notch tighter] Five."
  },
  "KNOX|Shut it!": {
-  "file": "../audio/vo/f001/KNOX_d42fd7768a.wav",
-  "dur": 1.56,
-  "spoken": "[shouting at full volume] SHUT IT!",
-  "take": 1,
-  "src": "act5_a48c281e_t1",
-  "i": 9,
-  "heard": "Shut it!"
+  "file": "../audio/vo/f001/KNOX_b83f2e74c4.wav",
+  "dur": 0.91,
+  "spoken": "[shouting] Shut it!"
  },
  "COLE|Shut.": {
-  "file": "../audio/vo/f001/COLE_db0ab85d54.wav",
-  "dur": 1.07,
-  "spoken": "[gasping, spent] Shut.",
-  "take": 0,
-  "src": "act5_a48c281e_t0",
-  "i": 10,
-  "heard": "Shut."
+  "file": "../audio/vo/f001/COLE_a53c788f07.wav",
+  "dur": 0.73,
+  "spoken": "[low, quiet, out of breath, one word] Shut."
  },
  "DISPATCH|Team Four accounted for. Bring them all home.": {
-  "file": "../audio/vo/f001/DISPATCH_d9c573ffc9.wav",
-  "dur": 3.85,
-  "spoken": "[quiet, relief and sorrow together] Team Four accounted for. [soft exhale] Bring them all home.",
-  "take": 1,
-  "src": "act5_a48c281e_t1",
-  "i": 11,
-  "heard": "Team 4 accounted for. Bring them all home."
- },
- "FUSE|Four in, none out. My kind of place.": {
-  "file": "../audio/vo/f001/FUSE_d5de8b0e55.wav",
-  "dur": 3.19,
-  "spoken": "[grinning, relaxed, enjoying himself] Four in, none out. [chuckles] My kind of place.",
-  "take": 0,
-  "src": "act1_65c5a75d_t0",
-  "i": 5,
-  "heard": "Four in, none out. My kind of place."
+  "file": "../audio/vo/f001/DISPATCH_5c98f3c2d0.wav",
+  "dur": 3.41,
+  "spoken": "[level, one notch softer] Team Four accounted for. [pause] Bring them all home."
  },
  "KNOX|Slow. Eyes up.": {
-  "file": "../audio/vo/f001/KNOX_d0a1f96236.wav",
-  "dur": 2.15,
-  "spoken": "[whisper, calm, in command] Slow. Eyes up.",
-  "voice": "FV5VfeCbFVx94BzoAPwQ",
-  "take": 1,
-  "src": "act2_7fe9536e_t1",
-  "i": 0,
-  "heard": "Slow, eyes up,"
+  "file": "../audio/vo/f001/KNOX_a0ec809d75.wav",
+  "dur": 1.6,
+  "spoken": "Slow. Eyes up."
  },
  "MILLER|Nine years. Still walking his round.": {
-  "file": "../audio/vo/f001/MILLER_d9fe798267.wav",
-  "dur": 3.4,
-  "spoken": "[hushed, disbelieving] Nine years... [breath] Still walking his round.",
-  "voice": "iP95p4xoKVk53GoZ742B",
-  "take": 1,
-  "src": "act2_7fe9536e_t1",
-  "i": 1,
-  "heard": "nine years, still walking his round,"
+  "file": "../audio/vo/f001/MILLER_bd109c882d.wav",
+  "dur": 2.56,
+  "spoken": "Nine years. Still walking his round."
  },
  "REYES|He's counting them.": {
-  "file": "../audio/vo/f001/REYES_d68dfd7810.wav",
-  "dur": 1.28,
-  "spoken": "[whispering, realizing] He's counting them.",
-  "voice": "1rnYMVDXZksVr6x7pZPX",
-  "take": 1,
-  "src": "act2_7fe9536e_t1",
-  "i": 2,
-  "heard": "he's counting them,"
+  "file": "../audio/vo/f001/REYES_b9baed1545.wav",
+  "dur": 0.78,
+  "spoken": "He's counting them."
  },
  "MILLER|Walked right past us. Doesn't see us.": {
-  "file": "../audio/vo/f001/MILLER_d3d5f42199.wav",
-  "dur": 2.92,
-  "spoken": "[whisper, relieved, a little too sure of himself] Walked right past us. [quiet scoff] Doesn't see us.",
-  "voice": "iP95p4xoKVk53GoZ742B",
-  "take": 0,
-  "src": "act2_7fe9536e_t0",
-  "i": 3,
-  "heard": "Walked right past us, doesn't see us."
+  "file": "../audio/vo/f001/MILLER_716d0e9e94.wav",
+  "dur": 2.08,
+  "spoken": "Walked right past us. Doesn't see us."
  },
  "KNOX|Stay quiet. Stay out of his way.": {
-  "file": "../audio/vo/f001/KNOX_db3e502cf5.wav",
-  "dur": 2.55,
-  "spoken": "[low whisper, firm] Stay quiet. Stay out of his way.",
-  "voice": "FV5VfeCbFVx94BzoAPwQ",
-  "take": 0,
-  "src": "act2_7fe9536e_t0",
-  "i": 4,
-  "heard": "Stay quiet, stay out of his way."
+  "file": "../audio/vo/f001/KNOX_3c460f341f.wav",
+  "dur": 2.23,
+  "spoken": "Stay quiet. Stay out of his way."
  },
  "KNOX|Hold. Nobody touches that door.": {
-  "file": "../audio/vo/f001/KNOX_d6af059c2b.wav",
-  "dur": 2.43,
-  "spoken": "[tense whisper, sharp] Hold. Nobody touches that door.",
-  "voice": "FV5VfeCbFVx94BzoAPwQ",
-  "take": 0,
-  "src": "act2_c4cfe524_t0",
-  "i": 1,
-  "heard": "Hold. Nobody touches that door."
+  "file": "../audio/vo/f001/KNOX_9955cd75c1.wav",
+  "dur": 2.23,
+  "spoken": "Hold. Nobody touches that door."
  },
  "MILLER|He's gone. I'm getting her out.": {
-  "file": "../audio/vo/f001/MILLER_dc63f08339.wav",
-  "dur": 1.42,
-  "spoken": "[whisper, impatient, can't stand it any longer] He's gone. I'm getting her out.",
-  "voice": "iP95p4xoKVk53GoZ742B",
-  "take": 1,
-  "src": "act2_c4cfe524_t1",
-  "i": 2,
-  "heard": "He's gone. I'm getting her out."
+  "file": "../audio/vo/f001/MILLER_897938c824.wav",
+  "dur": 1.79,
+  "spoken": "He's gone. I'm getting her out."
  },
  "FUSE|Set. Heads down.": {
-  "file": "../audio/vo/f001/FUSE_dde8282093.wav",
-  "dur": 2.54,
-  "spoken": "[cheerful stage whisper, enjoying himself] Set. [chuckles] Heads down.",
-  "voice": "BRXqZ6YAQpe2chRY9PCd",
-  "take": 0,
-  "src": "act2_3d1e554b_t0",
-  "i": 1,
-  "heard": "set heads down."
+  "file": "../audio/vo/f001/FUSE_21fbeb2f1d.wav",
+  "dur": 1.36,
+  "spoken": "Set. Heads down."
  },
  "MILLER|He's coming straight at us. You've got him, Captain?": {
-  "file": "../audio/vo/f001/MILLER_da8a712800.wav",
-  "dur": 2.4,
-  "spoken": "[fast, backing up, nervous half-laugh] He's coming straight at us. You've got him, Captain?",
-  "voice": "iP95p4xoKVk53GoZ742B",
-  "take": 0,
-  "src": "act4_0252d7d9_t0",
-  "i": 1,
-  "heard": "He's coming straight at us. You've got him, Captain?"
+  "file": "../audio/vo/f001/MILLER_3732509c40.wav",
+  "dur": 2.56,
+  "spoken": "He's coming straight at us. You've got him, Captain?"
  },
  "KNOX|Relax. Nothing gets through this shield.": {
-  "file": "../audio/vo/f001/KNOX_dadbfd6125.wav",
-  "dur": 2.4,
-  "spoken": "[flat, unhurried, completely sure of himself] Relax. Nothing gets through this shield.",
-  "voice": "FV5VfeCbFVx94BzoAPwQ",
-  "take": 0,
-  "src": "act4_0252d7d9_t0",
-  "i": 2,
-  "heard": "Relax. Nothing gets through this shield."
+  "file": "../audio/vo/f001/KNOX_f90ffbd3fb.wav",
+  "dur": 2.48,
+  "spoken": "Relax. Nothing gets through this shield."
  },
  "COLE|...He's alive. He can't walk.": {
-  "file": "../audio/vo/f001/COLE_d5a3e03567.wav",
-  "dur": 2.57,
-  "spoken": "[out of breath, kneeling over him, relieved] ...He's alive. [breath] He can't walk.",
-  "voice": "TX3LPaxmHKxFdv7VOQHJ",
-  "take": 0,
-  "src": "act5_c2d9ea4e_t0",
-  "i": 1,
-  "heard": "He's alive. He can't walk."
+  "file": "../audio/vo/f001/COLE_eaa91bfaa2.wav",
+  "dur": 2.79,
+  "spoken": "[low, strained, kneeling over a wounded man] ...He's alive. He can't walk."
  },
  "KNOX|Then we carry him.": {
-  "file": "../audio/vo/f001/KNOX_da3356712d.wav",
-  "dur": 1.51,
-  "spoken": "[steady, no hesitation] Then we carry him.",
-  "voice": "FV5VfeCbFVx94BzoAPwQ",
-  "take": 0,
-  "src": "act5_c2d9ea4e_t0",
-  "i": 2,
-  "heard": "Then we carry him."
+  "file": "../audio/vo/f001/KNOX_e03e0ee954.wav",
+  "dur": 0.95,
+  "spoken": "Then we carry him."
  },
  "REYES|Are they... alive?": {
-  "file": "../audio/vo/f001/REYES_d07e45ae9e.wav",
-  "dur": 1.99,
-  "spoken": "[whispering, staring, uneasy] Are they... alive?",
-  "voice": "1rnYMVDXZksVr6x7pZPX",
-  "take": 0,
-  "src": "act2_5d3fc9fd_t0",
-  "i": 1,
-  "heard": "Are they alive?"
+  "file": "../audio/vo/f001/REYES_87ab5afbfa.wav",
+  "dur": 2.23,
+  "spoken": "Are they... alive?"
  },
  "KNOX|No. Not dead either.": {
-  "file": "../audio/vo/f001/KNOX_d7f119547f.wav",
-  "dur": 2.02,
-  "spoken": "[low, quiet, matter of fact] No. [beat] Not dead either.",
-  "voice": "FV5VfeCbFVx94BzoAPwQ",
-  "take": 1,
-  "src": "act2_5d3fc9fd_t1",
-  "i": 2,
-  "heard": "No. Not dead either."
+  "file": "../audio/vo/f001/KNOX_ce1ea87a63.wav",
+  "dur": 1.5,
+  "spoken": "No. Not dead either."
  },
  "REYES|Then what are they?": {
-  "file": "../audio/vo/f001/REYES_d506936254.wav",
-  "dur": 1.12,
-  "spoken": "[whisper, can't look away] Then what are they?",
-  "voice": "1rnYMVDXZksVr6x7pZPX",
-  "take": 0,
-  "src": "act2_5d3fc9fd_t0",
-  "i": 3,
-  "heard": "Then what are they?"
+  "file": "../audio/vo/f001/REYES_c2cb7d8f3e.wav",
+  "dur": 1.15,
+  "spoken": "Then what are they?"
  },
  "KNOX|Residents. When a place lapses, its last day never ends. Whoever was inside stays in it. Same shift. Same round. Over and over.": {
-  "file": "../audio/vo/f001/KNOX_d0ea877363.wav",
-  "dur": 13.0,
-  "spoken": "[low, calm, a veteran explaining quietly, unhurried] Residents. [beat] When a place lapses, its last day never ends. Whoever was inside... stays in it. Same shift. Same round. [beat] Over and over.",
-  "voice": "FV5VfeCbFVx94BzoAPwQ",
-  "take": 1,
-  "src": "act2_5d3fc9fd_t1",
-  "i": 4,
-  "heard": "Residence. When a place lapses, its last day never ends. Whoever was inside, stays in it. Same shift, same round. Over and over."
+  "file": "../audio/vo/f001/KNOX_5b07dc3066.wav",
+  "dur": 12.43,
+  "spoken": "Residents. When a place lapses, its last day never ends. Whoever was inside stays in it. Same shift. Same round. Over and over."
  },
  "MILLER|They don't eat. Don't sleep. Don't breathe. They just do the job.": {
-  "file": "../audio/vo/f001/MILLER_d0e4df7e7d.wav",
-  "dur": 4.67,
-  "spoken": "[hushed, dry, he has seen it before] They don't eat. Don't sleep. Don't breathe. [beat] They just do the job.",
-  "voice": "iP95p4xoKVk53GoZ742B",
-  "take": 1,
-  "src": "act2_5d3fc9fd_t1",
-  "i": 5,
-  "heard": "They don't eat. Don't sleep. Don't breathe. They just do the job."
+  "file": "../audio/vo/f001/MILLER_04c37d8c92.wav",
+  "dur": 4.49,
+  "spoken": "They don't eat. Don't sleep. Don't breathe. They just do the job."
  },
  "REYES|Can they see us?": {
-  "file": "../audio/vo/f001/REYES_dc2d362911.wav",
-  "dur": 1.23,
-  "spoken": "[whispering, tense] Can they see us?",
-  "voice": "1rnYMVDXZksVr6x7pZPX",
-  "take": 1,
-  "src": "act2_5d3fc9fd_t1",
-  "i": 7,
-  "heard": "Can they see us?"
+  "file": "../audio/vo/f001/REYES_1248f40c29.wav",
+  "dur": 0.99,
+  "spoken": "Can they see us?"
  },
  "KNOX|Only if we get in the way of the work. Every Lapse has rules. Theirs, not ours. Break one, and every head in the room turns at once.": {
-  "file": "../audio/vo/f001/KNOX_dafd0fa429.wav",
-  "dur": 10.45,
-  "spoken": "[low, steady, a quiet warning] Only if we get in the way of the work. [beat] Every Lapse has rules. Theirs, not ours. Break one... and every head in the room turns at once.",
-  "voice": "FV5VfeCbFVx94BzoAPwQ",
-  "take": 1,
-  "src": "act2_5d3fc9fd_t1",
-  "i": 8,
-  "heard": "Only if we get in the way of the work. Every laps has rules. Theirs, not ours. Break one, and every head in the room turns at once."
+  "file": "../audio/vo/f001/KNOX_8cc60ec3d7.wav",
+  "dur": 9.56,
+  "spoken": "Only if we get in the way of the work. Every Lapse has rules. Theirs, not ours. Break one, and every head in the room turns at once."
  },
  "REYES|What are the rules here?": {
-  "file": "../audio/vo/f001/REYES_de4967c851.wav",
-  "dur": 1.45,
-  "spoken": "[whisper, afraid of the answer] What are the rules here?",
-  "voice": "1rnYMVDXZksVr6x7pZPX",
-  "take": 0,
-  "src": "act2_5d3fc9fd_t0",
-  "i": 9,
-  "heard": "What are the rules here?"
+  "file": "../audio/vo/f001/REYES_59e38fe74b.wav",
+  "dur": 1.1,
+  "spoken": "What are the rules here?"
  },
  "KNOX|That's what we find out. Before we touch anything.": {
-  "file": "../audio/vo/f001/KNOX_d518d1585d.wav",
-  "dur": 3.52,
-  "spoken": "[quiet, firm] That's what we find out. [beat] Before we touch anything.",
-  "voice": "FV5VfeCbFVx94BzoAPwQ",
-  "take": 1,
-  "src": "act2_5d3fc9fd_t1",
-  "i": 10,
-  "heard": "That's what we find out before we touch anything."
+  "file": "../audio/vo/f001/KNOX_939c714fe6.wav",
+  "dur": 3.17,
+  "spoken": "That's what we find out. Before we touch anything."
+ },
+ "COLE|My brother's on Team Four.": {
+  "file": "../audio/vo/f001/COLE_5bc6a0e935.wav",
+  "dur": 1.29,
+  "spoken": "[quiet, flat, not looking for sympathy] My brother's on Team Four."
+ },
+ "COLE|Not him.": {
+  "file": "../audio/vo/f001/COLE_3502c57aa7.wav",
+  "dur": 0.74,
+  "spoken": "[quiet, tight, after looking at a dead man's face] Not him."
+ },
+ "COLE|Two more. Not him.": {
+  "file": "../audio/vo/f001/COLE_1afdb0eb1d.wav",
+  "dur": 2.74,
+  "spoken": "[low, holding it together] Two more. Not him."
+ },
+ "COLE|...It's him.": {
+  "file": "../audio/vo/f001/COLE_75532545fc.wav",
+  "dur": 1.55,
+  "spoken": "[barely a breath, the air goes out of him] ...It's him."
+ },
+ "COLE|Then leave me in here.": {
+  "file": "../audio/vo/f001/COLE_17f727b80d.wav",
+  "dur": 2.03,
+  "spoken": "[over radio, scared but certain, making the choice] Then leave me in here."
+ },
+ "KNOX|On my mark.": {
+  "file": "../audio/vo/f001/KNOX_3fa676b5bb.wav",
+  "dur": 0.95,
+  "spoken": "[low, steady, brisk] On my mark."
+ },
+ "KNOX|Copy. Everyone out. Then it swaps Cole.": {
+  "file": "../audio/vo/f001/KNOX_d8a43b3d60.wav",
+  "dur": 3.5,
+  "spoken": "[low, steady, accepting the offer, then giving the order] Copy. Everyone out. Then it swaps Cole."
  }
 }

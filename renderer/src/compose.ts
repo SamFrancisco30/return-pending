@@ -423,9 +423,14 @@ export function renderSignalLost(t: number, label: string, clock: string, W = 19
   return cv;
 }
 
-export function renderBodycam(src: Image, t: number, localT: number, label: string, clock: string, staticAmt: number, W = 1920, H = 1080, mode: "bodycam" | "cctv" = "bodycam", subSt?: Pick<FrameState, "subtitle" | "roster">) {
+export function renderBodycam(src: Image, t: number, localT: number, label: string, clock: string, staticAmt: number, W = 1920, H = 1080, mode: "bodycam" | "cctv" | "raw" = "bodycam", subSt?: Pick<FrameState, "subtitle" | "roster">) {
   const cv = createCanvas(W, H); const ctx = cv.getContext("2d");
   ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H);
+  if (mode === "raw") {                                  // a finished clip with its own look and HUD: shown as it is, with only the subtitle and the cut's static
+    const sc = Math.max(W / src.width, H / src.height); ctx.drawImage(src, (W - src.width * sc) / 2, (H - src.height * sc) / 2, src.width * sc, src.height * sc);
+    if (subSt?.subtitle) subtitle(ctx, W, H, { ...subSt, t } as FrameState);
+    staticBurst(ctx, W, H, t, staticAmt); return cv;
+  }
   const cctv = mode === "cctv";
   // bodycam: handheld micro-shake + slow push-in; cctv: locked-off with a very slow digital zoom
   const sx = cctv ? 0 : Math.sin(t * 7.1) * 6 + Math.sin(t * 13.7) * 3, sy = cctv ? 0 : Math.cos(t * 5.3) * 5 + Math.sin(t * 17.9) * 2;
@@ -442,10 +447,12 @@ export function renderBodycam(src: Image, t: number, localT: number, label: stri
   ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
   post(ctx, W, H, t, "rgba(20,30,20,0.05)");
   ctx.font = "22px Consolas"; ctx.fillStyle = "rgba(235,240,235,0.9)";
-  ctx.fillText(label, 44, 62);
-  ctx.fillText(clock, W - 44 - ctx.measureText(clock).width, 62);
-  const blink = Math.floor(t * 2) % 2 === 0;
-  ctx.fillStyle = blink ? "#d8312b" : "rgba(216,49,43,0.3)"; ctx.beginPath(); ctx.arc(W - 44 - ctx.measureText(clock).width - 24, 54, 7, 0, Math.PI * 2); ctx.fill();
+  if (label) ctx.fillText(label, 44, 62);
+  if (clock) {
+    ctx.fillText(clock, W - 44 - ctx.measureText(clock).width, 62);
+    const blink = Math.floor(t * 2) % 2 === 0;
+    ctx.fillStyle = blink ? "#d8312b" : "rgba(216,49,43,0.3)"; ctx.beginPath(); ctx.arc(W - 44 - ctx.measureText(clock).width - 24, 54, 7, 0, Math.PI * 2); ctx.fill();
+  }
   if (subSt?.subtitle) subtitle(ctx, W, H, { ...subSt, t } as FrameState);
   staticBurst(ctx, W, H, t, staticAmt);
   return cv;

@@ -25,7 +25,7 @@
 //   THE WALK.  Seen from above again: five blips through the covered passage to the isolation block, and its sealed door.
 import fs from "node:fs";
 import { addSound } from "./sound_cues.mjs";
-import { EQUIP } from "./cast_ui.mjs";
+import { EQUIP, markClient } from "./cast_ui.mjs";
 const M = 56, L = "../library/characters/", SCALE = 1.12, HOT = L + "resident", DIM = L + "resident_dim";
 const P = (x, y) => [8 + M * x, 20 + M * y];
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), lerp = (a, b, u) => a + (b - a) * u;
@@ -115,7 +115,7 @@ inmates.forEach((m, i) => { m.sfx = m.officer ? "_g" : BODIES[(i * 5 + 2) % BODI
   m.pos = [...m.home]; m.hd = m.h; m.path = [[0, ...m.home, m.h], [m.go, ...m.home, m.h]]; m.alive = true; m.ev = []; m.state = "wait"; });
 // the fight: each comes out of his door and goes for whoever is nearest, stopping at arm's length. The men from the east end are let
 // come on until KNOX's blow; everyone else is shot as soon as someone has a clear line to him.
-const SHOOTERS = [{ id: "B", from: R0 + 2.8, cad: 0.95, kind: "rifle", n: 5, dt: 1 / 12 }, { id: "D", from: R0 + 2.5, cad: 1.15, kind: "rifle", n: 3, dt: 0.125 }, { id: "C", from: 0, cad: 0.9, kind: "pistol_s", n: 2, dt: 0.22 }, { id: "E", from: R0 + 2.8, cad: 1.2, kind: "pistol", n: 2, dt: 0.2 }, { id: "A", from: REPEL + 0.55, cad: 1.0, kind: "shotgun", n: 1, dt: 0 }];
+const SHOOTERS = [{ id: "B", from: R0 + 2.8, cad: 0.95, kind: "rifle", n: 5, dt: 1 / 12 }, { id: "D", from: R0 + 2.5, cad: 1.15, kind: "rifle", n: 3, dt: 0.125 }, { id: "C", from: 0, cad: 0.9, kind: "pistol_s", n: 2, dt: 0.22 }, { id: "A", from: REPEL + 0.55, cad: 1.0, kind: "shotgun", n: 1, dt: 0 }];
 SHOOTERS[2].from = tracks.C.out + 0.3;
 const clearLane = (id, from, to, t) => SQUAD.every(o => { if (o === id) return true; const p = at(o, t), L0 = dist(from, to), far = [from[0] + (to[0] - from[0]) * (L0 + 5) / L0, from[1] + (to[1] - from[1]) * (L0 + 5) / L0], u = ((p[0] - from[0]) * (far[0] - from[0]) + (p[1] - from[1]) * (far[1] - from[1])) / dist(from, far) ** 2;
   return u <= 0 || u >= 1 || Math.abs((p[0] - from[0]) * (far[1] - from[1]) - (p[1] - from[1]) * (far[0] - from[0])) / dist(from, far) >= 0.8; });
@@ -139,7 +139,7 @@ for (let t = WAKE; t < R0 + 26; t += DT) {
     if (d > stop + 0.02) { const via = inHall ? route(m.pos, tgt)[0] : tgt, dv = dist(m.pos, via) || 1, s = Math.min(via === tgt ? d - stop : dv, m.v * DT); m.pos = [m.pos[0] + (via[0] - m.pos[0]) / dv * s, m.pos[1] + (via[1] - m.pos[1]) / dv * s]; m.hd = face(m.pos, via); if (slot && d < 0.4) m.hd = face(m.pos, kA); if (m.state === "claw") { m.state = "walk"; m.ev.push([t, "walk"]); } }
     else if (inHall && m.state !== "claw") { m.state = "claw"; m.ev.push([t, "attack"]); if (slot) m.hd = face(m.pos, kA);
       if (m.east && FIRST_E == null) FIRST_E = t;
-      if (m.grab && CAUGHT == null) { CAUGHT = t; SHOOTERS.find(q => q.id === "E").free = t + 1.6; m.claimed = true; m.td = t + 1.0; m.by = "B"; const sB = SHOOTERS[0]; sB.free = t + 1.5; (sB.clips ??= []).push([t + 0.55, 0.3]);
+      if (m.grab && CAUGHT == null) { CAUGHT = t; { const sE = SHOOTERS.find(q => q.id === "E"); if (sE) sE.free = t + 1.6; } m.claimed = true; m.td = t + 1.0; m.by = "B"; const sB = SHOOTERS[0]; sB.free = t + 1.5; (sB.clips ??= []).push([t + 0.55, 0.3]);
         for (let k = 0; k < 3; k++) fire.push({ t: t + 0.6 + k / 12, who: "FUSE", kind: "rifle", at: P(...m.pos), save: true }); } }
     if (Math.round(t / DT) % 4 === 0) m.path.push([t, ...m.pos, m.hd]);
     if (!m.grab) for (const o of SQUAD) { const g = dist(m.pos, at(o, t)); if (g < closest[0]) closest = [g, m.id, NAME[o], t]; } }
@@ -230,7 +230,7 @@ function clipsFor(keys, base, extra = []) {
 }
 const once = (t, action, len) => ({ from: t, to: t + len, action }), hold = (from, to, action) => ({ from, to, action, loop: true });
 const B3 = { idle: "idle", walk: "walk", run: "run" }, sp = (dir, clips) => ({ dir: L + dir, pxPerM: M, scale: SCALE, clips });
-const shots = id => (SHOOTERS.find(s => s.id === id).clips ?? []);
+const shots = id => (SHOOTERS.find(s => s.id === id)?.clips ?? []);      // COLE is the client (2026-11-29): he carries no weapon and never fires
 Object.assign(sprites, {
   A: sp("knox", clipsFor(tracks.A, B3, [hold(T_SHIELD, T_MOVE, "guard"), once(REPEL - 0.3, "bash", 0.83), ...shots("A").map(([t]) => once(t - 0.04, "shoot", 0.5))])),
   B: sp("fuse", clipsFor(tracks.B, B3, [hold(...tracks.B.plant, "plant"), hold(tracks.B.set, T_MOVE, "aim"), ...shots("B").map(([t, d]) => hold(t, t + d + 0.1, "fire"))])),
@@ -276,7 +276,7 @@ const subtitles = [
   { from: 18.6 + O, to: 21.2 + O, who: "KNOX", text: "Stay quiet. Stay out of his way." },
   { from: Z + 1.2, to: Z + 3.8, who: "REYES", text: "Open cell ahead. One of ours inside." },
   { from: Z + 4.0, to: Z + 6.6, who: "KNOX", text: "Nobody touches them. Cole, confirm. Reyes, cover." },      // the order MILLER breaks later
-  { from: Z + 8.6, to: Z + 10.3, who: "COLE", text: "One of ours. Gone." },
+  { from: Z + 8.6, to: Z + 10.3, who: "COLE", text: "Not him." },
   { from: Z + 10.7, to: Z + 12.2, who: "KNOX", text: "Guard's on you. Out." },
   { from: TURN + 1.6, to: TURN + 3.1, who: "KNOX", text: "Reyes. Back away. Slow." },
   { from: GRAB + 0.1, to: GRAB + 0.9, who: "REYES", text: "Knox!" },
@@ -299,7 +299,7 @@ const subtitles = [
   { from: T_MOVE - 0.5, to: T_MOVE + 0.9, who: "KNOX", text: "Reyes. You hurt?" },
   { from: T_MOVE + 1.2, to: T_MOVE + 3.9, who: "REYES", text: "No. He just... counted me." },      // the one line of hers that is given room
   { from: T_MOVE + 4.2, to: T_MOVE + 5.6, who: "KNOX", text: "Not anymore. Move." },
-  { from: tracks.E.kneel2[0] + 0.2, to: tracks.E.kneel2[0] + 2.8, who: "COLE", text: "Two more of ours. That makes three." },
+  { from: tracks.E.kneel2[0] + 0.2, to: tracks.E.kneel2[0] + 2.8, who: "COLE", text: "Two more. Not him." },
   { from: tracks.E.kneel2[0] + 3.0, to: tracks.E.kneel2[0] + 4.2, who: "MILLER", text: "Where's the fourth?" },
   { from: tracks.E.kneel2[0] + 4.4, to: tracks.E.kneel2[0] + 5.6, who: "KNOX", text: "Deep block. Move." },
 ];
@@ -318,7 +318,7 @@ const BC = "../episodes/file_001_deathrow/bodycam/", CAMS = [
 const cuts = []; { let t = 0; for (const c of CAMS) { if (c.from > t + 0.01) cuts.push({ from: t, to: c.from, type: "map" }); cuts.push({ ...c, from: Math.max(t, c.from), type: "bodycam", still: c.clip.replace(".mp4", ".png") }); t = c.to; } cuts.push({ from: t, to: T_END, type: "map" }, { from: T_END, to: DUR, type: "aerial" }); }
 const tl = {
   _note: "generated by episodes/file_001_deathrow/build_act2.mjs", scene: "../scene/greyrock_block.json", plates, roster: open.roster,
-  feedLabel: "FILE 001 // GREYROCK ISLAND PENITENTIARY // GENERAL BLOCK // SRS", entityId: "UNK-01", species: "prisoner",
+  feedLabel: "BOOKING ATC-0613-R // GREYROCK ISLAND PENITENTIARY LAPSE // GENERAL BLOCK // SRS", entityId: "UNK-01", species: "prisoner",
   duration: DUR, fps: 30, clockStart: "02:17:20", shots: cuts, static: [[T_END - 0.06, 0.25], [GRAB + 0.1, 0.14], ...CAMS.filter(c => c.jolt || !CAMS.some(q => Math.abs(q.to - c.from) < 0.02)).map(c => [c.from - 0.04, c.jolt ? 0.12 : 0.2])],
   doors, explored: [],
   operators: Object.fromEntries(Object.entries(tracks).sort(([a], [b]) => a.localeCompare(b)).map(([id, k]) => [id, { interp: "linear", keys: k.map(([t, x, y, h]) => [t, ...P(x, y), h]) }])),
@@ -339,7 +339,7 @@ const tl = {
 { const on = [[T_SHIELD, T_MOVE - 0.3]], blows = [REPEL], keys = [];          // the light shield: open only for the fight
   for (let t = 0; t <= DUR + 0.001; t += 0.05) { let g = 0; for (const [a, b] of on) g = Math.max(g, Math.min(1, (t - a) / 0.35, (b - t) / 0.25)); if (g > 0) for (const tb of blows) if (t >= tb - 0.001 && t < tb + 0.6) g += 0.9 * Math.exp(-(t - tb) / 0.14); keys.push([+t.toFixed(2), +Math.max(0, g).toFixed(3)]); }
   tl.guard = { A: { interp: "linear", keys } }; }
-addSound(tl, { ambience: "garage", gangRelease: OUT + 0.2 });
+markClient(tl); addSound(tl, { ambience: "garage", gangRelease: OUT + 0.2 });
 
 // ---- checks
 let bad = 0; const say = (ok, s) => { console.log(`  [${ok ? "OK" : "FAIL"}] ${s}`); if (!ok) bad++; };
@@ -365,7 +365,7 @@ say(thrown.filter(q => q.kind === "shotgun").length >= 2 && thrown.filter(q => q
 say(pushed.filter(q => q.moved >= 2.2).length >= 5, `the blow throws ${pushed.length} men back, ${pushed.filter(q => q.moved >= 2.2).length} of them 2.2 m or more, on their feet (${pushed.map(q => q.id).join(" ")})`);
 say(CARD_T > WAKE + 5 && CARD_T < REPEL && CARD_T > T_SHIELD + 1.5, `the shield card comes ${(CARD_T - WAKE).toFixed(1)} s into the fight, on the blow itself`);
 say(FIRST_E != null && FIRST_E >= T_SHIELD + 0.4, `the light shield is open ${(FIRST_E - T_SHIELD).toFixed(1)} s before the first man reaches it`);
-say((SHOOTERS.find(q => q.id === "E").clips ?? []).length >= 2, `COLE fires too (${(SHOOTERS.find(q => q.id === "E").clips ?? []).length} times)`);
+say(!SHOOTERS.some(q => q.id === "E") && !fire.some(f => f.who === "COLE"), "COLE, the client, never fires");
 say(CAUGHT != null && CAUGHT < REPEL, `one of them gets hold of COLE at ${CAUGHT?.toFixed(1)} s and is shot off him`);
 say(inmates.every(m => m.td != null && m.td < T_MOVE - 0.5), `every man in the hall is down by ${CLEAR.toFixed(1)} s; the squad moves at ${T_MOVE} s`);
 { const kinds = new Set(Object.values(sprites).map(s => s.dir)), ph = inmates.map(m => sprites[m.id].phase.toFixed(2)); say(new Set(inmates.filter(m => !m.officer).map(m => m.sfx)).size === 3 && new Set(ph).size >= inmates.length - 5 && sprites.G1.dir.endsWith("_g"), `three inmate bodies, every loop out of step, officers in their own kit (${kinds.size} sprite sets)`); }

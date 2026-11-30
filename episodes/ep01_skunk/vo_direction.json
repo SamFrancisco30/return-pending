@@ -135,7 +135,6 @@
   "KNOX|On me. Swap your filter.": "[firm, quick, calm] On me. Swap your filter.",
   "DISPATCH|Tag's moving fast. Toward the client.": "[even, professional, clipped] Tag's moving fast. Toward the client.",
   "HARLAN|Come on, then. Come on—": "[low, eager, breathless, rifle up] Come on, then. Come on—",
-  "TRIP BAND|You are more than thirty metres from your guide. Enjoy your private hunt!": "[bright, relentlessly cheerful automated assistant] You are more than thirty metres from your guide. Enjoy your private hunt!",
   "DISPATCH|Client signal moving. Four hundred metres. Stopped. His earpiece is down.": "[even, professional, clipped] Client signal moving. Four hundred metres. Stopped. His earpiece is down.",
   "KNOX|Contract's void. We're going in.": "[calm, decided, low] Contract's void. We're going in.",
   "HOUND|It pulled the tag.": "[low, quiet, flat] It pulled the tag.",
@@ -151,6 +150,8 @@
   "REYES|He's got a band. Dispatch, push it to his wrist. Eyes lie in the cloud. Screens don't.": "[fast, urgent, working it out] He's got a band. Dispatch, push it to his wrist. Eyes lie in the cloud. Screens don't.",
   "DISPATCH|Pushing.": "[even, professional] Pushing.",
   "HARLAN|Did I get it?": "[wounded, out of breath, laughing] Did I get it?",
-  "HOUND|You got its attention.": "[dry, deadpan] You got its attention."
+  "HOUND|You got its attention.": "[dry, deadpan] You got its attention.",
+  "TRIP BAND|Warning. Your guide is more than thirty metres away.": "[neutral, even, automated safety voice] Warning. Your guide is more than thirty metres away.",
+  "REYES|...It's beautiful.": "[quiet, half a breath, caught off guard] ...It's beautiful."
  }
 }

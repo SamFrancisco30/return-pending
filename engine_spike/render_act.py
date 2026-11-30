@@ -22,6 +22,20 @@ def run(cmd, cwd=ROOT, env=None):
     except subprocess.TimeoutExpired: sys.exit(f"TIMED OUT after 25 min: {' '.join(map(str, cmd))}")
     if r.returncode: sys.exit(f"FAILED: {' '.join(map(str, cmd))}\n{r.stdout[-2500:]}\n{r.stderr[-2500:]}")
     return r.stdout
+# ---- one render at a time (2026-11-29): the compositor's frames (renders/frames) are shared by every part of every episode, so two
+# renders running together mix each other's pictures (Skunk parts came out with DEATH ROW people in them). A second render waits here.
+import atexit
+LOCK = os.path.join(ROOT, "renders", ".render.lock"); os.makedirs(os.path.dirname(LOCK), exist_ok=True)
+def _alive(pid):
+    r = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/NH"], capture_output=True, text=True); return str(pid) in r.stdout
+while True:
+    try: fd = os.open(LOCK, os.O_CREAT | os.O_EXCL | os.O_WRONLY); os.write(fd, f"{os.getpid()} {EPN} {act}".encode()); os.close(fd); break
+    except FileExistsError:
+        try: held = open(LOCK).read().split()
+        except OSError: held = []
+        if held and held[0].isdigit() and not _alive(int(held[0])): os.remove(LOCK); continue          # left behind by a render that died
+        print(f"  waiting: another render holds the lock ({' '.join(held[1:])})", flush=True); time.sleep(20)
+atexit.register(lambda: os.path.exists(LOCK) and open(LOCK).read().split()[:1] == [str(os.getpid())] and os.remove(LOCK))
 def clear_frames():
     for f in glob.glob(os.path.join(ROOT, "renders", "frames", "*.png")): os.remove(f)
 T0 = time.time(); stamp = lambda what: print(f"  {what}: {time.time() - T0:.0f} s", flush=True)
@@ -85,7 +99,7 @@ pairs = {(os.path.basename(c.get("dir", v["dir"])), c["action"]) for v in t.get(
 env = dict(os.environ)
 if pairs:
     export_chars.export(pairs); run([GODOT, "--headless", "--path", GP, "--import"])       # always: shooting with a file the engine has not imported hangs
-    conv = os.path.join(HERE, "_tmp", f"{act}.json"); layer = os.path.join(HERE, "_tmp", f"{act}_layer"); os.makedirs(os.path.dirname(conv), exist_ok=True); shutil.rmtree(layer, ignore_errors=True)
+    conv = os.path.join(HERE, "_tmp", f"{EPN}_{act}.json"); layer = os.path.join(HERE, "_tmp", f"{EPN}_{act}_layer"); os.makedirs(os.path.dirname(conv), exist_ok=True); shutil.rmtree(layer, ignore_errors=True)
     convert_timeline.convert(tl, conv); env["RP_ENGINE_LAYER"] = layer
 stamp(f"ready ({len(pairs)} character actions, {voiced} of {len(subs)} lines voiced)")
 def shoot(only):
@@ -113,7 +127,7 @@ if "--review" in sys.argv:
 seg = arg("--seg")
 series = f"{SERIES}_{act.upper()}_engine_v"; old = [] if seg else sorted(glob.glob(os.path.join(EP, series + "*.mp4")), key=lambda p: int(re.search(r"_v(\d+)", p).group(1)))
 n = (int(re.search(r"_v(\d+)", old[-1]).group(1)) + 1) if old else 1; out = seg or os.path.join(EP, f"{series}{n}.mp4")
-silent = os.path.join(ROOT, "renders", f"{act}_engine_silent.mp4"); wav = os.path.join(ROOT, "renders", f"mix_{act}.wav")
+silent = os.path.join(ROOT, "renders", f"{EPN}_{act}_engine_silent.mp4"); wav = os.path.join(ROOT, "renders", f"mix_{EPN}_{act}.wav")
 shoot(sorted({q for q in map(src_frame, range(int(round(dur * 30)))) if q is not None}))       # only the frames the overhead feed is on screen
 run(["node", "src/animate.ts", "S3", rel, silent], R, env); stamp("composited")
 run([sys.executable, "tools/sound_design.py", os.path.relpath(tl, ROOT).replace("\\", "/"), wav])

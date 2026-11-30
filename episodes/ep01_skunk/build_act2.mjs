@@ -38,7 +38,7 @@ const tl = {
     cam(m, 41.0, 24.0, 0.5, 1.05), cam(m, 47.0, 24.0, 0.5, 1.05), cam(m, 50.0, 44.5, 3.3, 2.4), cam(m, 56.0, 44.5, 3.3, 2.4), cam(m, 57.4, 9.5, -1.0, 2.0), cam(m, 62.0, 9.5, -1.0, 2.0), cam(m, 66.0, 38.0, 1.2, 1.9), cam(m, DUR, 39.5, 1.8, 1.9)],
   subtitles,
 };
-soundFor(tl, { ambience: "amb_swamp_day" });
+soundFor(tl, { ambience: "amb_swamp_day", extra: [{ type: "hush", from: 60.5, to: 71, level: 0.05, ramp: 1.8 }] });      // the insects stop; only the bubbles (fx) are left
 write("act2", tl);
 const c = checker(m);
 c.ground(tracks, DUR); c.trees(tracks, DUR); c.spacing(tracks, DUR, 1.0);
