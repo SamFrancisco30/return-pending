@@ -1,6 +1,7 @@
 r"""Episode 1 (Skunk Ape hunt): renders every overhead part and joins the whole film.
-   python episodes/ep01_skunk/render_ep01.py                 render every part that has no segment yet, then assemble
-   python episodes/ep01_skunk/render_ep01.py act2 act5       (re)render only these parts, then assemble
+   python episodes/ep01_skunk/render_ep01.py                 render every part whose inputs changed since it was made (or that has none yet), then assemble
+   python episodes/ep01_skunk/render_ep01.py act2 act5       always re-render these parts, the rest only if their inputs changed, then assemble
+   --allow-fail                                              render a part even when its staging checks fail (by default the run stops)
    python episodes/ep01_skunk/render_ep01.py --assemble      only assemble from the segments already made
 Overhead parts go through engine_spike/render_act.py --ep ep01_skunk (VISUAL parts with RP_REAL=1: the colour feed). The branded pieces and the
 device inserts come from episodes/ep01_skunk/segments/ (renderer/src/ep01_segments.ts), the helmet shots from episodes/ep01_skunk/hcam/.
@@ -23,12 +24,15 @@ def part_path(p): return os.path.join(SEG, f"part_{p}.mp4")
 want = [a for a in sys.argv[1:] if not a.startswith("--")]
 if "--assemble" not in sys.argv:
     for p, mode in PARTS:
-        if want and p not in want: continue
-        if not want and os.path.exists(part_path(p)): continue
         env = dict(os.environ); env.pop("RP_REAL", None)
         if mode == "VISUAL": env["RP_REAL"] = "1"
-        out = run([sys.executable, "engine_spike/render_act.py", p, "--ep", "ep01_skunk", "--seg", part_path(p)], env)
-        print(p, mode, "::", " | ".join(l.strip() for l in out.splitlines() if "FAIL" in l or "rendered" in l or "voices" in l), flush=True)
+        # 2026-11-30: every part is checked, not only the ones named: a part is kept only when nothing it is made from has changed
+        # (render_act.py --if-changed); a part named on the command line is always rendered again. Extra options (--allow-fail) pass through.
+        out = run([sys.executable, "engine_spike/render_act.py", p, "--ep", "ep01_skunk", "--seg", part_path(p)] + ([] if p in want else ["--if-changed"])
+                  + [a for a in sys.argv[1:] if a in ("--allow-fail", "--novo")], env)
+        print(p, mode, "::", " | ".join(l.strip() for l in out.splitlines() if "FAIL" in l or "rendered" in l or "reused" in l or "voices" in l), flush=True)
+else:
+    print("--assemble: parts are joined as they are, without checking that they match their inputs", flush=True)
 if "--parts-only" in sys.argv: sys.exit(0)                 # render the parts, do not assemble (branded segments may still be in the making)
 # ---- the ad: its two announcer lines go into its sound
 VO = json.load(open(os.path.join(ROOT, "audio", "vo", "ep01_skunk", "index.json"), encoding="utf8"))
