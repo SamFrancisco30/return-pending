@@ -1,0 +1,15 @@
+[
+  {
+    "id": "ep01_act3_glimpse_v3",
+    "start": "concepts/ep01_s02_glimpse_start.png",
+    "model": "magi-2",
+    "duration": 5,
+    "out": "renders/ep01_shots/ep01_act3_glimpse_v3.mp4",
+    "prompt": "One continuous raw, slightly degraded first-person body camera take matching the first frame: natural handheld breathing tremor, high-ISO digital grain, muddy crushed shadows, NO round black vignette mask, NO cuts, NO text, NO HUD. The swampy mud flat and dead cypress trees stay solid and fixed; the motion is driven by the human cameraman's reaction, NOT big creature animation. 0-1.5s: the cameraman holds tense breath with subtle shaky handheld jitter, raising the black crossbow and narrow cold-white flashlight slightly toward the massive dead cypress trunk on the right; the distant, soft-focus, deeply shadowed hulking silhouette half-hidden behind the tree stays eerily motionless, only its two tiny dim blood-red eyes reflecting in the thick grey fog. It NEVER steps forward, NEVER brightens, NEVER becomes sharp, and NEVER roars. 1.5-3.2s: the dark foggy silhouette behind the cypress trunk quietly slips one slow step sideways back behind the wide tree trunk and disappears completely into the dense grey mist. 3.2-5s: the cameraman jerks back half a step in startled tension—brief natural handheld jolt, slight motion blur, weapon flashlight dipping slightly over the wet mud and foreground grass before steadying on the now-empty foggy tree trunk. Still damp overcast gloom, no white smoke puffs, authentic leaked bodycam footage.",
+    "hud": {
+      "who": "HOUND",
+      "cam": "HCAM-02 // ATC FIELD",
+      "clock": "17:14:30"
+    }
+  }
+]

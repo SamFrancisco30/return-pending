@@ -11,6 +11,19 @@ from concurrent.futures import ThreadPoolExecutor
 
 BASE = "https://api.apimart.ai/v1"
 KEY = os.environ.get("APIMART-KEY") or os.environ.get("APIMART_API_KEY")
+if not KEY and sys.platform == "win32":
+    try:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Environment") as _h:
+            for _n in ("APIMART-KEY", "APIMART_API_KEY"):
+                try:
+                    KEY = winreg.QueryValueEx(_h, _n)[0]
+                    if KEY:
+                        break
+                except FileNotFoundError:
+                    pass
+    except Exception:
+        pass
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "concepts")
 mimetypes.add_type("image/webp", ".webp")
