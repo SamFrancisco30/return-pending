@@ -123,41 +123,59 @@ def parse_hms(clock_str):
     return h * 3600 + m * 60 + sec
 
 
-def run_hud(shots):
+def run_hud(shots, force_degrade=False):
     for s in shots:
         hud = s.get("hud")
-        if not hud:
+        degrade = force_degrade or bool(s.get("degrade")) or bool(hud and hud.get("degrade"))
+        if not hud and not degrade:
             continue
         src = resolve(s["out"])
         if not os.path.exists(src):
             print(f"[hud] skip {s['id']}: video not found at {src}", flush=True)
             continue
         base, ext = os.path.splitext(src)
-        dst = resolve(hud.get("out") or f"{base}_hud{ext}")
-        who = hud.get("who", "GUIDE").replace(":", "\\:")
-        cam = hud.get("cam", "HCAM-01 // ATC FIELD").replace(":", "\\:")
-        start_secs = parse_hms(hud.get("clock", "17:14:00"))
-        font_opt = ""
-        for cand in ("C:/Windows/Fonts/consolab.ttf", "C:/Windows/Fonts/consola.ttf", "C:/Windows/Fonts/arial.ttf"):
-            if os.path.exists(cand):
-                font_opt = "fontfile='" + cand.replace(":", "\\:") + "':"
-                break
-        # Minimal ATC Bodycam HUD: top-left identity + feed, top-right red REC indicator + running HH:MM:SS clock
-        vf = (
-            f"drawtext={font_opt}text='{who}':x=40:y=32:fontsize=26:fontcolor=white@0.85:shadowcolor=black@0.8:shadowx=2:shadowy=2,"
-            f"drawtext={font_opt}text='{cam}':x=40:y=62:fontsize=16:fontcolor=white@0.68:shadowcolor=black@0.8:shadowx=1:shadowy=1,"
-            f"drawbox=x=w-176:y=38:w=12:h=12:color=0xD6453A@0.95:t=fill,"
-            f"drawtext={font_opt}text='REC':x=w-156:y=32:fontsize=24:fontcolor=0xD6453A@0.92:shadowcolor=black@0.8:shadowx=2:shadowy=2,"
-            f"drawtext={font_opt}text='%{{pts\\:hms\\:{start_secs}}}':x=w-176:y=62:fontsize=18:fontcolor=white@0.80:shadowcolor=black@0.8:shadowx=1:shadowy=1"
-        )
-        cmd = [
-            "ffmpeg", "-y", "-i", src,
-            "-vf", vf,
-            "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p",
-            "-c:a", "copy",
-            dst,
+        suffix = "_bodycam" if degrade else "_hud"
+        dst = resolve((hud or {}).get("out") or f"{base}{suffix}{ext}")
+
+        filters = []
+        if degrade:
+            # Found-Footage Optical Degradation Stack (applied BEFORE crisp digital OSD/HUD):
+            # 1) Slight 720p CMOS sensor soften -> back to 1080p
+            # 2) Subtle RGB horizontal chromatic shift at lens edges
+            # 3) Muted contrast + slight shadow crush / desaturation
+            # 4) High-ISO temporal sensor grain
+            filters.extend([
+                "scale=1280:720:flags=bicubic",
+                "scale=1920:1080:flags=lanczos",
+                "rgbashift=rh=1:bh=-1",
+                "eq=contrast=1.06:brightness=-0.02:saturation=0.86",
+                "noise=alls=7:allf=t+u",
+            ])
+
+        if hud:
+            who = hud.get("who", "GUIDE").replace(":", "\\:")
+            cam = hud.get("cam", "HCAM-01 // ATC FIELD").replace(":", "\\:")
+            start_secs = parse_hms(hud.get("clock", "17:14:00"))
+            font_opt = ""
+            for cand in ("C:/Windows/Fonts/consolab.ttf", "C:/Windows/Fonts/consola.ttf", "C:/Windows/Fonts/arial.ttf"):
+                if os.path.exists(cand):
+                    font_opt = "fontfile='" + cand.replace(":", "\\:") + "':"
+                    break
+            # Minimal ATC Bodycam HUD: top-left identity + feed, top-right red REC indicator + running HH:MM:SS clock
+            filters.extend([
+                f"drawtext={font_opt}text='{who}':x=40:y=32:fontsize=26:fontcolor=white@0.85:shadowcolor=black@0.8:shadowx=2:shadowy=2",
+                f"drawtext={font_opt}text='{cam}':x=40:y=62:fontsize=16:fontcolor=white@0.68:shadowcolor=black@0.8:shadowx=1:shadowy=1",
+                "drawbox=x=w-176:y=38:w=12:h=12:color=0xD6453A@0.95:t=fill",
+                f"drawtext={font_opt}text='REC':x=w-156:y=32:fontsize=24:fontcolor=0xD6453A@0.92:shadowcolor=black@0.8:shadowx=2:shadowy=2",
+                f"drawtext={font_opt}text='%{{pts\\:hms\\:{start_secs}}}':x=w-176:y=62:fontsize=18:fontcolor=white@0.80:shadowcolor=black@0.8:shadowx=1:shadowy=1",
+            ])
+
+        vf = ",".join(filters)
+        enc = ["-c:v", "libx264", "-b:v", "3800k", "-maxrate", "4800k", "-bufsize", "6000k", "-pix_fmt", "yuv420p"] if degrade else [
+            "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p"
         ]
-        print(f"[hud] compositing {os.path.relpath(dst, ROOT)}...", flush=True)
+        cmd = ["ffmpeg", "-y", "-i", src, "-vf", vf, *enc, "-c:a", "copy", dst]
+        print(f"[hud] compositing {os.path.relpath(dst, ROOT)} (degrade={degrade})...", flush=True)
         p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
         if p.returncode != 0:
             print(f"[hud] FAILED for {s['id']}:\n{p.stderr[-800:]}", flush=True)
@@ -171,6 +189,7 @@ def main():
     ap.add_argument("--stage", choices=("all", "frames", "video", "hud"), default="all")
     ap.add_argument("--only", help="Comma-separated shot IDs to run")
     ap.add_argument("--workers", type=int, default=2, help="Parallel video jobs")
+    ap.add_argument("--degrade", action="store_true", help="Apply realistic bodycam optical degradation before HUD")
     args = ap.parse_args()
 
     shots = json.load(open(resolve(args.manifest), encoding="utf-8"))
@@ -185,7 +204,7 @@ def main():
     if args.stage in ("all", "video"):
         run_videos(shots, args.workers)
     if args.stage in ("all", "hud"):
-        run_hud(shots)
+        run_hud(shots, force_degrade=args.degrade)
 
 
 if __name__ == "__main__":

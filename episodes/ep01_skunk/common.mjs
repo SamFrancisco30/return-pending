@@ -12,7 +12,7 @@ export function map(key) {
   const scene = JSON.parse(fs.readFileSync(`scene/ep01_${key}.json`, "utf8")), { x: X0, y: YC, pxPerM: M } = scene.origin;
   return { key, scene, M, X0, YC, S: { A: 1.15, B: 1.6, C: 1.35 }[key], P: (x, y) => [X0 + x * M, YC + y * M] };      // S: how much larger than life the figures are drawn on this map (B and C are drawn at fewer pixels a metre)
 }
-export const PLATES = { A: { VISUAL: "ep01_A_visual" }, B: { VISUAL: "ep01_B_visual", THERMAL: "ep01_B_thermal2" }, C: { VISUAL: "ep01_C_visual", THERMAL: "ep01_C_thermal" } };
+export const PLATES = { A: { VISUAL: "ep01_A_visual_4k" }, B: { VISUAL: "ep01_B_visual_4k", THERMAL: "ep01_B_thermal2" }, C: { VISUAL: "ep01_C_visual_4k", THERMAL: "ep01_C_thermal" } };
 
 // position on a keyed track [t, x, y, ...] at time t (linear)
 export function at(track, t) {
